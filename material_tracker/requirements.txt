@@ -1,0 +1,9 @@
+streamlit>=1.50
+sqlalchemy>=2.0
+pandas>=2.0
+openpyxl>=3.1
+python-pptx>=1.0
+python-docx>=1.1
+pypdf>=4.0
+psycopg[binary]>=3.1   # PostgreSQL 사용 시
+pytest>=8.0            # 테스트용

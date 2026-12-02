@@ -1,0 +1,7 @@
+# 실제 업무 자료와 DB는 절대 저장소에 올리지 않는다
+data/
+samples/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

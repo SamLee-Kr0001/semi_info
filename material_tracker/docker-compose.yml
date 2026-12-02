@@ -1,0 +1,33 @@
+# 사내 서버 실행:  docker compose up -d --build   →  http://<서버주소>:8501
+# 원본 파일은 ./data/files, DB는 postgres 볼륨에 저장된다. 둘 다 정기 백업 대상.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tracker
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 .env에 지정하세요}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker -d tracker"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://tracker:${DB_PASSWORD}@db:5432/tracker
+      TRACKER_DATA_DIR: /data
+    volumes:
+      - ./data:/data          # 원본 파일 보관 위치 (NAS 경로로 바꿔도 됨)
+    ports:
+      - "8501:8501"
+
+volumes:
+  pgdata:
