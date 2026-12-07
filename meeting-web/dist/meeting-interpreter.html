@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <title>회의 통역</title>
+    <style>
+/* 디자인: apple.md — 단일 Action Blue, 흰색/파치먼트/니어블랙 타일, 필(pill) CTA, 프로스티드 바, 카드 그림자 없음 */
+:root {
+  --primary: #0066cc;
+  --primary-focus: #0071e3;
+  --primary-on-dark: #2997ff;
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --pearl: #fafafc;
+  --tile-1: #272729;
+  --tile-2: #2a2a2c;
+  --black: #000000;
+  --ink: #1d1d1f;
+  --ink-80: #333333;
+  --ink-48: #7a7a7a;
+  --on-dark: #ffffff;
+  --on-dark-muted: #cccccc;
+  --hairline: #e0e0e0;
+  --divider-soft: #f0f0f0;
+  --chip-translucent: rgba(210, 210, 215, 0.64);
+
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 18px;
+  --r-pill: 9999px;
+
+  --font-display: 'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Inter, 'Noto Sans KR', sans-serif;
+  --font-text: 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Inter, 'Noto Sans KR', sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+.app { max-width: 560px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; }
+
+/* ---------- Typography ---------- */
+.eyebrow { font-size: 14px; line-height: 1.29; font-weight: 600; letter-spacing: -0.224px; color: var(--ink-48); margin: 0 0 8px; }
+.hero-title { font-family: var(--font-display); font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.374px; margin: 0; }
+.display-md { font-family: var(--font-display); font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: -0.28px; margin: 0 0 12px; }
+.tagline { font-family: var(--font-display); font-size: 21px; line-height: 1.19; font-weight: 600; letter-spacing: 0.231px; margin: 0 0 12px; }
+.lead { font-size: 17px; color: var(--ink-80); margin: 12px 0 0; }
+.caption { font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ink-48); }
+.fine { font-size: 12px; line-height: 1.33; letter-spacing: -0.12px; color: var(--ink-48); }
+@media (max-width: 419px) { .hero-title { font-size: 30px; } }
+
+/* ---------- Global nav (true black, 44px) ---------- */
+.global-nav {
+  background: var(--black);
+  color: var(--on-dark);
+  height: calc(44px + var(--safe-top));
+  padding: var(--safe-top) 16px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; letter-spacing: -0.12px;
+}
+.global-nav .brand { font-weight: 600; font-size: 14px; letter-spacing: -0.224px; }
+.global-nav button { color: var(--on-dark); font-size: 12px; min-height: 44px; padding: 0 4px; display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Frosted sub-nav (sticky) ---------- */
+.sub-nav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(245, 245, 247, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: calc(8px + var(--safe-top)) 16px 8px;
+  min-height: 52px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sub-nav .title { flex: 1; min-width: 0; }
+.sub-nav .title strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub-nav .title span { font-size: 12px; letter-spacing: -0.12px; color: var(--ink-48); display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tiles (full-bleed, color change = divider) ---------- */
+.tile { padding: 48px 20px; }
+.tile-light { background: var(--canvas); }
+.tile-parchment { background: var(--parchment); }
+.tile-dark { background: var(--tile-1); color: var(--on-dark); }
+.tile-dark-2 { background: var(--tile-2); color: var(--on-dark); }
+.tile-dark .caption, .tile-dark-2 .caption { color: var(--on-dark-muted); }
+.tile-dark .eyebrow, .tile-dark-2 .eyebrow { color: var(--primary-on-dark); }
+.tile-dark .lead { color: var(--on-dark-muted); }
+.center { text-align: center; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; transition: transform 0.12s ease; white-space: nowrap; }
+.btn:active { transform: scale(0.95); }
+.btn:disabled { opacity: 0.4; pointer-events: none; }
+.btn-primary { background: var(--primary); color: #fff; border-radius: var(--r-pill); padding: 11px 22px; font-size: 17px; }
+.btn-hero { background: var(--primary); color: #fff; border-radius: var(--r-pill); padding: 14px 28px; font-size: 18px; font-weight: 300; letter-spacing: 0; width: 100%; }
+.btn-ghost { color: var(--primary); border: 1px solid var(--primary); border-radius: var(--r-pill); padding: 10px 22px; font-size: 17px; }
+.tile-dark .btn-ghost { color: var(--primary-on-dark); border-color: var(--primary-on-dark); }
+.btn-dark { background: var(--ink); color: #fff; border-radius: var(--r-sm); padding: 8px 15px; font-size: 14px; letter-spacing: -0.224px; }
+.btn-pearl { background: var(--pearl); color: var(--ink-80); border: 3px solid var(--divider-soft); border-radius: var(--r-md); padding: 6px 14px; font-size: 14px; letter-spacing: -0.224px; }
+.btn-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--chip-translucent); color: var(--ink); flex: none; }
+.btn-circle svg, .btn-pearl svg { width: 18px; height: 18px; }
+.link { color: var(--primary); font-size: 17px; }
+.tile-dark .link { color: var(--primary-on-dark); }
+.btn-row { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%; height: 44px; border-radius: var(--r-pill);
+  border: 1px solid rgba(0, 0, 0, 0.08); background: var(--canvas);
+  padding: 0 20px; font-size: 17px; outline: none;
+}
+.input:focus { border-color: var(--primary-focus); }
+textarea.input { height: auto; min-height: 88px; border-radius: var(--r-lg); padding: 12px 16px; resize: vertical; line-height: 1.47; }
+.field { margin-top: 24px; text-align: left; }
+.field > label, .field > .label { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.224px; margin: 0 0 8px 4px; }
+
+/* ---------- Chips (configurator option chips) ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips.scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.chips.scroll::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  min-height: 36px; padding: 6px 14px; border-radius: var(--r-pill);
+  background: var(--canvas); border: 1px solid var(--hairline);
+  font-size: 14px; letter-spacing: -0.224px; color: var(--ink);
+  transition: transform 0.12s ease;
+}
+.chip:active { transform: scale(0.95); }
+.chip[aria-pressed='true'] { border: 2px solid var(--primary-focus); padding: 5px 13px; }
+.chip .count { color: var(--ink-48); }
+
+/* ---------- Segmented ---------- */
+.segmented { display: flex; background: rgba(0, 0, 0, 0.06); border-radius: var(--r-sm); padding: 2px; }
+.segmented button { flex: 1; white-space: nowrap; min-height: 32px; border-radius: 6px; font-size: 14px; letter-spacing: -0.224px; color: var(--ink-80); padding: 0 10px; }
+.segmented button[aria-pressed='true'] { background: var(--canvas); color: var(--ink); font-weight: 600; }
+
+/* ---------- Avatar (speaker letter) ---------- */
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex: none;
+  background: var(--ink); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: 0;
+}
+.avatar.sm { width: 22px; height: 22px; font-size: 12px; }
+.avatar.lg { width: 44px; height: 44px; font-size: 19px; }
+.tile-dark .avatar, .tile-dark-2 .avatar { background: var(--on-dark); color: var(--ink); }
+
+/* ---------- Home ---------- */
+.hero { padding-top: 56px; }
+.hero .hero-title { margin-top: 4px; }
+.recent { list-style: none; margin: 16px 0 0; padding: 0; }
+.recent li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); text-align: left; color: var(--on-dark); }
+.recent li:first-child button { border-top: 0; }
+.recent .meta { flex: 1; min-width: 0; }
+.recent .meta strong { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent .chev { color: var(--primary-on-dark); font-size: 21px; }
+.features { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 20px; }
+.features li { display: flex; gap: 14px; align-items: flex-start; }
+.features .num { font-family: var(--font-display); font-size: 21px; font-weight: 600; color: var(--primary-on-dark); width: 24px; flex: none; line-height: 1.3; }
+.features strong { display: block; font-weight: 600; }
+.footer { background: var(--parchment); padding: 32px 20px calc(32px + var(--safe-bottom)); }
+
+/* ---------- Live ---------- */
+.live { flex: 1; background: var(--parchment); display: flex; flex-direction: column; }
+.filters { padding: 12px 16px 4px; display: grid; gap: 8px; }
+.stream { list-style: none; margin: 0; padding: 8px 16px 140px; display: grid; gap: 10px; }
+.utt { background: var(--canvas); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--r-lg); padding: 14px 16px 16px; }
+.utt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.utt-head .who { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.utt-head .who strong { font-size: 14px; font-weight: 600; letter-spacing: -0.224px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.utt-head .who .caption { font-size: 12px; white-space: nowrap; }
+.utt .orig { font-size: 15px; line-height: 1.47; letter-spacing: -0.24px; color: var(--ink-48); margin: 0; }
+.utt .tr { font-size: 17px; line-height: 1.47; color: var(--ink); margin: 6px 0 0; }
+.utt.target .orig { font-size: 17px; color: var(--ink); }
+.utt .partial { opacity: 0.45; }
+.utt .pending { font-size: 14px; color: var(--ink-48); margin: 6px 0 0; }
+.mode-tr .utt:not(.target) .orig { display: none; }
+.mode-tr .utt:not(.target) .tr { margin-top: 0; }
+.mode-orig .utt .tr, .mode-orig .utt .pending { display: none; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex: none; }
+.live-dot.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.empty { text-align: center; padding: 72px 32px; }
+.empty .mic { width: 64px; height: 64px; border-radius: 50%; background: var(--canvas); display: inline-flex; align-items: center; justify-content: center; color: var(--primary); margin-bottom: 16px; }
+.jump { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + var(--safe-bottom)); z-index: 25; background: var(--ink); color: #fff; border-radius: var(--r-pill); padding: 8px 16px; font-size: 14px; letter-spacing: -0.224px; }
+.jump:active { transform: translateX(-50%) scale(0.95); }
+
+/* ---------- Floating sticky bar ---------- */
+.sticky-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: rgba(245, 245, 247, 0.8);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 16px calc(12px + var(--safe-bottom));
+}
+.sticky-bar .inner { max-width: 528px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.sticky-bar .grow { flex: 1; min-width: 0; }
+.meter { display: flex; align-items: center; gap: 3px; height: 20px; }
+.meter i { width: 3px; border-radius: 2px; background: var(--ink-48); height: 4px; transition: height 0.08s linear; }
+.status-line { font-size: 12px; letter-spacing: -0.12px; color: var(--ink-48); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Minutes ---------- */
+.minutes { flex: 1; padding-bottom: calc(88px + var(--safe-bottom)); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: 14px; letter-spacing: -0.224px; color: var(--on-dark-muted); }
+.summary { font-size: 19px; line-height: 1.47; letter-spacing: -0.3px; margin: 0; }
+.cards { display: grid; gap: 12px; }
+.card { background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: 20px; }
+.tile-light .card { background: var(--parchment); border-color: transparent; }
+.person { display: flex; gap: 14px; align-items: center; }
+.person .info { flex: 1; min-width: 0; }
+.person strong { display: block; font-weight: 600; }
+.person button.rename { color: var(--primary); font-size: 14px; letter-spacing: -0.224px; min-height: 44px; }
+.topic + .topic { margin-top: 28px; }
+.topic h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.bullets { margin: 0; padding-left: 20px; }
+.bullets li { margin: 4px 0; }
+.bullets li::marker { color: var(--ink-48); }
+.action { display: grid; gap: 4px; }
+.action strong { font-weight: 600; }
+.action .caption { display: flex; gap: 12px; flex-wrap: wrap; }
+.section-empty { color: var(--ink-48); font-size: 15px; margin: 0; }
+details.transcript summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+details.transcript summary::-webkit-details-marker { display: none; }
+details.transcript summary .link::after { content: ' ›'; }
+details.transcript[open] summary .link::after { content: ' ⌄'; }
+.t-line { padding: 12px 0; border-top: 1px solid var(--hairline); }
+.t-line .head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.t-line .head strong { font-size: 14px; font-weight: 600; letter-spacing: -0.224px; }
+.t-line p { margin: 0; font-size: 15px; letter-spacing: -0.24px; }
+.t-line p.tr { color: var(--ink-48); margin-top: 2px; }
+.badge { display: inline-block; font-size: 12px; letter-spacing: -0.12px; padding: 2px 8px; border-radius: var(--r-pill); background: rgba(41, 151, 255, 0.16); color: var(--primary-on-dark); }
+
+.loading { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 32px; gap: 16px; }
+.spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--hairline); border-top-color: var(--primary); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Sheets ---------- */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.32); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.2s ease; }
+.sheet {
+  width: 100%; max-width: 560px; max-height: 88dvh; overflow-y: auto;
+  background: var(--canvas); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: 8px 20px calc(24px + var(--safe-bottom));
+  animation: rise 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet .grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--hairline); margin: 0 auto 16px; }
+.sheet .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sheet .sheet-head h2 { font-family: var(--font-display); font-size: 21px; font-weight: 600; margin: 0; letter-spacing: 0.231px; }
+.sheet .actions { display: grid; gap: 10px; margin-top: 28px; }
+.sheet .actions .btn { width: 100%; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.switch { position: relative; width: 51px; height: 31px; flex: none; }
+.switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; }
+.switch span { position: absolute; inset: 0; border-radius: var(--r-pill); background: var(--hairline); transition: background 0.2s; pointer-events: none; }
+.switch span::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform 0.2s; border: 0.5px solid rgba(0, 0, 0, 0.08); box-sizing: border-box; }
+.switch input:checked + span { background: var(--primary); }
+.switch input:checked + span::after { transform: translateX(20px); }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+
+.toast {
+  position: fixed; left: 50%; top: calc(16px + var(--safe-top)); transform: translateX(-50%);
+  z-index: 60; max-width: calc(100% - 32px);
+  background: var(--ink); color: #fff; border-radius: var(--r-md);
+  padding: 10px 16px; font-size: 14px; letter-spacing: -0.224px;
+  animation: fade 0.2s ease;
+}
+
+</style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- ============ HOME ============ -->
+      <section id="view-home">
+        <nav class="global-nav">
+          <span class="brand">회의 통역</span>
+          <button type="button" id="open-settings" aria-label="설정">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            설정
+          </button>
+        </nav>
+
+        <div class="tile tile-light hero center">
+          <p class="eyebrow">실시간 다국어 회의</p>
+          <h1 class="hero-title">말하는 그대로,<br />한국어로.</h1>
+          <p class="lead">화자 A·B·C를 구분해 받아쓰고, 실시간으로 번역합니다.<br />회의가 끝나면 회의록까지.</p>
+
+          <div class="field">
+            <label for="meeting-title">회의 제목</label>
+            <input id="meeting-title" class="input" type="text" placeholder="예: HBM4 주간 회의" autocomplete="off" />
+          </div>
+          <div class="field">
+            <span class="label">참석자 언어</span>
+            <div class="chips" id="home-langs"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-hero" id="start-btn">회의 시작</button>
+            <button type="button" class="link btn" id="demo-btn">데모로 체험하기 ›</button>
+          </div>
+          <p class="fine" id="server-note" hidden></p>
+        </div>
+
+        <div class="tile tile-dark" id="recent-tile">
+          <p class="eyebrow">최근 회의록</p>
+          <h2 class="tagline" id="recent-title">회의가 끝나면 여기에 모입니다.</h2>
+          <ul class="recent" id="recent-list"></ul>
+          <ol class="features" id="features">
+            <li><span class="num">1</span><div><strong>화자 구분</strong><span class="caption">목소리마다 A, B, C로 나누고 이름을 붙일 수 있어요.</span></div></li>
+            <li><span class="num">2</span><div><strong>언어별 받아쓰기</strong><span class="caption">한 회의에 여러 언어가 섞여도 문장마다 언어를 감지합니다.</span></div></li>
+            <li><span class="num">3</span><div><strong>실시간 한국어 번역</strong><span class="caption">원문 아래에 번역이 바로 따라옵니다.</span></div></li>
+            <li><span class="num">4</span><div><strong>자동 회의록</strong><span class="caption">요약, 결정 사항, 액션 아이템을 정리합니다.</span></div></li>
+          </ol>
+        </div>
+
+        <footer class="footer">
+          <p class="fine">마이크 음성은 음성 인식 서비스로 직접 전송되며, 회의록은 브라우저에만 저장됩니다. 휴대폰에서는 화면을 켠 채로 사용하세요.</p>
+        </footer>
+      </section>
+
+      <!-- ============ LIVE ============ -->
+      <section id="view-live" class="live" hidden>
+        <header class="sub-nav">
+          <div class="title">
+            <strong id="live-title">회의</strong>
+            <span><i class="live-dot pulse" id="live-dot"></i><b id="live-timer" style="font-weight:400">00:00</b> · <em id="live-status" style="font-style:normal">준비 중</em></span>
+          </div>
+          <div class="segmented" id="view-mode" role="group" aria-label="보기 방식">
+            <button type="button" data-mode="both" aria-pressed="true">원문+번역</button>
+            <button type="button" data-mode="tr" aria-pressed="false">번역</button>
+          </div>
+        </header>
+
+        <div class="filters" id="filters" hidden>
+          <div class="chips scroll" id="lang-filter"></div>
+          <div class="chips scroll" id="speaker-filter"></div>
+        </div>
+
+        <ol class="stream" id="stream"></ol>
+        <div class="empty" id="live-empty">
+          <div class="mic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h2 class="tagline">듣고 있어요.</h2>
+          <p class="caption">말하기 시작하면 화자별로 받아쓰고 번역합니다.<br />화자 아이콘을 누르면 이름을 바꿀 수 있어요.</p>
+        </div>
+        <button type="button" class="jump" id="jump" hidden>최신 발화 ↓</button>
+
+        <div class="sticky-bar">
+          <div class="inner">
+            <button type="button" class="btn btn-circle" id="pause-btn" aria-label="일시정지">
+              <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <div class="grow">
+              <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="status-line" id="live-sub">화자 0명 · 발화 0개</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="end-btn">회의 종료</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MINUTES ============ -->
+      <section id="view-minutes" hidden>
+        <header class="sub-nav">
+          <div class="title"><strong>회의록</strong><span id="minutes-sub"></span></div>
+          <button type="button" class="btn btn-dark" id="new-meeting-btn">새 회의</button>
+        </header>
+
+        <div class="loading" id="minutes-loading" hidden>
+          <div class="spinner"></div>
+          <h2 class="tagline" style="margin:0">회의록을 작성하고 있습니다.</h2>
+          <p class="caption" style="margin:0">발언을 정리해 요약, 결정 사항, 액션 아이템을 뽑는 중이에요.</p>
+        </div>
+
+        <div class="minutes" id="minutes-body" hidden>
+          <div class="tile tile-dark">
+            <p class="eyebrow" id="m-eyebrow">회의록</p>
+            <h1 class="hero-title" id="m-title"></h1>
+            <div class="meta-row" id="m-meta"></div>
+          </div>
+          <div class="tile tile-light">
+            <h2 class="display-md">요약</h2>
+            <p class="summary" id="m-summary"></p>
+          </div>
+          <div class="tile tile-parchment">
+            <h2 class="display-md">참석자</h2>
+            <div class="cards" id="m-attendees"></div>
+          </div>
+          <div class="tile tile-light" id="m-topics-tile">
+            <h2 class="display-md">주요 논의</h2>
+            <div id="m-topics"></div>
+          </div>
+          <div class="tile tile-parchment">
+            <h2 class="display-md">결정 사항</h2>
+            <ul class="bullets" id="m-decisions"></ul>
+            <h2 class="display-md" style="margin-top:40px">액션 아이템</h2>
+            <div class="cards" id="m-actions"></div>
+          </div>
+          <div class="tile tile-light" id="m-next-tile">
+            <h2 class="display-md">미결 사항</h2>
+            <ul class="bullets" id="m-open"></ul>
+            <h2 class="display-md" style="margin-top:40px">다음 단계</h2>
+            <ul class="bullets" id="m-next"></ul>
+          </div>
+          <div class="tile tile-parchment">
+            <details class="transcript" id="m-transcript-wrap">
+              <summary><h2 class="display-md" style="margin:0">전체 기록</h2><span class="link">펼치기</span></summary>
+              <div id="m-transcript" style="margin-top:12px"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="sticky-bar" id="minutes-bar" hidden>
+          <div class="inner">
+            <button type="button" class="btn btn-pearl" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>복사
+            </button>
+            <button type="button" class="btn btn-pearl" id="download-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>저장
+            </button>
+            <span class="grow"></span>
+            <button type="button" class="btn btn-primary" id="share-btn">공유</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SHEETS ============ -->
+    <div class="sheet-backdrop" id="sheet-settings" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="grabber"></div>
+        <div class="sheet-head"><h2 id="settings-title">설정</h2><button type="button" class="link btn" data-close>완료</button></div>
+        <div class="field">
+          <span class="label">번역 언어</span>
+          <div class="segmented" id="target-lang"></div>
+        </div>
+        <div class="field">
+          <label for="terms">전문 용어 <span class="caption">(쉼표로 구분 · 인식/번역 정확도 향상)</span></label>
+          <textarea id="terms" class="input" placeholder="예: HBM4, TSV, 파운드리, CoWoS, EUV"></textarea>
+        </div>
+        <div class="field">
+          <label for="dev-key">Soniox API 키 <span class="caption">(서버 없이 개발할 때만)</span></label>
+          <input id="dev-key" class="input" type="password" autocomplete="off" placeholder="서버에 설정했다면 비워 두세요" />
+        </div>
+        <div class="field toggle-row">
+          <div><strong style="font-weight:600">데모 모드</strong><div class="caption">마이크 없이 샘플 회의를 재생합니다.</div></div>
+          <label class="switch"><input type="checkbox" id="demo-toggle" /><span></span></label>
+        </div>
+        <p class="fine" style="margin-top:24px">설정은 이 기기의 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-end" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="grabber"></div>
+        <h2 class="tagline" id="end-title" style="margin-top:8px">회의를 종료할까요?</h2>
+        <p class="caption" id="end-desc">받아쓰기를 마치고 회의록을 작성합니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-hero" id="end-confirm">종료하고 회의록 작성</button>
+          <button type="button" class="btn btn-ghost" data-close>계속 진행</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-rename" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rename-title">
+        <div class="grabber"></div>
+        <div class="person" style="margin-top:8px"><span class="avatar lg" id="rename-avatar">A</span><h2 class="tagline" id="rename-title" style="margin:0">화자 이름</h2></div>
+        <div class="field">
+          <input id="rename-input" class="input" type="text" placeholder="예: 김 부장, Mr. Tanaka" autocomplete="off" enterkeyhint="done" />
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-hero" id="rename-save">저장</button>
+          <button type="button" class="btn btn-ghost" data-close>취소</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+const __PCM_WORKLET_URL = URL.createObjectURL(new Blob(["/**\n * AudioWorklet: 마이크 Float32 → 16kHz mono PCM s16le, 약 100ms 단위로 메인 스레드에 전달.\n * iOS Safari 등은 AudioContext 샘플레이트를 바꿀 수 없으므로 여기서 선형 보간으로 리샘플한다.\n */\nconst TARGET_RATE = 16000;\nconst CHUNK_SAMPLES = 1600; // 100ms @16kHz\n\nclass PcmProcessor extends AudioWorkletProcessor {\n  constructor() {\n    super();\n    this.ratio = sampleRate / TARGET_RATE;\n    this.pos = 0; // 다음 출력 샘플의 입력 위치 (현재 블록 기준)\n    this.last = 0; // 이전 블록의 마지막 샘플 (보간용)\n    this.out = new Int16Array(CHUNK_SAMPLES);\n    this.outLen = 0;\n  }\n\n  process(inputs) {\n    const input = inputs[0];\n    if (!input || input.length === 0) return true;\n    const ch = input[0];\n    const n = ch.length;\n    // 위치 p 의 값: p<0 이면 이전 블록 마지막 샘플과 보간\n    while (this.pos < n - 1) {\n      const i = Math.floor(this.pos);\n      const frac = this.pos - i;\n      const a = i < 0 ? this.last : ch[i];\n      const b = ch[i + 1];\n      let v = a + (b - a) * frac;\n      v = Math.max(-1, Math.min(1, v));\n      this.out[this.outLen++] = v < 0 ? v * 0x8000 : v * 0x7fff;\n      if (this.outLen === CHUNK_SAMPLES) {\n        const buf = this.out.buffer.slice(0);\n        this.port.postMessage(buf, [buf]);\n        this.outLen = 0;\n      }\n      this.pos += this.ratio;\n    }\n    this.pos -= n;\n    this.last = ch[n - 1];\n    return true;\n  }\n}\n\nregisterProcessor('pcm-processor', PcmProcessor);\n"], { type: 'text/javascript' }));
+
+// ---- js/languages.js ----
+/** 회의에서 자주 쓰는 언어 (코드 → 한국어 이름) */
+const LANGUAGES = {
+  ko: '한국어',
+  en: '영어',
+  ja: '일본어',
+  zh: '중국어',
+  es: '스페인어',
+  fr: '프랑스어',
+  de: '독일어',
+  vi: '베트남어',
+  th: '태국어',
+  id: '인도네시아어',
+  ru: '러시아어',
+  pt: '포르투갈어',
+  it: '이탈리아어',
+  ar: '아랍어',
+  hi: '힌디어',
+};
+
+const languageName = (code) => (code ? LANGUAGES[code] ?? code.toUpperCase() : '감지 중');
+
+// ---- js/transcript.js ----
+/**
+ * Soniox 토큰 스트림 → 화면에 표시할 "발화(세그먼트)" 목록.
+ *
+ * - 확정(final) 토큰은 한 번만 오므로 상태에 누적한다.
+ * - 미확정(non-final) 토큰은 매 응답마다 새로 오므로 상태에 저장하지 않고
+ *   확정 상태 위에 덧씌운 "뷰"로만 계산한다 (buildView).
+ * - 화자나 언어가 바뀌거나 엔드포인트(<end>/<fin>)가 오면 새 세그먼트.
+ * - 번역 토큰(translation_status === 'translation')은 원문 세그먼트에 붙인다.
+ *
+ * @typedef {{ text: string, is_final: boolean, speaker?: string, language?: string,
+ *   source_language?: string, translation_status?: 'original'|'translation'|'none',
+ *   start_ms?: number, end_ms?: number }} Token
+ * @typedef {{ id: number, speaker: string|null, language: string|null,
+ *   kind: 'original'|'none', text: string, partialText: string,
+ *   translation: string, partialTranslation: string,
+ *   startMs?: number, endMs?: number, closed: boolean }} Segment
+ * @typedef {{ segments: Segment[], nextId: number }} TranscriptState
+ */
+
+const CONTROL_TOKENS = new Set(['<end>', '<fin>']);
+const TRANSLATION_LOOKBACK = 8;
+
+/** @returns {TranscriptState} */
+const emptyTranscript = () => ({ segments: [], nextId: 1 });
+
+class Builder {
+  /** @param {TranscriptState} state @param {boolean} partial */
+  constructor(state, partial) {
+    this.partial = partial;
+    this.segs = state.segments.slice();
+    this.nextId = state.nextId;
+    this.touched = new Set();
+  }
+
+  /** copy-on-write: 바뀌는 세그먼트만 복제 (이전 렌더 상태 보존) */
+  mut(idx) {
+    const s = this.segs[idx];
+    if (this.touched.has(s.id)) return s;
+    const copy = { ...s };
+    this.segs[idx] = copy;
+    this.touched.add(copy.id);
+    return copy;
+  }
+
+  create(init) {
+    const seg = {
+      id: this.nextId++,
+      speaker: null,
+      language: null,
+      kind: 'original',
+      text: '',
+      partialText: '',
+      translation: '',
+      partialTranslation: '',
+      closed: false,
+      ...init,
+    };
+    this.segs.push(seg);
+    this.touched.add(seg.id);
+    return this.segs.length - 1;
+  }
+
+  closeCurrent() {
+    const idx = this.segs.length - 1;
+    if (idx >= 0 && !this.segs[idx].closed) this.mut(idx).closed = true;
+  }
+
+  /** @param {Token} tok */
+  addOriginal(tok) {
+    const lastIdx = this.segs.length - 1;
+    const cur = lastIdx >= 0 ? this.segs[lastIdx] : undefined;
+    const speaker = tok.speaker ?? cur?.speaker ?? null;
+    const language = tok.language ?? cur?.language ?? null;
+    const kind = tok.translation_status === 'original' ? 'original' : 'none';
+
+    const idx =
+      !cur || cur.closed || cur.speaker !== speaker || cur.language !== language
+        ? this.create({ speaker, language, kind })
+        : lastIdx;
+    const seg = this.mut(idx);
+    if (kind === 'original') seg.kind = 'original';
+    if (this.partial) seg.partialText += tok.text;
+    else seg.text += tok.text;
+    if (seg.startMs === undefined && tok.start_ms !== undefined) seg.startMs = tok.start_ms;
+    if (tok.end_ms !== undefined) seg.endMs = tok.end_ms;
+  }
+
+  /** @param {Token} tok */
+  addTranslation(tok) {
+    let idx = this.findTranslationTarget(tok);
+    if (idx < 0) idx = this.create({ speaker: tok.speaker ?? null, language: tok.source_language ?? null });
+    const target = this.mut(idx);
+    if (this.partial) target.partialTranslation += tok.text;
+    else target.translation += tok.text;
+  }
+
+  /**
+   * 번역은 원문보다 늦게 온다. 같은 화자·같은 원문 언어의 가장 최근 세그먼트에 붙이되,
+   * 그 앞의 같은 화자/언어 세그먼트가 이미 닫혔는데 번역이 하나도 없으면
+   * (엔드포인트 직후 번역이 늦게 도착) 그쪽에 붙인다.
+   */
+  findTranslationTarget(tok) {
+    const matches = [];
+    const stop = Math.max(0, this.segs.length - TRANSLATION_LOOKBACK);
+    for (let i = this.segs.length - 1; i >= stop && matches.length < 2; i--) {
+      const s = this.segs[i];
+      if (s.kind !== 'original') continue;
+      if (tok.source_language && s.language && s.language !== tok.source_language) continue;
+      if (tok.speaker && s.speaker && s.speaker !== tok.speaker) continue;
+      matches.push(i);
+    }
+    if (matches.length === 0) {
+      for (let i = this.segs.length - 1; i >= stop; i--) {
+        const s = this.segs[i];
+        if (s.kind === 'original' && (!tok.source_language || s.language === tok.source_language)) return i;
+      }
+      return -1;
+    }
+    const hasTr = (s) => (s.translation + s.partialTranslation).trim().length > 0;
+    const [newest, older] = matches;
+    if (older !== undefined && this.segs[older].closed && !hasTr(this.segs[older]) && !hasTr(this.segs[newest])) {
+      return older;
+    }
+    return newest;
+  }
+
+  /** @param {Token[]} tokens */
+  ingest(tokens) {
+    for (const tok of tokens) {
+      if (CONTROL_TOKENS.has(tok.text)) {
+        this.closeCurrent();
+        continue;
+      }
+      if (!tok.text) continue;
+      if (tok.translation_status === 'translation') this.addTranslation(tok);
+      else this.addOriginal(tok);
+    }
+  }
+}
+
+/** 확정 토큰을 상태에 누적 (불변 업데이트) */
+function applyFinalTokens(state, tokens) {
+  if (!tokens.length) return state;
+  const b = new Builder(state, false);
+  b.ingest(tokens);
+  return { segments: b.segs, nextId: b.nextId };
+}
+
+/** 확정 상태 + 현재 미확정 토큰 → 표시용 세그먼트 */
+function buildView(state, nonFinal) {
+  if (!nonFinal.length) return state.segments;
+  const b = new Builder(state, true);
+  b.ingest(nonFinal);
+  return b.segs;
+}
+
+function splitTokens(tokens) {
+  const final = [];
+  const nonFinal = [];
+  for (const t of tokens) (t.is_final ? final : nonFinal).push(t);
+  return { final, nonFinal };
+}
+
+/** 재연결된 세션은 화자 번호가 1부터 다시 시작하므로 접두어로 구분 */
+function namespaceSpeakers(tokens, sessionIndex) {
+  if (sessionIndex <= 1) return tokens;
+  return tokens.map((t) => (t.speaker ? { ...t, speaker: `${sessionIndex}-${t.speaker}` } : t));
+}
+
+/** 0 → A, 1 → B, … 25 → Z, 26 → AA */
+function letterFor(index) {
+  let s = '';
+  let n = index;
+  do {
+    s = String.fromCharCode(65 + (n % 26)) + s;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return s;
+}
+
+/**
+ * 원시 화자 ID("1","2","2-1"…)를 등장 순서대로 A, B, C…로 매핑.
+ * map 은 회의 동안 유지되어 같은 화자는 항상 같은 글자를 갖는다.
+ * @param {Segment[]} segments @param {Map<string,string>} map
+ */
+function assignSpeakerLetters(segments, map) {
+  for (const s of segments) {
+    if (s.speaker && !map.has(s.speaker)) map.set(s.speaker, letterFor(map.size));
+  }
+  return map;
+}
+
+function formatTime(ms) {
+  if (ms === undefined || ms === null || Number.isNaN(ms)) return '--:--';
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+  const s = String(total % 60).padStart(2, '0');
+  return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+}
+
+// ---- js/soniox.js ----
+/**
+ * Soniox 실시간 WebSocket 세션.
+ * (첫 오디오) → 임시 키 발급 → 연결 → 설정 JSON → PCM s16le 바이너리 스트리밍
+ * → 응답 토큰 수신 → 종료 시 빈 프레임("") → finished 응답 후 종료.
+ * 참고: https://soniox.com/docs/api-reference/stt/websocket-api
+ */
+const SONIOX_WS_URL = 'wss://stt-rt.soniox.com/transcribe-websocket';
+
+class SonioxSession {
+  /**
+   * @param {{ getApiKey: () => Promise<string>, config: object, sampleRate: number,
+   *   onResponse: (r: any) => void, onError: (msg: string, fatal: boolean) => void,
+   *   onOpen?: () => void, onClose: (expected: boolean) => void, url?: string }} opts
+   */
+  constructor(opts) {
+    this.opts = opts;
+    this.ws = null;
+    this.state = 'idle'; // idle | connecting | open | finishing | closed
+    this.queue = [];
+    this.queuedBytes = 0;
+    this.lastSendAt = 0;
+    this.keepAliveTimer = null;
+    this.finishTimer = null;
+    this.stopRequested = false;
+  }
+
+  get isActive() {
+    return this.state === 'connecting' || this.state === 'open' || this.state === 'finishing';
+  }
+
+  /** @param {ArrayBuffer} chunk PCM s16le mono */
+  sendAudio(chunk) {
+    if (this.state === 'closed' || this.state === 'finishing') return;
+    if (this.state === 'idle') this.connect();
+    if (this.state === 'open') {
+      this.ws.send(chunk);
+      this.lastSendAt = Date.now();
+      return;
+    }
+    // 연결 전: 최대 ~30초 분량까지 버퍼링
+    const max = this.opts.sampleRate * 2 * 30;
+    this.queue.push(chunk);
+    this.queuedBytes += chunk.byteLength;
+    while (this.queuedBytes > max && this.queue.length > 1) this.queuedBytes -= this.queue.shift().byteLength;
+  }
+
+  /** 진행 중인 미확정 토큰을 즉시 확정 */
+  finalize() {
+    this.sendJson({ type: 'finalize' });
+  }
+
+  stop(timeoutMs = 8000) {
+    this.stopRequested = true;
+    if (this.state === 'idle') return this.teardown(true);
+    if (this.state === 'connecting') {
+      this.state = 'finishing';
+      return;
+    }
+    if (this.state !== 'open') return;
+    this.state = 'finishing';
+    this.ws.send('');
+    this.finishTimer = setTimeout(() => this.teardown(true), timeoutMs);
+  }
+
+  cancel() {
+    this.stopRequested = true;
+    this.teardown(true);
+  }
+
+  sendJson(msg) {
+    if (this.state === 'open' && this.ws) {
+      this.ws.send(JSON.stringify(msg));
+      this.lastSendAt = Date.now();
+    }
+  }
+
+  async connect() {
+    this.state = 'connecting';
+    let apiKey;
+    try {
+      apiKey = await this.opts.getApiKey();
+    } catch (e) {
+      this.opts.onError(`음성 인식 키를 받지 못했습니다: ${e.message ?? e}`, true);
+      return this.teardown(false);
+    }
+    if (this.stopRequested && this.state !== 'finishing') return this.teardown(true);
+
+    const ws = new WebSocket(this.opts.url ?? SONIOX_WS_URL);
+    ws.binaryType = 'arraybuffer';
+    this.ws = ws;
+
+    ws.onopen = () => {
+      ws.send(
+        JSON.stringify({
+          ...this.opts.config,
+          api_key: apiKey,
+          audio_format: 'pcm_s16le',
+          sample_rate: this.opts.sampleRate,
+          num_channels: 1,
+        }),
+      );
+      const wasFinishing = this.state === 'finishing';
+      this.state = 'open';
+      for (const c of this.queue) ws.send(c);
+      this.queue = [];
+      this.queuedBytes = 0;
+      this.lastSendAt = Date.now();
+      this.keepAliveTimer = setInterval(() => {
+        if (Date.now() - this.lastSendAt >= 5000) this.sendJson({ type: 'keepalive' });
+      }, 5000);
+      this.opts.onOpen?.();
+      if (wasFinishing) this.stop();
+    };
+
+    ws.onmessage = (ev) => {
+      let res;
+      try {
+        res = JSON.parse(ev.data);
+      } catch {
+        return;
+      }
+      if (res.error_code) {
+        this.opts.onError(`음성 인식 오류 ${res.error_code}: ${res.error_message ?? ''}`, true);
+        return this.teardown(false);
+      }
+      this.opts.onResponse(res);
+      if (res.finished) this.teardown(true);
+    };
+
+    ws.onclose = (ev) => {
+      if (this.state === 'closed') return;
+      const expected = this.stopRequested || this.state === 'finishing';
+      if (!expected) this.opts.onError(`연결이 끊어졌습니다 (code ${ev.code}). 다시 연결합니다…`, false);
+      this.teardown(expected, false);
+    };
+  }
+
+  teardown(expected, closeSocket = true) {
+    if (this.state === 'closed') return;
+    this.state = 'closed';
+    clearInterval(this.keepAliveTimer);
+    clearTimeout(this.finishTimer);
+    this.queue = [];
+    this.queuedBytes = 0;
+    const ws = this.ws;
+    this.ws = null;
+    if (ws && closeSocket) {
+      ws.onopen = ws.onmessage = ws.onclose = null;
+      try {
+        ws.close();
+      } catch {
+        /* ignore */
+      }
+    }
+    this.opts.onClose(expected);
+  }
+}
+
+// ---- js/mic.js ----
+/** 마이크 캡처: getUserMedia → AudioWorklet(16kHz PCM s16le) → onChunk(ArrayBuffer) */
+const MIC_SAMPLE_RATE = 16000;
+
+class Mic {
+  constructor(onChunk, onLevel) {
+    this.onChunk = onChunk;
+    this.onLevel = onLevel;
+    this.ctx = null;
+    this.stream = null;
+    this.node = null;
+    this.analyser = null;
+    this.raf = 0;
+  }
+
+  async start() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error('이 브라우저는 마이크를 지원하지 않습니다. HTTPS 주소로 접속했는지 확인하세요.');
+    }
+    this.stream = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = this.ctx.createMediaStreamSource(this.stream);
+    try {
+      await this.ctx.audioWorklet.addModule(__PCM_WORKLET_URL);
+      this.node = new AudioWorkletNode(this.ctx, 'pcm-processor');
+      this.node.port.onmessage = (e) => this.onChunk(e.data);
+    } catch {
+      // 파일로 연 페이지(file://) 등 워클릿을 못 쓰는 환경: ScriptProcessor 로 대체
+      const resampler = new Resampler(this.ctx.sampleRate, (buf) => this.onChunk(buf));
+      this.node = this.ctx.createScriptProcessor(4096, 1, 1);
+      this.node.onaudioprocess = (e) => resampler.push(e.inputBuffer.getChannelData(0));
+    }
+    src.connect(this.node);
+    // 출력은 무음으로 연결해야 일부 브라우저에서 process()가 계속 호출된다.
+    const mute = this.ctx.createGain();
+    mute.gain.value = 0;
+    this.node.connect(mute).connect(this.ctx.destination);
+
+    if (this.onLevel) {
+      this.analyser = this.ctx.createAnalyser();
+      this.analyser.fftSize = 512;
+      src.connect(this.analyser);
+      const data = new Uint8Array(this.analyser.fftSize);
+      const tick = () => {
+        this.analyser.getByteTimeDomainData(data);
+        let sum = 0;
+        for (const v of data) sum += (v - 128) ** 2;
+        this.onLevel(Math.min(1, Math.sqrt(sum / data.length) / 40));
+        this.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+    if (this.ctx.state === 'suspended') await this.ctx.resume();
+  }
+
+  async pause() {
+    this.stream?.getTracks().forEach((t) => (t.enabled = false));
+    await this.ctx?.suspend();
+  }
+
+  async resume() {
+    this.stream?.getTracks().forEach((t) => (t.enabled = true));
+    await this.ctx?.resume();
+  }
+
+  stop() {
+    cancelAnimationFrame(this.raf);
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.node?.disconnect();
+    this.ctx?.close().catch(() => {});
+    this.ctx = this.stream = this.node = this.analyser = null;
+    this.onLevel?.(0);
+  }
+}
+
+/** pcm-worklet.js 와 같은 16kHz 선형 보간 리샘플러 (메인 스레드용) */
+class Resampler {
+  constructor(inputRate, onChunk) {
+    this.ratio = inputRate / MIC_SAMPLE_RATE;
+    this.onChunk = onChunk;
+    this.pos = 0;
+    this.last = 0;
+    this.out = new Int16Array(1600);
+    this.outLen = 0;
+  }
+
+  push(ch) {
+    const n = ch.length;
+    while (this.pos < n - 1) {
+      const i = Math.floor(this.pos);
+      const frac = this.pos - i;
+      const a = i < 0 ? this.last : ch[i];
+      const v = Math.max(-1, Math.min(1, a + (ch[i + 1] - a) * frac));
+      this.out[this.outLen++] = v < 0 ? v * 0x8000 : v * 0x7fff;
+      if (this.outLen === this.out.length) {
+        this.onChunk(this.out.buffer.slice(0));
+        this.outLen = 0;
+      }
+      this.pos += this.ratio;
+    }
+    this.pos -= n;
+    this.last = ch[n - 1];
+  }
+}
+
+// ---- js/demo.js ----
+/**
+ * 데모 모드: 마이크·서버 없이 Soniox 응답과 같은 형식의 토큰 스트림을 재생.
+ */
+const SCRIPT = [
+  { speaker: '1', language: 'en', text: "Good morning everyone. Let's start with the HBM4 qualification status.", translation: '안녕하세요 여러분. HBM4 퀄 테스트 현황부터 시작하겠습니다.' },
+  { speaker: '2', language: 'ko', text: '네, 이번 주에 12단 샘플 신뢰성 테스트를 마쳤습니다.' },
+  { speaker: '3', language: 'ja', text: 'ありがとうございます。歩留まりはどのくらいですか?', translation: '감사합니다. 수율은 어느 정도인가요?' },
+  { speaker: '2', language: 'ko', text: '목표 대비 조금 낮지만 다음 달에는 개선될 것으로 봅니다.' },
+  { speaker: '1', language: 'en', text: 'Okay. Can we get the TSV defect data by Friday?', translation: '알겠습니다. 금요일까지 TSV 결함 데이터를 받을 수 있을까요?' },
+  { speaker: '4', language: 'zh', text: '没问题,我们会在周五之前发送报告。', translation: '문제없습니다. 금요일 전까지 보고서를 보내드리겠습니다.' },
+  { speaker: '3', language: 'ja', text: '次回の会議は来週の火曜日にしましょう。', translation: '다음 회의는 다음 주 화요일로 하죠.' },
+];
+
+const pieces = (text, spaced) => (spaced ? text.split(/(?=\s)/) : Array.from(text));
+
+function* utteranceFrames(u, t0) {
+  const spaced = !['ja', 'zh'].includes(u.language);
+  const p = pieces(u.text, spaced);
+  const status = u.translation ? 'original' : 'none';
+  const tok = (text, i, is_final) => ({
+    text,
+    is_final,
+    speaker: u.speaker,
+    language: u.language,
+    translation_status: status,
+    start_ms: t0 + i * 250,
+    end_ms: t0 + i * 250 + 200,
+  });
+  const step = spaced ? 1 : 3;
+  let finalized = 0;
+  for (let i = step; i <= p.length + step - 1; i += step) {
+    const upto = Math.min(i, p.length);
+    const newFinal = Math.max(0, upto - 2 * step);
+    const tokens = [];
+    for (let k = finalized; k < newFinal; k++) tokens.push(tok(p[k], k, true));
+    finalized = Math.max(finalized, newFinal);
+    for (let k = finalized; k < upto; k++) tokens.push(tok(p[k], k, false));
+    yield { tokens };
+  }
+  const rest = [];
+  for (let k = finalized; k < p.length; k++) rest.push(tok(p[k], k, true));
+  rest.push({ text: '<end>', is_final: true });
+  yield { tokens: rest };
+
+  if (u.translation) {
+    const tp = pieces(u.translation, true);
+    const tr = (text, is_final) => ({
+      text,
+      is_final,
+      speaker: u.speaker,
+      language: 'ko',
+      source_language: u.language,
+      translation_status: 'translation',
+    });
+    yield { tokens: tp.slice(0, Math.ceil(tp.length / 2)).map((w) => tr(w, false)) };
+    yield { tokens: tp.map((w) => tr(w, false)) };
+    yield { tokens: tp.map((w) => tr(w, true)) };
+  }
+}
+
+class DemoPlayer {
+  constructor(onResponse, onDone, frameMs = 200) {
+    this.onResponse = onResponse;
+    this.onDone = onDone;
+    this.frameMs = frameMs;
+    this.frames = null;
+    this.timer = null;
+    this.paused = false;
+  }
+
+  start() {
+    this.frames = (function* () {
+      let t = 0;
+      for (const u of SCRIPT) {
+        yield* utteranceFrames(u, t);
+        t += 6000;
+      }
+    })();
+    this.paused = false;
+    this.tick();
+  }
+
+  pause() {
+    this.paused = true;
+    clearTimeout(this.timer);
+  }
+
+  resume() {
+    if (!this.frames || !this.paused) return;
+    this.paused = false;
+    this.tick();
+  }
+
+  stop() {
+    clearTimeout(this.timer);
+    this.frames = null;
+  }
+
+  tick = () => {
+    if (!this.frames || this.paused) return;
+    const next = this.frames.next();
+    if (next.done) {
+      this.frames = null;
+      this.onDone();
+      return;
+    }
+    this.onResponse(next.value);
+    this.timer = setTimeout(this.tick, this.frameMs);
+  };
+}
+
+// ---- js/minutes.js ----
+/** 회의록: 전사 정리, 서버(Claude) 요청, 로컬 대체본, 마크다운 내보내기 */
+
+/**
+ * 표시/전송용 발화 목록
+ * @returns {{ time: string, startMs?: number, speaker: string, name: string, language: string|null,
+ *   original: string, translation: string, isTarget: boolean }[]}
+ */
+function transcriptLines(segments, letters, names) {
+  const out = [];
+  for (const s of segments) {
+    const original = (s.text + s.partialText).trim();
+    const translation = (s.translation + s.partialTranslation).trim();
+    if (!original && !translation) continue;
+    const letter = (s.speaker && letters.get(s.speaker)) || '?';
+    out.push({
+      time: formatTime(s.startMs),
+      startMs: s.startMs,
+      speaker: letter,
+      name: names[letter] || `화자 ${letter}`,
+      language: s.language,
+      original,
+      translation: s.kind === 'original' ? translation : '',
+      isTarget: s.kind === 'none',
+    });
+  }
+  return out;
+}
+
+function speakerStats(lines) {
+  const map = new Map();
+  for (const l of lines) {
+    const st = map.get(l.speaker) ?? { speaker: l.speaker, name: l.name, count: 0, languages: new Set() };
+    st.count += 1;
+    if (l.language) st.languages.add(l.language);
+    map.set(l.speaker, st);
+  }
+  return [...map.values()].map((s) => ({ ...s, languages: [...s.languages] }));
+}
+
+/** 서버에 회의록 생성 요청 (Claude). 실패 시 예외 */
+async function requestMinutes({ title, lines, durationMs }) {
+  const res = await fetch('/api/minutes', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title,
+      durationMs,
+      transcript: lines.map(({ time, speaker, name, language, original, translation }) => ({
+        time,
+        speaker,
+        name,
+        language,
+        original,
+        translation,
+      })),
+    }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `회의록 서버 응답 ${res.status}`);
+  return body.minutes;
+}
+
+/** AI 요약을 쓸 수 없을 때의 기본 회의록 */
+function localMinutes({ title, lines }) {
+  const stats = speakerStats(lines);
+  return {
+    title: title || '회의',
+    summary:
+      'AI 요약을 사용할 수 없어 발화 기록을 기준으로 정리했습니다. 서버에 ANTHROPIC_API_KEY 를 설정하면 요약·결정 사항·액션 아이템이 자동으로 작성됩니다.',
+    attendees: stats.map((s) => ({
+      speaker: s.speaker,
+      name: s.name,
+      languages: s.languages.map(languageName),
+      role: `발언 ${s.count}회`,
+    })),
+    topics: [],
+    decisions: [],
+    action_items: [],
+    open_questions: [],
+    next_steps: [],
+  };
+}
+
+function minutesToMarkdown(m, meta, lines) {
+  const md = [];
+  md.push(`# ${m.title}`, '');
+  md.push(`- 일시: ${meta.date}`, `- 진행 시간: ${meta.duration}`);
+  if (meta.languages?.length) md.push(`- 사용 언어: ${meta.languages.join(', ')}`);
+  md.push('', '## 참석자');
+  for (const a of m.attendees) md.push(`- **${a.name}** (화자 ${a.speaker})${a.languages?.length ? ` · ${a.languages.join(', ')}` : ''}${a.role ? ` — ${a.role}` : ''}`);
+  md.push('', '## 요약', m.summary);
+  if (m.topics.length) {
+    md.push('', '## 주요 논의');
+    for (const t of m.topics) {
+      md.push(`### ${t.title}`);
+      for (const p of t.points) md.push(`- ${p}`);
+    }
+  }
+  const list = (h, arr) => arr.length && md.push('', `## ${h}`, ...arr.map((x) => `- ${x}`));
+  list('결정 사항', m.decisions);
+  if (m.action_items.length) {
+    md.push('', '## 액션 아이템', '| 할 일 | 담당 | 기한 |', '|---|---|---|');
+    for (const a of m.action_items) md.push(`| ${a.task} | ${a.owner || '-'} | ${a.due || '-'} |`);
+  }
+  list('미결 사항', m.open_questions);
+  list('다음 단계', m.next_steps);
+  md.push('', '## 전체 기록');
+  for (const l of lines) {
+    md.push(`**[${l.time}] ${l.name} · ${languageName(l.language)}**  `, l.original + (l.translation ? `  \n→ ${l.translation}` : ''), '');
+  }
+  return md.join('\n');
+}
+
+// ---- js/app.js ----
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined && c !== false) n.append(c);
+  return n;
+};
+
+/* ------------------------------------------------------------------ */
+/* 저장소                                                              */
+/* ------------------------------------------------------------------ */
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(`mt/${key}`);
+      return v ? { ...fallback, ...JSON.parse(v) } : fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(`mt/${key}`, JSON.stringify(value));
+    } catch {
+      /* 저장 공간 부족 등 */
+    }
+  },
+};
+const settings = store.get('settings', { langs: ['ko', 'en', 'ja', 'zh'], target: 'ko', terms: '', devKey: '', demo: false });
+const saveSettings = () => store.set('settings', settings);
+
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem('mt/history') || '[]');
+  } catch {
+    return [];
+  }
+}
+function saveHistory(list) {
+  try {
+    localStorage.setItem('mt/history', JSON.stringify(list.slice(0, 20)));
+  } catch {
+    /* ignore */
+  }
+}
+
+let serverCfg = { reachable: false, stt: false, minutes: false };
+
+/* ------------------------------------------------------------------ */
+/* 공통 UI                                                             */
+/* ------------------------------------------------------------------ */
+function showView(name) {
+  for (const v of ['home', 'live', 'minutes']) $(`view-${v}`).hidden = v !== name;
+  document.querySelector('.toast')?.remove();
+  window.scrollTo(0, 0);
+}
+
+let toastTimer;
+function toast(msg, ms = 3200) {
+  document.querySelector('.toast')?.remove();
+  const t = el('div', { class: 'toast', role: 'status', text: msg });
+  document.body.append(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), ms);
+}
+
+function openSheet(id) {
+  $(id).hidden = false;
+}
+function closeSheet(id) {
+  $(id).hidden = true;
+}
+for (const sheet of document.querySelectorAll('.sheet-backdrop')) {
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || e.target.closest('[data-close]')) closeSheet(sheet.id);
+  });
+}
+
+const fmtDate = (ts) =>
+  new Date(ts).toLocaleString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const fmtDuration = (ms) => {
+  const min = Math.max(1, Math.round(ms / 60000));
+  return min >= 60 ? `${Math.floor(min / 60)}시간 ${min % 60}분` : `${min}분`;
+};
+
+/* ------------------------------------------------------------------ */
+/* 홈                                                                  */
+/* ------------------------------------------------------------------ */
+function renderHomeLangs() {
+  const box = $('home-langs');
+  box.replaceChildren(
+    ...Object.entries(LANGUAGES).map(([code, name]) =>
+      el('button', {
+        type: 'button',
+        class: 'chip',
+        'aria-pressed': String(settings.langs.includes(code)),
+        text: name,
+        onclick: () => {
+          settings.langs = settings.langs.includes(code) ? settings.langs.filter((c) => c !== code) : [...settings.langs, code];
+          saveSettings();
+          renderHomeLangs();
+        },
+      }),
+    ),
+  );
+}
+
+function renderRecent() {
+  const list = loadHistory();
+  $('recent-title').textContent = list.length ? '지난 회의를 다시 보세요.' : '회의가 끝나면 여기에 모입니다.';
+  $('features').hidden = list.length > 0;
+  $('recent-list').replaceChildren(
+    ...list.map((rec) =>
+      el(
+        'li',
+        {},
+        el(
+          'button',
+          { type: 'button', onclick: () => openRecord(rec) },
+          el('div', { class: 'meta' }, el('strong', { text: rec.title }), el('span', { class: 'caption', text: `${fmtDate(rec.createdAt)} · ${fmtDuration(rec.durationMs)} · ${rec.attendeeCount}명` })),
+          el('span', { class: 'chev', text: '›' }),
+        ),
+      ),
+    ),
+  );
+}
+
+function renderServerNote() {
+  const note = $('server-note');
+  if (settings.demo) {
+    note.hidden = false;
+    note.textContent = '데모 모드가 켜져 있습니다. 설정에서 끌 수 있어요.';
+  } else if (!serverCfg.stt && !settings.devKey) {
+    note.hidden = false;
+    note.textContent =
+      location.protocol === 'file:'
+        ? '설정에서 Soniox API 키를 입력하면 실제 회의에 쓸 수 있어요. 지금은 데모로 체험할 수 있습니다.'
+        : '음성 인식 서버가 아직 연결되지 않았습니다. 지금은 데모로 체험할 수 있어요.';
+  } else {
+    note.hidden = true;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 설정 시트                                                           */
+/* ------------------------------------------------------------------ */
+function renderSettings() {
+  $('target-lang').replaceChildren(
+    ...['ko', 'en', 'ja', 'zh'].map((code) =>
+      el('button', {
+        type: 'button',
+        'aria-pressed': String(settings.target === code),
+        text: LANGUAGES[code],
+        onclick: () => {
+          settings.target = code;
+          saveSettings();
+          renderSettings();
+        },
+      }),
+    ),
+  );
+  $('terms').value = settings.terms;
+  $('dev-key').value = settings.devKey;
+  $('demo-toggle').checked = settings.demo;
+}
+$('open-settings').onclick = () => {
+  renderSettings();
+  openSheet('sheet-settings');
+};
+$('terms').oninput = (e) => {
+  settings.terms = e.target.value;
+  saveSettings();
+};
+$('dev-key').oninput = (e) => {
+  settings.devKey = e.target.value.trim();
+  saveSettings();
+  renderServerNote();
+};
+$('demo-toggle').onchange = (e) => {
+  settings.demo = e.target.checked;
+  saveSettings();
+  renderServerNote();
+};
+
+/* ------------------------------------------------------------------ */
+/* 회의 진행                                                           */
+/* ------------------------------------------------------------------ */
+const MAX_RECONNECTS = 5;
+let m = null; // 진행 중인 회의 상태
+
+function newMeeting(demo) {
+  return {
+    title: $('meeting-title').value.trim() || `${new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })} 회의`,
+    createdAt: Date.now(),
+    demo,
+    status: 'starting', // starting | recording | paused | stopping | done
+    final: emptyTranscript(),
+    nonFinal: [],
+    view: [],
+    letters: new Map(),
+    names: {},
+    sessionIdx: 0,
+    reconnects: 0,
+    session: null,
+    mic: null,
+    player: null,
+    clock: { base: 0, since: null },
+    wakeLock: null,
+    filterLang: null,
+    filterSpeaker: null,
+    mode: 'both',
+    rendered: new Map(), // seg.id → { seg, node }
+    renderKey: '',
+  };
+}
+
+function elapsed() {
+  if (!m) return 0;
+  return m.clock.base + (m.clock.since ? Date.now() - m.clock.since : 0);
+}
+
+function setStatus(status) {
+  m.status = status;
+  if (status === 'recording' && m.clock.since === null) m.clock.since = Date.now();
+  if (status !== 'recording' && m.clock.since !== null) {
+    m.clock.base += Date.now() - m.clock.since;
+    m.clock.since = null;
+  }
+  const label = { starting: '연결 중', recording: '받아쓰는 중', paused: '일시정지', stopping: '마무리 중', done: '종료' }[status];
+  $('live-status').textContent = m.demo ? `${label} · 데모` : label;
+  $('live-dot').classList.toggle('pulse', status === 'recording');
+  $('icon-pause').hidden = status === 'paused';
+  $('icon-play').hidden = status !== 'paused';
+  $('pause-btn').setAttribute('aria-label', status === 'paused' ? '계속' : '일시정지');
+  $('pause-btn').disabled = !(status === 'recording' || status === 'paused');
+  $('end-btn').disabled = status === 'stopping' || status === 'done';
+}
+
+setInterval(() => {
+  if (m && !$('view-live').hidden) $('live-timer').textContent = formatTime(elapsed());
+}, 500);
+
+async function requestWakeLock() {
+  try {
+    if (m && 'wakeLock' in navigator && document.visibilityState === 'visible') m.wakeLock = await navigator.wakeLock.request('screen');
+  } catch {
+    /* 지원 안 함 */
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (m && (m.status === 'recording' || m.status === 'paused') && document.visibilityState === 'visible') requestWakeLock();
+});
+
+async function getApiKey() {
+  if (settings.devKey) return settings.devKey;
+  const res = await fetch('/api/soniox-token', { method: 'POST' });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.apiKey) throw new Error(body.error || `서버 응답 ${res.status}`);
+  return body.apiKey;
+}
+
+function sttConfig() {
+  const terms = settings.terms
+    .split(/[,\n]/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+  return {
+    model: serverCfg.sttModel || 'stt-rt-v5',
+    language_hints: settings.langs,
+    enable_speaker_diarization: true,
+    enable_language_identification: true,
+    enable_endpoint_detection: true,
+    translation: { type: 'one_way', target_language: settings.target },
+    ...(terms.length ? { context: { terms } } : {}),
+  };
+}
+
+function handleResponse(res, idx) {
+  if (!m) return;
+  m.reconnects = 0;
+  const tokens = namespaceSpeakers(res.tokens ?? [], idx);
+  const { final, nonFinal } = splitTokens(tokens);
+  m.final = applyFinalTokens(m.final, final);
+  m.nonFinal = nonFinal;
+  scheduleRender();
+}
+
+function promoteNonFinal() {
+  if (!m || !m.nonFinal.length) return;
+  m.final = applyFinalTokens(m.final, m.nonFinal.map((t) => ({ ...t, is_final: true })));
+  m.nonFinal = [];
+  scheduleRender();
+}
+
+function createSession() {
+  const idx = ++m.sessionIdx;
+  const meeting = m;
+  const session = new SonioxSession({
+    getApiKey,
+    config: sttConfig(),
+    sampleRate: MIC_SAMPLE_RATE,
+    onResponse: (res) => handleResponse(res, idx),
+    onError: (msg, fatal) => {
+      toast(msg);
+      if (fatal) meeting.reconnects = MAX_RECONNECTS;
+    },
+    onClose: (expected) => {
+      if (meeting.session !== session) return;
+      meeting.session = null;
+      promoteNonFinal();
+      meeting.onSessionClosed?.();
+      if (!expected && (meeting.status === 'recording' || meeting.status === 'paused')) {
+        meeting.reconnects += 1;
+        if (meeting.reconnects > MAX_RECONNECTS) {
+          toast('음성 인식에 연결할 수 없어 회의를 종료합니다.');
+          finishMeeting();
+        }
+        // 그 외에는 다음 오디오 청크가 도착하면 새 세션이 자동으로 열린다.
+      }
+    },
+  });
+  m.session = session;
+  return session;
+}
+
+function onAudioChunk(chunk) {
+  if (!m || m.status !== 'recording') return;
+  let s = m.session;
+  if (!s || !s.isActive) {
+    if (m.reconnects > MAX_RECONNECTS) return;
+    s = createSession();
+  }
+  s.sendAudio(chunk);
+}
+
+const meterBars = [...document.querySelectorAll('#meter i')];
+function onLevel(level) {
+  meterBars.forEach((b, i) => {
+    const shape = 0.45 + 0.55 * Math.sin(((i + 1) / (meterBars.length + 1)) * Math.PI);
+    b.style.height = `${Math.max(4, Math.round(level * shape * 20))}px`;
+  });
+}
+
+async function startMeeting(forceDemo = false) {
+  let demo = forceDemo || settings.demo;
+  const fallbackToDemo = !demo && !serverCfg.stt && !settings.devKey;
+  if (fallbackToDemo) demo = true;
+  m = newMeeting(demo);
+  $('live-title').textContent = m.title;
+  $('stream').replaceChildren();
+  $('filters').hidden = true;
+  $('live-empty').hidden = false;
+  $('jump').hidden = true;
+  setMode('both');
+  showView('live');
+  $('meter').hidden = demo;
+  if (fallbackToDemo) toast('음성 인식 서버가 설정되지 않아 데모로 시작합니다.');
+  setStatus('starting');
+  renderLive();
+
+  if (demo) {
+    const idx = ++m.sessionIdx;
+    m.player = new DemoPlayer(
+      (res) => handleResponse(res, idx),
+      () => {
+        promoteNonFinal();
+        if (m?.status === 'recording') {
+          setStatus('paused');
+          toast('데모 회의가 끝났습니다. ‘회의 종료’를 눌러 회의록을 만들어 보세요.', 5000);
+        }
+      },
+      demoFrameMs,
+    );
+    setStatus('recording');
+    m.player.start();
+    return;
+  }
+
+  try {
+    m.mic = new Mic(onAudioChunk, onLevel);
+    await m.mic.start();
+    setStatus('recording');
+    requestWakeLock();
+  } catch (e) {
+    m.mic?.stop();
+    m = null;
+    showView('home');
+    toast(e.name === 'NotAllowedError' ? '마이크 권한을 허용해 주세요.' : e.message || String(e), 5000);
+  }
+}
+
+async function togglePause() {
+  if (!m) return;
+  if (m.status === 'recording') {
+    setStatus('paused');
+    if (m.player) m.player.pause();
+    else {
+      await m.mic?.pause();
+      m.session?.finalize(); // 말하던 문장을 확정. 세션은 keepalive 로 유지되어 화자 구분이 이어진다.
+    }
+  } else if (m.status === 'paused') {
+    setStatus('recording');
+    if (m.player) m.player.resume();
+    else await m.mic?.resume();
+  }
+}
+
+/** 받아쓰기를 끝내고 남은 결과를 모두 받는다 */
+async function finishMeeting() {
+  if (!m || m.status === 'stopping' || m.status === 'done') return;
+  setStatus('stopping');
+  m.player?.stop();
+  m.mic?.stop();
+  m.wakeLock?.release?.().catch(() => {});
+  if (m.session?.isActive) {
+    await new Promise((resolve) => {
+      m.onSessionClosed = resolve;
+      m.session.stop();
+      setTimeout(resolve, 9000);
+    });
+  }
+  promoteNonFinal();
+  setStatus('done');
+  await buildMinutes();
+}
+
+/* ------------------------------------------------------------------ */
+/* 실시간 화면 렌더링                                                  */
+/* ------------------------------------------------------------------ */
+let renderQueued = false;
+function scheduleRender() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    renderLive();
+  });
+}
+
+const nameOf = (letter) => (m?.names[letter] ? m.names[letter] : `화자 ${letter}`);
+
+function nearBottom() {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
+}
+
+function renderLive() {
+  if (!m) return;
+  m.view = buildView(m.final, m.nonFinal);
+  assignSpeakerLetters(m.view, m.letters);
+  const segs = m.view.filter((s) => s.text || s.partialText || s.translation || s.partialTranslation);
+
+  // 필터 칩
+  const langCount = new Map();
+  const speakers = [];
+  for (const s of segs) {
+    if (s.language) langCount.set(s.language, (langCount.get(s.language) ?? 0) + 1);
+    const L = s.speaker && m.letters.get(s.speaker);
+    if (L && !speakers.includes(L)) speakers.push(L);
+  }
+  speakers.sort();
+  // 필터/이름이 바뀌면 카드를 전부 다시 그리고, 칩 목록만 바뀌면 칩만 다시 그린다.
+  const chipsKey = JSON.stringify([[...langCount], speakers]);
+  const layoutKey = JSON.stringify([m.filterLang, m.filterSpeaker, m.names]);
+  const key = chipsKey + layoutKey;
+  if (key !== m.renderKey) {
+    const structural = layoutKey !== m.layoutKey;
+    m.renderKey = key;
+    m.layoutKey = layoutKey;
+    renderFilters(langCount, speakers);
+    if (structural) {
+      m.rendered.clear();
+      $('stream').replaceChildren();
+    }
+  }
+  $('filters').hidden = segs.length === 0;
+  $('live-empty').hidden = segs.length > 0;
+  $('live-sub').textContent = `화자 ${speakers.length}명 · 발화 ${segs.length}개${langCount.size ? ` · ${[...langCount.keys()].map(languageName).join(', ')}` : ''}`;
+
+  const visible = segs.filter(
+    (s) => (!m.filterLang || s.language === m.filterLang) && (!m.filterSpeaker || m.letters.get(s.speaker) === m.filterSpeaker),
+  );
+
+  const stick = nearBottom();
+  const stream = $('stream');
+  const keep = new Set();
+  let prev = null;
+  for (const s of visible) {
+    keep.add(s.id);
+    let entry = m.rendered.get(s.id);
+    if (!entry || entry.seg !== s) {
+      const node = utteranceNode(s);
+      if (entry) entry.node.replaceWith(node);
+      entry = { seg: s, node };
+      m.rendered.set(s.id, entry);
+    }
+    const expectedPos = prev ? prev.nextSibling : stream.firstChild;
+    if (entry.node !== expectedPos) stream.insertBefore(entry.node, expectedPos);
+    prev = entry.node;
+  }
+  for (const [id, entry] of m.rendered) {
+    if (!keep.has(id)) {
+      entry.node.remove();
+      m.rendered.delete(id);
+    }
+  }
+  if (stick) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+  else $('jump').hidden = visible.length === 0;
+}
+
+function utteranceNode(s) {
+  const letter = (s.speaker && m.letters.get(s.speaker)) || '?';
+  const isTarget = s.kind === 'none';
+  const orig = s.text.trimStart();
+  const origPartial = orig ? s.partialText : s.partialText.trimStart();
+  const tr = s.translation.trimStart();
+  const trPartial = tr ? s.partialTranslation : s.partialTranslation.trimStart();
+  const hasTr = !!(tr || trPartial);
+  const live = !!(s.partialText || s.partialTranslation) || (!s.closed && !hasTr && !isTarget && m.status === 'recording');
+
+  return el(
+    'li',
+    { class: `utt${isTarget ? ' target' : ''}` },
+    el(
+      'div',
+      { class: 'utt-head' },
+      el('button', { type: 'button', class: 'avatar', 'aria-label': `${nameOf(letter)} 이름 바꾸기`, text: letter, onclick: () => openRename(letter) }),
+      el('div', { class: 'who' }, el('strong', { text: nameOf(letter) }), el('span', { class: 'caption', text: `${languageName(s.language)} · ${formatTime(s.startMs)}` })),
+      live ? el('i', { class: 'live-dot pulse', 'aria-label': '진행 중' }) : null,
+    ),
+    orig || origPartial ? el('p', { class: 'orig' }, orig, origPartial ? el('span', { class: 'partial', text: origPartial }) : null) : null,
+    isTarget
+      ? null
+      : hasTr
+        ? el('p', { class: 'tr' }, tr, trPartial ? el('span', { class: 'partial', text: trPartial }) : null)
+        : el('p', { class: 'pending', text: '번역 중…' }),
+  );
+}
+
+function renderFilters(langCount, speakers) {
+  const chip = (label, pressed, onclick, avatar) =>
+    el('button', { type: 'button', class: 'chip', 'aria-pressed': String(pressed), onclick }, avatar ? el('span', { class: 'avatar sm', text: avatar }) : null, label);
+  $('lang-filter').replaceChildren(
+    chip('모든 언어', !m.filterLang, () => setFilter('filterLang', null)),
+    ...[...langCount].map(([code, n]) =>
+      chip(el('span', {}, languageName(code), ' ', el('span', { class: 'count', text: n })), m.filterLang === code, () =>
+        setFilter('filterLang', m.filterLang === code ? null : code),
+      ),
+    ),
+  );
+  $('speaker-filter').replaceChildren(
+    chip('모든 화자', !m.filterSpeaker, () => setFilter('filterSpeaker', null)),
+    ...speakers.map((L) => chip(nameOf(L), m.filterSpeaker === L, () => setFilter('filterSpeaker', m.filterSpeaker === L ? null : L), L)),
+  );
+}
+
+function setFilter(k, v) {
+  m[k] = v;
+  renderLive();
+}
+
+function setMode(mode) {
+  if (m) m.mode = mode;
+  $('stream').classList.toggle('mode-tr', mode === 'tr');
+  for (const b of $('view-mode').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+}
+$('view-mode').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-mode]');
+  if (b) setMode(b.dataset.mode);
+});
+
+$('jump').onclick = () => {
+  $('jump').hidden = true;
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+};
+window.addEventListener('scroll', () => {
+  if (nearBottom()) $('jump').hidden = true;
+});
+
+/* ------------------------------------------------------------------ */
+/* 화자 이름 바꾸기 (실시간/회의록 공용)                               */
+/* ------------------------------------------------------------------ */
+let renameTarget = null; // { letter, names, after }
+function openRename(letter, names = m?.names, after = () => renderLive()) {
+  if (!names) return;
+  renameTarget = { letter, names, after };
+  $('rename-avatar').textContent = letter;
+  $('rename-title').textContent = `화자 ${letter} 이름`;
+  $('rename-input').value = names[letter] ?? '';
+  openSheet('sheet-rename');
+  setTimeout(() => $('rename-input').focus(), 250);
+}
+function saveRename() {
+  if (!renameTarget) return;
+  const v = $('rename-input').value.trim();
+  if (v) renameTarget.names[renameTarget.letter] = v;
+  else delete renameTarget.names[renameTarget.letter];
+  closeSheet('sheet-rename');
+  renameTarget.after();
+  renameTarget = null;
+}
+$('rename-save').onclick = saveRename;
+$('rename-input').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.isComposing) saveRename();
+});
+
+/* ------------------------------------------------------------------ */
+/* 회의록                                                              */
+/* ------------------------------------------------------------------ */
+let current = null; // 표시 중인 회의록 레코드
+
+async function buildMinutes() {
+  const lines = transcriptLines(m.view, m.letters, m.names);
+  const durationMs = elapsed();
+  if (!lines.length) {
+    m = null;
+    goHome();
+    toast('기록된 발화가 없어 회의록을 만들지 않았습니다.');
+    return;
+  }
+  showView('minutes');
+  $('minutes-loading').hidden = false;
+  $('minutes-body').hidden = true;
+  $('minutes-bar').hidden = true;
+  $('minutes-sub').textContent = m.title;
+
+  const rec = {
+    id: String(m.createdAt),
+    title: m.title,
+    createdAt: m.createdAt,
+    durationMs,
+    names: { ...m.names },
+    lines,
+    attendeeCount: new Set(lines.map((l) => l.speaker)).size,
+    languages: [...new Set(lines.map((l) => l.language).filter(Boolean))],
+    minutes: null,
+    generatedBy: 'local',
+  };
+  m = null;
+  await generateInto(rec);
+  saveHistory([rec, ...loadHistory().filter((r) => r.id !== rec.id)]);
+  showRecord(rec);
+}
+
+async function generateInto(rec) {
+  if (serverCfg.minutes) {
+    try {
+      rec.minutes = await requestMinutes({ title: rec.title, lines: rec.lines, durationMs: rec.durationMs });
+      rec.generatedBy = 'ai';
+      return;
+    } catch (e) {
+      toast(`AI 회의록 작성 실패: ${e.message}. 기본 회의록으로 대신합니다.`, 5000);
+    }
+  }
+  rec.minutes = localMinutes({ title: rec.title, lines: rec.lines });
+  rec.generatedBy = 'local';
+}
+
+function openRecord(rec) {
+  showView('minutes');
+  showRecord(rec);
+}
+
+function applyNames(rec) {
+  for (const l of rec.lines) l.name = rec.names[l.speaker] || `화자 ${l.speaker}`;
+  for (const a of rec.minutes.attendees) if (rec.names[a.speaker]) a.name = rec.names[a.speaker];
+}
+
+function showRecord(rec) {
+  current = rec;
+  applyNames(rec);
+  const mm = rec.minutes;
+  $('minutes-loading').hidden = true;
+  $('minutes-body').hidden = false;
+  $('minutes-bar').hidden = false;
+  $('minutes-sub').textContent = fmtDate(rec.createdAt);
+
+  $('m-eyebrow').textContent = rec.generatedBy === 'ai' ? '회의록 · AI 정리' : '회의록 · 기본 정리';
+  $('m-title').textContent = mm.title || rec.title;
+  $('m-meta').replaceChildren(
+    el('span', { text: fmtDate(rec.createdAt) }),
+    el('span', { text: fmtDuration(rec.durationMs) }),
+    el('span', { text: `참석 ${rec.attendeeCount}명` }),
+    rec.languages.length ? el('span', { text: rec.languages.map(languageName).join(' · ') }) : null,
+  );
+  $('m-summary').textContent = mm.summary;
+
+  $('m-attendees').replaceChildren(
+    ...mm.attendees.map((a) =>
+      el(
+        'div',
+        { class: 'card person' },
+        el('span', { class: 'avatar lg', text: a.speaker }),
+        el(
+          'div',
+          { class: 'info' },
+          el('strong', { text: a.name || `화자 ${a.speaker}` }),
+          el('span', { class: 'caption', text: [a.languages?.join(', '), a.role].filter(Boolean).join(' · ') }),
+        ),
+        el('button', {
+          type: 'button',
+          class: 'rename',
+          text: '이름',
+          onclick: () =>
+            openRename(a.speaker, rec.names, () => {
+              saveHistory(loadHistory().map((r) => (r.id === rec.id ? rec : r)));
+              showRecord(rec);
+              if (serverCfg.minutes) toast('바뀐 이름을 요약에도 반영하려면 아래 ‘다시 작성’을 누르세요.', 4000);
+            }),
+        }),
+      ),
+    ),
+    serverCfg.minutes
+      ? el('button', { type: 'button', class: 'btn btn-ghost', style: 'justify-self:start', text: '회의록 다시 작성', onclick: () => regenerate(rec) })
+      : null,
+  );
+
+  $('m-topics-tile').hidden = mm.topics.length === 0;
+  $('m-topics').replaceChildren(
+    ...mm.topics.map((t) => el('div', { class: 'topic' }, el('h3', { text: t.title }), el('ul', { class: 'bullets' }, ...t.points.map((p) => el('li', { text: p }))))),
+  );
+
+  const bullets = (id, arr, empty) =>
+    $(id).replaceChildren(...(arr.length ? arr.map((x) => el('li', { text: x })) : [el('p', { class: 'section-empty', text: empty })]));
+  bullets('m-decisions', mm.decisions, '확정된 결정 사항이 없습니다.');
+  $('m-actions').replaceChildren(
+    ...(mm.action_items.length
+      ? mm.action_items.map((a) =>
+          el(
+            'div',
+            { class: 'card action' },
+            el('strong', { text: a.task }),
+            el('div', { class: 'caption' }, el('span', { text: `담당 ${a.owner || '미정'}` }), el('span', { text: `기한 ${a.due || '미정'}` })),
+          ),
+        )
+      : [el('p', { class: 'section-empty', text: '정리된 액션 아이템이 없습니다.' })]),
+  );
+  $('m-next-tile').hidden = !mm.open_questions.length && !mm.next_steps.length;
+  bullets('m-open', mm.open_questions, '없음');
+  bullets('m-next', mm.next_steps, '없음');
+
+  $('m-transcript').replaceChildren(
+    ...rec.lines.map((l) =>
+      el(
+        'div',
+        { class: 't-line' },
+        el('div', { class: 'head' }, el('span', { class: 'avatar sm', text: l.speaker }), el('strong', { text: l.name }), el('span', { class: 'caption', text: `${languageName(l.language)} · ${l.time}` })),
+        el('p', { text: l.original }),
+        l.translation ? el('p', { class: 'tr', text: l.translation }) : null,
+      ),
+    ),
+  );
+}
+
+async function regenerate(rec) {
+  $('minutes-loading').hidden = false;
+  $('minutes-body').hidden = true;
+  $('minutes-bar').hidden = true;
+  window.scrollTo(0, 0);
+  await generateInto(rec);
+  saveHistory(loadHistory().map((r) => (r.id === rec.id ? rec : r)));
+  showRecord(rec);
+}
+
+function recordMarkdown(rec) {
+  return minutesToMarkdown(
+    rec.minutes,
+    { date: fmtDate(rec.createdAt), duration: fmtDuration(rec.durationMs), languages: rec.languages.map(languageName) },
+    rec.lines,
+  );
+}
+
+$('copy-btn').onclick = async () => {
+  if (!current) return;
+  try {
+    await navigator.clipboard.writeText(recordMarkdown(current));
+    toast('회의록을 복사했습니다.');
+  } catch {
+    toast('복사할 수 없습니다. ‘저장’을 이용해 주세요.');
+  }
+};
+$('download-btn').onclick = () => {
+  if (!current) return;
+  const blob = new Blob([recordMarkdown(current)], { type: 'text/markdown;charset=utf-8' });
+  const a = el('a', { href: URL.createObjectURL(blob), download: `${current.title.replace(/[\\/:*?"<>|]/g, '_')}.md` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('share-btn').onclick = async () => {
+  if (!current) return;
+  const text = recordMarkdown(current);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: current.title, text });
+    } catch {
+      /* 사용자가 취소 */
+    }
+  } else $('copy-btn').click();
+};
+
+/* ------------------------------------------------------------------ */
+/* 버튼 연결 & 초기화                                                  */
+/* ------------------------------------------------------------------ */
+function goHome() {
+  renderRecent();
+  renderServerNote();
+  showView('home');
+}
+
+$('start-btn').onclick = () => startMeeting(false);
+$('demo-btn').onclick = () => startMeeting(true);
+$('pause-btn').onclick = togglePause;
+$('end-btn').onclick = () => {
+  if (!m) return;
+  $('end-desc').textContent = `${formatTime(elapsed())} 동안의 받아쓰기를 마치고 회의록을 작성합니다.`;
+  openSheet('sheet-end');
+};
+$('end-confirm').onclick = () => {
+  closeSheet('sheet-end');
+  finishMeeting();
+};
+$('new-meeting-btn').onclick = () => {
+  $('meeting-title').value = '';
+  goHome();
+};
+window.addEventListener('beforeunload', (e) => {
+  if (m && m.status !== 'done') {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+// ?demo=fast : 테스트/시연용 빠른 데모 재생
+const params = new URLSearchParams(location.search);
+const demoFrameMs = params.get('demo') === 'fast' ? 20 : 200;
+
+async function init() {
+  renderHomeLangs();
+  renderRecent();
+  if (location.protocol === 'file:') {
+    renderServerNote(); // 파일로 연 경우: 서버 없음 (데모 / Soniox 키 직접 입력)
+    return;
+  }
+  try {
+    const res = await fetch('/api/config');
+    if (res.ok) serverCfg = { reachable: true, ...(await res.json()) };
+  } catch {
+    /* 정적 호스팅: 서버 없음 → 데모/개발 키만 사용 */
+  }
+  renderServerNote();
+}
+init();
+
+</script>
+  </body>
+</html>

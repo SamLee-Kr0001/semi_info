@@ -152,7 +152,10 @@ function renderServerNote() {
     note.textContent = '데모 모드가 켜져 있습니다. 설정에서 끌 수 있어요.';
   } else if (!serverCfg.stt && !settings.devKey) {
     note.hidden = false;
-    note.textContent = '음성 인식 서버가 아직 연결되지 않았습니다. 지금은 데모로 체험할 수 있어요.';
+    note.textContent =
+      location.protocol === 'file:'
+        ? '설정에서 Soniox API 키를 입력하면 실제 회의에 쓸 수 있어요. 지금은 데모로 체험할 수 있습니다.'
+        : '음성 인식 서버가 아직 연결되지 않았습니다. 지금은 데모로 체험할 수 있어요.';
   } else {
     note.hidden = true;
   }
@@ -855,6 +858,10 @@ const demoFrameMs = params.get('demo') === 'fast' ? 20 : 200;
 async function init() {
   renderHomeLangs();
   renderRecent();
+  if (location.protocol === 'file:') {
+    renderServerNote(); // 파일로 연 경우: 서버 없음 (데모 / Soniox 키 직접 입력)
+    return;
+  }
   try {
     const res = await fetch('/api/config');
     if (res.ok) serverCfg = { reachable: true, ...(await res.json()) };
