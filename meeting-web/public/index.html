@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <title>회의 통역</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ============ HOME ============ -->
+      <section id="view-home">
+        <nav class="global-nav">
+          <span class="brand">회의 통역</span>
+          <button type="button" id="open-settings" aria-label="설정">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            설정
+          </button>
+        </nav>
+
+        <div class="tile tile-light hero center">
+          <p class="eyebrow">실시간 다국어 회의</p>
+          <h1 class="hero-title">말하는 그대로,<br />한국어로.</h1>
+          <p class="lead">화자 A·B·C를 구분해 받아쓰고, 실시간으로 번역합니다.<br />회의가 끝나면 회의록까지.</p>
+
+          <div class="field">
+            <label for="meeting-title">회의 제목</label>
+            <input id="meeting-title" class="input" type="text" placeholder="예: HBM4 주간 회의" autocomplete="off" />
+          </div>
+          <div class="field">
+            <span class="label">참석자 언어</span>
+            <div class="chips" id="home-langs"></div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-hero" id="start-btn">회의 시작</button>
+            <button type="button" class="link btn" id="demo-btn">데모로 체험하기 ›</button>
+          </div>
+          <p class="fine" id="server-note" hidden></p>
+        </div>
+
+        <div class="tile tile-dark" id="recent-tile">
+          <p class="eyebrow">최근 회의록</p>
+          <h2 class="tagline" id="recent-title">회의가 끝나면 여기에 모입니다.</h2>
+          <ul class="recent" id="recent-list"></ul>
+          <ol class="features" id="features">
+            <li><span class="num">1</span><div><strong>화자 구분</strong><span class="caption">목소리마다 A, B, C로 나누고 이름을 붙일 수 있어요.</span></div></li>
+            <li><span class="num">2</span><div><strong>언어별 받아쓰기</strong><span class="caption">한 회의에 여러 언어가 섞여도 문장마다 언어를 감지합니다.</span></div></li>
+            <li><span class="num">3</span><div><strong>실시간 한국어 번역</strong><span class="caption">원문 아래에 번역이 바로 따라옵니다.</span></div></li>
+            <li><span class="num">4</span><div><strong>자동 회의록</strong><span class="caption">요약, 결정 사항, 액션 아이템을 정리합니다.</span></div></li>
+          </ol>
+        </div>
+
+        <footer class="footer">
+          <p class="fine">마이크 음성은 음성 인식 서비스로 직접 전송되며, 회의록은 브라우저에만 저장됩니다. 휴대폰에서는 화면을 켠 채로 사용하세요.</p>
+        </footer>
+      </section>
+
+      <!-- ============ LIVE ============ -->
+      <section id="view-live" class="live" hidden>
+        <header class="sub-nav">
+          <div class="title">
+            <strong id="live-title">회의</strong>
+            <span><i class="live-dot pulse" id="live-dot"></i><b id="live-timer" style="font-weight:400">00:00</b> · <em id="live-status" style="font-style:normal">준비 중</em></span>
+          </div>
+          <div class="segmented" id="view-mode" role="group" aria-label="보기 방식">
+            <button type="button" data-mode="both" aria-pressed="true">원문+번역</button>
+            <button type="button" data-mode="tr" aria-pressed="false">번역</button>
+          </div>
+        </header>
+
+        <div class="filters" id="filters" hidden>
+          <div class="chips scroll" id="lang-filter"></div>
+          <div class="chips scroll" id="speaker-filter"></div>
+        </div>
+
+        <ol class="stream" id="stream"></ol>
+        <div class="empty" id="live-empty">
+          <div class="mic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <h2 class="tagline">듣고 있어요.</h2>
+          <p class="caption">말하기 시작하면 화자별로 받아쓰고 번역합니다.<br />화자 아이콘을 누르면 이름을 바꿀 수 있어요.</p>
+        </div>
+        <button type="button" class="jump" id="jump" hidden>최신 발화 ↓</button>
+
+        <div class="sticky-bar">
+          <div class="inner">
+            <button type="button" class="btn btn-circle" id="pause-btn" aria-label="일시정지">
+              <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+            </button>
+            <div class="grow">
+              <div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="status-line" id="live-sub">화자 0명 · 발화 0개</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="end-btn">회의 종료</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MINUTES ============ -->
+      <section id="view-minutes" hidden>
+        <header class="sub-nav">
+          <div class="title"><strong>회의록</strong><span id="minutes-sub"></span></div>
+          <button type="button" class="btn btn-dark" id="new-meeting-btn">새 회의</button>
+        </header>
+
+        <div class="loading" id="minutes-loading" hidden>
+          <div class="spinner"></div>
+          <h2 class="tagline" style="margin:0">회의록을 작성하고 있습니다.</h2>
+          <p class="caption" style="margin:0">발언을 정리해 요약, 결정 사항, 액션 아이템을 뽑는 중이에요.</p>
+        </div>
+
+        <div class="minutes" id="minutes-body" hidden>
+          <div class="tile tile-dark">
+            <p class="eyebrow" id="m-eyebrow">회의록</p>
+            <h1 class="hero-title" id="m-title"></h1>
+            <div class="meta-row" id="m-meta"></div>
+          </div>
+          <div class="tile tile-light">
+            <h2 class="display-md">요약</h2>
+            <p class="summary" id="m-summary"></p>
+          </div>
+          <div class="tile tile-parchment">
+            <h2 class="display-md">참석자</h2>
+            <div class="cards" id="m-attendees"></div>
+          </div>
+          <div class="tile tile-light" id="m-topics-tile">
+            <h2 class="display-md">주요 논의</h2>
+            <div id="m-topics"></div>
+          </div>
+          <div class="tile tile-parchment">
+            <h2 class="display-md">결정 사항</h2>
+            <ul class="bullets" id="m-decisions"></ul>
+            <h2 class="display-md" style="margin-top:40px">액션 아이템</h2>
+            <div class="cards" id="m-actions"></div>
+          </div>
+          <div class="tile tile-light" id="m-next-tile">
+            <h2 class="display-md">미결 사항</h2>
+            <ul class="bullets" id="m-open"></ul>
+            <h2 class="display-md" style="margin-top:40px">다음 단계</h2>
+            <ul class="bullets" id="m-next"></ul>
+          </div>
+          <div class="tile tile-parchment">
+            <details class="transcript" id="m-transcript-wrap">
+              <summary><h2 class="display-md" style="margin:0">전체 기록</h2><span class="link">펼치기</span></summary>
+              <div id="m-transcript" style="margin-top:12px"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="sticky-bar" id="minutes-bar" hidden>
+          <div class="inner">
+            <button type="button" class="btn btn-pearl" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>복사
+            </button>
+            <button type="button" class="btn btn-pearl" id="download-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>저장
+            </button>
+            <span class="grow"></span>
+            <button type="button" class="btn btn-primary" id="share-btn">공유</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ SHEETS ============ -->
+    <div class="sheet-backdrop" id="sheet-settings" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="grabber"></div>
+        <div class="sheet-head"><h2 id="settings-title">설정</h2><button type="button" class="link btn" data-close>완료</button></div>
+        <div class="field">
+          <span class="label">번역 언어</span>
+          <div class="segmented" id="target-lang"></div>
+        </div>
+        <div class="field">
+          <label for="terms">전문 용어 <span class="caption">(쉼표로 구분 · 인식/번역 정확도 향상)</span></label>
+          <textarea id="terms" class="input" placeholder="예: HBM4, TSV, 파운드리, CoWoS, EUV"></textarea>
+        </div>
+        <div class="field">
+          <label for="dev-key">Soniox API 키 <span class="caption">(서버 없이 개발할 때만)</span></label>
+          <input id="dev-key" class="input" type="password" autocomplete="off" placeholder="서버에 설정했다면 비워 두세요" />
+        </div>
+        <div class="field toggle-row">
+          <div><strong style="font-weight:600">데모 모드</strong><div class="caption">마이크 없이 샘플 회의를 재생합니다.</div></div>
+          <label class="switch"><input type="checkbox" id="demo-toggle" /><span></span></label>
+        </div>
+        <p class="fine" style="margin-top:24px">설정은 이 기기의 브라우저에만 저장됩니다.</p>
+      </div>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-end" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <div class="grabber"></div>
+        <h2 class="tagline" id="end-title" style="margin-top:8px">회의를 종료할까요?</h2>
+        <p class="caption" id="end-desc">받아쓰기를 마치고 회의록을 작성합니다.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-hero" id="end-confirm">종료하고 회의록 작성</button>
+          <button type="button" class="btn btn-ghost" data-close>계속 진행</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-rename" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rename-title">
+        <div class="grabber"></div>
+        <div class="person" style="margin-top:8px"><span class="avatar lg" id="rename-avatar">A</span><h2 class="tagline" id="rename-title" style="margin:0">화자 이름</h2></div>
+        <div class="field">
+          <input id="rename-input" class="input" type="text" placeholder="예: 김 부장, Mr. Tanaka" autocomplete="off" enterkeyhint="done" />
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-hero" id="rename-save">저장</button>
+          <button type="button" class="btn btn-ghost" data-close>취소</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
