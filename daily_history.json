@@ -1,5 +1,154 @@
 [
   {
+    "date": "2026-12-22",
+    "title": "반도체 패터닝 기술 브리핑",
+    "report": "## 핵심 요약\nSamsung, imec, ASML은 High-NA EUV 노광을 통해 18nm 피치 수준의 커브드(Curvilinear) 금속 레이아웃을 단일 패터닝(Single Patterning)으로 구현하며 공정 단순화 가능성을 실증했습니다 [4]. 국내 연구진(ETRI)은 EUV 블랭크마스크 검사 장비의 핵심 기능을 가상으로 구현하며 마스크 품질 검증 기술의 고도화를 추진하고 있습니다 [18]. Obducat의 나노임프린트 리소그래피(NIL) 장비 수주는 대안 패터닝 기술의 학술 및 연구개발 저변이 지속 확장되고 있음을 보여줍니다 [10][11]. Micron은 2030년까지 EUV 노광 장비 공급을 확보하여 메모리 패터닝 공정의 EUV 전환 및 미세화를 안정적으로 이어나갈 기반을 마련했습니다 [6].\n\n## 노광 기술\n\n### High-NA EUV 기반 단일 패터닝 실증\nSamsung과 imec, ASML은 High-NA EUV 노광 장비를 활용하여 18nm 피치의 곡선형(Curvilinear) 금속 레이아웃을 단일 패터닝(Single Patterning)으로 형성하는 데 성공했습니다 [4]. 이는 기존 0.33 NA EUV에서 복수의 마스크와 멀티 패터닝(LELE 또는 SAQP 등)을 거쳐야 했던 미세 금속 배선 공정을 단일 노광으로 대체할 수 있음을 입증한 결과입니다 [4]. 공정 단계를 줄임으로써 멀티 패터닝 시 발생하는 오버레이(Overlay) 마진 부족 및 엣지 배치 오차(EPE) 리스크를 낮추고, 2nm 이하 차세대 노드에서의 배선 패터닝 자유도를 확보할 수 있게 됩니다 [4].\n\n### EUV 공정 도입 확방 및 대안 기술(NIL) 동향\nMicron은 메모리 미세화 패터닝을 위해 2030년까지 ASML로부터 EUV 노광 장비를 장기 공급받는 계약을 확정하며 DRAM 미세 공정의 EUV 적용 비율을 지속 늘리고 있습니다 [6]. \n대안 패터닝 기술 측면에서는 Obducat이 아시아권 대학으로부터 200만 스웨덴 크로나(SEK) 규모의 나노임프린트 리소그래피(NIL) 시스템 주문을 수주했습니다 [10][11]. 이는 극미세 노광 장비의 높은 비용을 극복하기 위한 대안 패터닝 공정 연구가 차세대 연구 기관을 중심으로 계속되고 있음을 나타냅니다 [10][11].\n\n## 포토레지스트·패터닝 소재\n\n### EUV 블랭크마스크 검사 기술 개발\n한국전자통신연구원(ETRI)은 약 400억 원 규모의 사업을 통해 EUV 노광용 블랭크마스크 검사 장비의 주요 기능을 가상으로 구현하는 기술을 개발했습니다 [18]. EUV 패터닝에서는 마스크의 무결점이 결함 밀도(Defect Density) 및 웨이퍼 전사 수율을 결정짓는 핵심 요소입니다 [18]. 이번 가상 검사 기술 구현은 고가의 실제 EUV 검사 장비 부담을 줄이면서 마스크 하부 기판 및 박막의 초미세 결함을 정밀하게 시뮬레이션하고 검증할 수 있는 환경을 제공합니다 [18].\n\n### 레지스트 원료 및 유기 소재 시장 동향\n디아조나프토퀴논(DNQ) 화합물 시장은 전력 반도체 및 성숙 공정(Mature Node)용 g-line/i-line 포토레지스트 수요 지속에 따라 성장세를 보이고 있습니다 [1]. 한편 프로필렌 카보네이트(PC) 시장의 배터리 유전체 중심 성장은 패터닝 화학 소재 공급망 전반의 기초 유기 용제 수급 환경에 인접 영향 요인으로 작용하고 있습니다 [2].\n\n## 공정 적용과 양산\nSamsung과 imec, ASML의 18nm 피치 커브드 금속 레이아웃 해상 실증은 High-NA EUV가 첨단 로직 및 메모리의 백엔드(BEOL) 및 미세 배선 공정에 즉시 적용될 수 있는 정밀도를 확보했음을 보여줍니다 [4]. 커브드 라인 형성은 광학 근접 에러 보정(OPC)을 극대화하여 굴곡 부위의 브릿지(Bridge)나 단선(Open) 결함을 줄이고 얇은 피치에서의 LER(Line Edge Roughness)과 EPE 한계를 개선할 수 있는 공정 통합 솔루션으로 평가됩니다 [4]. \n\n메모리 분야에서는 Micron이 2030년까지 EUV 장비를 수급하여 DRAM 공정 노드 전환을 차질 없이 진행 중입니다 [6]. 타타(Tata) 그룹의 포토마스크 국산화 추진은 포토마스크 제조 생태계 확장의 신호이나, 실제 양산 수율을 맞추기 위해서는 해외 파운드리 공정과의 통합 및 마스크 검사·전사 정밀도 확보가 과제로 남아있습니다 [19].\n\n## 기술 시사점\nHigh-NA EUV를 이용한 18nm 피치 단일 패터닝 성공은 멀티 패터닝 복잡도에 한계에 다다른 반도체 제조사들에게 노광 횟수를 줄이고 수율을 개선할 수 있는 기술적 이정표를 제시합니다 [4]. \n\n향후 패터닝 기술의 핵심 관전 포인트는 다음과 같습니다:\n1. **High-NA EUV 레지스트 및 커브드 OPC 적용**: 18nm 이하 피치에서 스티킹(Sticking)과 붕괴(Collapse)를 방지할 소재(금속산화물 포토레지스트 MOX 또는 건식 레지스트)의 적용 여부 및 커브드 레이아웃의 실제 식각 전사(Etch Transfer) 수율 확보 [4].\n2. **EUV 마스크 결함 제어**: ETRI의 가상 검사 기술 등 검사 장비 고도화를 통해 High-NA 및 표준 EUV 마스크의 프린팅 결함을 식각 전 단계에서 차단할 수 있는지 여부 [18].\n3. **메모리 양산 공정 내 EUV 층 확대**: Micron 등 주요 메모리 업체의 EUV 장비 도입 증가가 DRAM 패터닝 공정 단수를 어디까지 단순화할 수 있는지 확인 [6].",
+    "articles": [
+      {
+        "Title": "전력 소자와 성숙 공정 생산이 뒷받침하는 디아조나프토퀴논 화합물 시장 성장 전망 - 뉴스 및 통계 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPdktDc2F4QVVXY1U0R1NoRlhwR0JjUlVkbDE5SjNpUWluMG1wU3FIYVVxLXlpUlRfYVJieHVBa2x4b1MxbUM5UVBNUkx0blQ4X3ExM0hxTmNiWnFxeUZHdDFydGZPQ0I3clJMYlZrWXVhdFJTRk01UHM0Q1pMMlBiUFBHZGFrZ2QxYm9tNFpIbVhRMkFXRzFncnROdU5DaEgtQ2RPS0hZcGRKNC1hMnV2N2VUVFYyZFV3dGxIb25RQ0w0VmdPOUpOb29PVjFLanRnMXdiX0l1eHhsN3Rsd3Zj?oc=5",
+        "Date": "Mon, 21 Dec 2026 07:01:15 GMT",
+        "Source": "IndexBox",
+        "ParsedDate": "2026-12-21 16:01:15"
+      },
+      {
+        "Title": "배터리 전해질과 전기차 생산 증가에 힘입어 2035년까지 성장하는 프로필렌 카보네이트 용제 시장 - 뉴스 및 통계 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQMm9FWDZScTdQTjVhcUJ2Vzl1Vk9fS05fdFJ1elBaUmM1ZTRfTWp5VFlHYURJWUhrZ18wWk5JOWVEQ2M5VUFNSXNRY052eUNMcV9GZjczSUNCX2loNXBTYmhmay0tRnRDeWtXMGJxRi01NXBVWlVGMkdXemRDQnZqbms1YmNuM28xN1BuaXVSQl9jU3NDd1lqRFQwcm0wSFZGcjFRV2RZTDRZTVM5czFvOFpCWkxXQjBULUVhN2c5SFlNX2IwN2hZT3BWS3FSNndCMTFSTWMxRzU2RXhFZi0ySjJ1M2xVTHBpblRnSm5B?oc=5",
+        "Date": "Mon, 21 Dec 2026 06:46:18 GMT",
+        "Source": "IndexBox",
+        "ParsedDate": "2026-12-21 15:46:18"
+      },
+      {
+        "Title": "Wall Street Just Cut ASML's Target But I'm Buying at $1,400 Because They're Missing the 58% Upside Call Still Buried Inside - 24/7 Wall St.",
+        "Link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNWFlRUXZ1WkxmZU93VTZBS3E3M1htMGZrU3hEaXA0X0EyTkc1bkJWY0dwTjJCOFpaUW1rTnpVYmxjYkxYZXVQeWpTWWJWMjQ4X3dDRXc3UTdnSkg0SWJkVVM5Y0xnWl9TX25NMHBVZDRta0lpZjNWeTRGbkhadWVEcTFXWlBIaVo0blJUdkRfWjhlTUNLb3ZwcHRYTGV3cWV4XzFxcVNDbUNsd3dzUkR3OVNjTU9zUS0zemxkU3QtMU9MNE9IYnp3eVRPUE45UG1UR3RtNldESldYc25xRDJwX1l6VnBWcktpVVFqZFEzbXJXX1E?oc=5",
+        "Date": "Mon, 21 Dec 2026 15:47:00 GMT",
+        "Source": "24/7 Wall St.",
+        "ParsedDate": "2026-12-22 00:47:00"
+      },
+      {
+        "Title": "Samsung, imec, and ASML demonstrate high NA EUV single patterning of curvilinear metal layouts at 18nm pitch - DQ",
+        "Link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTHAyYmNlVUd2ZUNUbFVSUzgwakxEQlJrcklvS1o5Z1AwVGkyYUtZQnIxM2lOZ2NNcUNNcXV4V3RDaDd5aFVwYlRfQ0lsbWJNTzJjR01hV3cyWmNJZWlLSkZtdFhBS2J6WXVSV3FIRnQ2QzFrTmlXOVhtaFlxbU1FWnRRMVFNQ3Rab3FIVDFveklDZ2RlMWItZjdXanBkTlQ3RW93al9oZTZSNDN3RnVYeThHSVB3VmxrMmZBV0l5dU9RVlpsRHhjTDlZRVA0REhTOFJMdG1uSTdqcUpDbENDT05BelN6b2I1Y2fSAeoBQVVfeXFMTkxwMmJjZVVHdmVDVGxVUlM4MGpMREJSa3JJb0taOWdQMFRpMmFLWUJyMTNpTmdjTXFDTXF1eFd0Q2g3eWhVcGJUX0NJbG1iTU8yY0dNYVd3MlpjSWVpS0pGbXRYQUtiell1UldxSEZ0NkMxa05pVzlYbWhZcW1NRVp0UTFRTUN0Wm9xSFQxb3pJQ2dkZTFiLWY3V2pwZE5UN0Vvd2pfaGU2UjQzd0Z1WHk4R0lQd1ZsazJmQVdJeXVPUVZabER4Y0w5WUVQNERIUzhSTHRtbkk3anFKQ2xDQ09OQXpTem9iNWNn?oc=5",
+        "Date": "Mon, 21 Dec 2026 02:00:37 GMT",
+        "Source": "DQ",
+        "ParsedDate": "2026-12-21 11:00:37"
+      },
+      {
+        "Title": "China’s Memory-Chip Makers Will Take on the World in 2027 - IEEE Spectrum",
+        "Link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1PUUQ1QUdLS0ppUVI3bTR6dUhwTUUxWGJHbUtuaUZ1U21IV0pDM0F3RGJreHRCZUllcW00eWp3TDF0SWwtRmltY3NQMEc4dmN0aFhVQzctX1NPMjVCeFE?oc=5",
+        "Date": "Mon, 21 Dec 2026 15:00:25 GMT",
+        "Source": "IEEE Spectrum",
+        "ParsedDate": "2026-12-22 00:00:25"
+      },
+      {
+        "Title": "ASML's China Exposure Cuts Both Ways as Micron Locks In EUV Supply Through 2030 - AD HOC NEWS",
+        "Link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNam9iX051M0JLNXRRN1Q1Vk9UVlZMUUpPTTN2YjV2bnNlMm4tZ1FHS2gyUVRnTHQ0Vzd5YkluMUlPci12QlRtV0pQTUQxTWVlVzlCZGFiNFZ5aXA5WlZJMlhPN0FwY1ExUDdld2V3am1uTl9PcUx1cjdHMmpGWUpDd1pxZVoxbDJiaEh4aDZwQWkwS1Yyd0xjVXRjMk5lUWx4OUktb2owbGpabU9nVDFDVjlYWWYzZ0hqa3VfWGo4QVB0ckZrbnpzM1ltQ0NWbDBtYjVBb1c0bUd3RlUyajlNbGd2VTVCUQ?oc=5",
+        "Date": "Mon, 21 Dec 2026 19:03:37 GMT",
+        "Source": "AD HOC NEWS",
+        "ParsedDate": "2026-12-22 04:03:37"
+      },
+      {
+        "Title": "[세계의 지도자들] 크리스토프 푸케와 ASML, 세계 반도체 산업의 운명을 쥔 기업 - 강릉뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxQ1E0SlNjTGxZZDRhYk1FZ25jRUpyWUdKeTlBTXRDVmJmX0xCZVNMaFU0V1ZiSXNNWmFwYWlNTG1pT2hDMjBPUXRVZThENE5UcmNZQ3dLbTA4YTRzelJMd3FvaFQzWjBMY1B2NGJtVQ?oc=5",
+        "Date": "Mon, 21 Dec 2026 15:22:34 GMT",
+        "Source": "강릉뉴스",
+        "ParsedDate": "2026-12-22 00:22:34"
+      },
+      {
+        "Title": "Weekly news roundup:AI chip supply chain faces intensifying competition, capacity constraints and packaging challenges - digitimes",
+        "Link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUjVtZm8zVENYQl9SMHJhLUhFQUNNMmZrMTMxSnczanBWRks5M0pwWGt3MVJnMjVsUXBCeHBvVmF2Qm9GaFhrM09YNmNucGFHMFR0SGdsaE5NeUhCTkVaYjN6akFaMldEb2JESUZLU0RjUW9PX2UtRy1IeEVXME5sX2xJcWFvMnZSM0JzRC1LTzBoMjYt?oc=5",
+        "Date": "Mon, 21 Dec 2026 00:04:47 GMT",
+        "Source": "digitimes",
+        "ParsedDate": "2026-12-21 09:04:47"
+      },
+      {
+        "Title": "ASML - The Tech Buzz",
+        "Link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1ZVDJQSi05VUg0TWJia3ZfdFExOWFVRmU1Sm9iYTJocGozMTNFdFJfVU0wSEJ2UGcxTXdEOU13b2R2a1JmXzNBcV9kWGVGRzQzdTZn?oc=5",
+        "Date": "Mon, 21 Dec 2026 10:30:14 GMT",
+        "Source": "The Tech Buzz",
+        "ParsedDate": "2026-12-21 19:30:14"
+      },
+      {
+        "Title": "Obducat receives order for NIL system from Asian university - TradingView",
+        "Link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQM2ZCQWNEdE5nSzlXV0IyUDg4MUF5UWtMamxHbUxvYWkxeWVudXNDdHRqTWE1Y0ZyaGdVeFFkTXViNDRCRWVYdzlmZngwbVdCdl9UMVlZOVVJblFEX014VnFWNExEdl9UWmlNekZjODVXZnN5MjFtTWNlWFlYVk9QY0s5SmtleFdWV3FOOU13WG5UeThpUHU0QlJzaHhFdFJ1dHd1Q3I4UGl5N0F1dHNYUFF2R01GVDd1RGVveEV2M0RFOWc?oc=5",
+        "Date": "Mon, 21 Dec 2026 09:50:00 GMT",
+        "Source": "TradingView",
+        "ParsedDate": "2026-12-21 18:50:00"
+      },
+      {
+        "Title": "Obducat AB (publ) (OBDU.B) Receives SEK 2.0M System Order - TradingView",
+        "Link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZHkwQnoxMDAxUVZHNFRQX0g2Tkp0dWhlb1MwZmhfRWNxcHNza1hiOTZxSG8wcEdUeHFEUUxOcmlQVzlpTC1XNU9rcFlIX3A0YmpfcmVGOWlWakVtbUFSSHljd2N3T2kxb0ozTWRsc0JXcFhaT3hqZFdQVDVwODF2RkZRSTZoQ05jUXhHM0cwd2dvbFBjc1FvSU1YUWxpbUw3aUJZOFVpYVYxWVJFVFVsOTB0MDhtdw?oc=5",
+        "Date": "Mon, 21 Dec 2026 09:50:00 GMT",
+        "Source": "TradingView",
+        "ParsedDate": "2026-12-21 18:50:00"
+      },
+      {
+        "Title": "경남정보대·경성전자고 학생 13명, 도쿄서 반도체 장비 기술 체험 - 시사매거진",
+        "Link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DQmlOa1dzUm9rUTN1N2NWLXdGMTlNLWl6bkltMkp0NlNvNGZxZ0hXVGZxbHE4cW42OHp1aGlIWXpCSWswYngydTVLMGgtRzdGWEVhRGprekM1ZjI4N1lfaEhB?oc=5",
+        "Date": "Mon, 21 Dec 2026 08:17:24 GMT",
+        "Source": "시사매거진",
+        "ParsedDate": "2026-12-21 17:17:24"
+      },
+      {
+        "Title": "OpenAI, 공동 연구개발 프로그램 Voyager 발표… 첫 모델은 GPT-Ada - GeekNews",
+        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1JNnJxUWFnam9ibHJ6MFNaejMxWC1jRVRISnNKQ3YxTmNyam9KRm9QYjlPOVFMUTd5UEgxem9adFVrTUltY0tMRVFYSQ?oc=5",
+        "Date": "Mon, 21 Dec 2026 15:45:41 GMT",
+        "Source": "GeekNews",
+        "ParsedDate": "2026-12-22 00:45:41"
+      },
+      {
+        "Title": "美, 中HBM 굴기 막는다…TC본더에 하이브리드 본더까지 수출통제 추진 - 디일렉",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE92UDY0UlhDdVpaMnpEVDkwVUt4TW9BMko0d3MwZkdLOV9MN04xaEN1YUFhaUNHRjMtdlNvOU8xWFNIa0FQcFdHeDdva1RlZHYyZ0dYT19YMG12M0xuOElGSnlDZl8xdw?oc=5",
+        "Date": "Mon, 21 Dec 2026 05:44:13 GMT",
+        "Source": "디일렉",
+        "ParsedDate": "2026-12-21 14:44:13"
+      },
+      {
+        "Title": "ASML, 유럽 최초 시총 1조 달러 도전…미·중 반도체 갈등에도 기술 장벽 견고 - 제민일보",
+        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBWZzhIV1h6QWlDNHJBd2FrWnNGSVd6UHA2ek5lV2lBRUk4NGdkNUV5TVdablRrbDhvd0xReWtoZHpoMzQycXFVb2RDbUlpa0t3eElBTDVBMk1VNDdjOVJIQWtPaGtjNkU?oc=5",
+        "Date": "Mon, 21 Dec 2026 02:55:24 GMT",
+        "Source": "제민일보",
+        "ParsedDate": "2026-12-21 11:55:24"
+      },
+      {
+        "Title": "Voir SCU, 반도체 업체에 제공하는 모션 신호 전송·세정·필터링·단열·가열 솔루션 - 스페셜타임스",
+        "Link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Sb0Nxc01oM2kwbk5QOXYwcTNZTTc1bG5oX011SC1EWHo3R0VBanhwUVVHTnZWc050OGt3UjM0R3hUU2dRRlNVVHVDNFJWQTR4a2UzMGc1TmVBd3RZY2NfUW9QYVlPVHhHdlpZcGtpdTc1bk0?oc=5",
+        "Date": "Mon, 21 Dec 2026 09:25:58 GMT",
+        "Source": "스페셜타임스",
+        "ParsedDate": "2026-12-21 18:25:58"
+      },
+      {
+        "Title": "경남정보대 기술사관 고교생·대학생, ‘SEMICON Japan 2026’ 견학 - 국제신문",
+        "Link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ3BOLVBfeGFxdnJ2ZFpyVDVoQXB4ME5pbzNlS2FCbm5NOF9peGViRzBPUjdHd051bk5BalJCSHpwdHdLUGZnanExWjJELUUtMURQYXhaSXo4X0NnZXh1WHhKdkoxc1FQUlFpOEpBZ2d5c29MWjZjSXc3RG9pVGRNUFBCRFl4WnBrak5RT3N6OEJVZm8?oc=5",
+        "Date": "Mon, 21 Dec 2026 07:23:00 GMT",
+        "Source": "국제신문",
+        "ParsedDate": "2026-12-21 16:23:00"
+      },
+      {
+        "Title": "ETRI, 400억대 \"EUV용 블랭크마스크 검사장비 기능 가상 구현\" - 생생비즈플러스",
+        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yWElGeVBuUDlzazV4NVc4aGxTWHIyZ0tZMWJXQnVLcmNSdWZaYVJ4RUEyVW9Ra2ZRXzUxUmVsdmR1RmxpS1RmVXRNNkxlWGVQSUFibGQ3LXFxbnZVUUVWQkZGOUlvb2JXQzlVRg?oc=5",
+        "Date": "Mon, 21 Dec 2026 03:29:05 GMT",
+        "Source": "생생비즈플러스",
+        "ParsedDate": "2026-12-21 12:29:05"
+      },
+      {
+        "Title": "Tata backs photomask localization, but India may need overseas foundry demand - digitimes",
+        "Link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODZxT2JqekpFZnFVeGh3bnRsUUFJWWdPWC14Rld5OFgwUV9kZGgycEs3NTNfM0Y1cENYWnIyeGxpWGtPYXFrRXVWeHZzMHZDZGJyVzJnZTgxVWZNQVFHSlU2UmJzQW00c0hoNkNxYXl0elRmeU1kZ0laaEZxbGNyLWIzV3pwTTByWlJGamgyMXRRaDZFTUs0Xy03WFkxOWZCRU5wQmJJaw?oc=5",
+        "Date": "Mon, 21 Dec 2026 01:34:29 GMT",
+        "Source": "digitimes",
+        "ParsedDate": "2026-12-21 10:34:29"
+      },
+      {
+        "Title": "Live Tekscend Photomask Corp. (429A/JPY) Technical Analysis - Traders Union",
+        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1lV0o3c3RzajVEU1ExODNRNFRCYnB0Mkp1d1lOaXoxaUQ0UEo3cnZQNzhsTzNielEtME9ONEgyMUtmY3hFTXMtSGVwQXRqRUx4NHBFdXNXdE9UUjVFSkppQ0FSd2lVRVNWQldFdlVvdw?oc=5",
+        "Date": "Mon, 21 Dec 2026 08:46:10 GMT",
+        "Source": "Traders Union",
+        "ParsedDate": "2026-12-21 17:46:10"
+      }
+    ],
+    "auto_generated": true,
+    "generated_at": "2026-12-22 06:04 UTC"
+  },
+  {
     "date": "2026-12-01",
     "report": "## 📌 핵심 요약 (Executive Brief)\n\n미국의 대중국 반도체 규제 강화는 중국의 AI 발전 속도를 둔화시키고 있으나 [2][4], 중국은 ASML의 EUV 장비 규제에도 불구하고 자체 기술 개발 및 패키징 분야 추격을 가속화하며 대응 중이다 [14][19][36]. 한국은 AI 반도체 호황에도 불구하고 국내 파급 효과가 제한적이며 [65][69][93][94], 메모리 반도체 편중과 소부장 경쟁력 취약으로 '골든타임' 내 국산화율 제고 및 공급망 다변화가 시급하다 [15][17][31][41][55]. 일본은 AI 반도체 기판 분야에 2조 엔을 투자하며 이비덴 등 기업들이 공장 신설을 추진하는 등 첨단 소재 분야에서 경쟁력을 강화하고 있다 [45][48][49].\n\n## 🚨 핵심 이슈 심층 분석\n\n### 1. 미국의 대중국 반도체 규제 강화와 중국의 대응 전략\n미국의 추가 반도체 규제는 중국의 AI 발전 속도를 둔화시킬 것으로 예상된다 [2][4]. 특히 ASML에 대한 규제 갈등이 격화되면서 [3][14], ASML의 매출 타격 우려와 함께 중국 반도체 장비 수출 감시가 강화되고 있다 [13][14]. 그러나 중국은 이러한 규제에도 불구하고 EUV 장벽을 넘기 위한 자체 기술 개발을 추진하고 있으며 [19], 반도체 패키징 기업 신더는 미국의 제재와 AI 붐을 발판 삼아 대만 기술 추격을 가속화하고 있다 [36]. 이는 중국이 첨단 장비 수입 제한에도 불구하고 패키징 등 후공정 분야에서 경쟁력을 확보하려는 전략을 시사한다.\n\n### 2. 한국 반도체 산업의 구조적 취약성과 대응 과제\n한국 반도체 산업은 AI 반도체 호황에도 불구하고 국내 파급 효과가 제한적이며 [65][69][93][94], 삼성전자와 SK하이닉스 등 대기업 급여만 늘고 간접 일자리는 1.5명 증가에 그치는 등 낙수효과가 미미하다 [6]. 특히 한국은 첨단 메모리 반도체에 집중되어 설계 및 소부장 경쟁력이 여전히 취약하며 [15][31], 국산화율이 5년 만에 54%에서 40%로 하락하고 중간재는 13%대에 머무는 등 심각한 수준이다 [41]. 이에 따라 'K반도체 골든타임 1~3년' 내에 공급망 위험을 줄이고 파급 효과를 높이기 위한 국산화율 제고 및 소부장 기업 육성이 시급하다 [17][55][93]. 경기도의회 [12], 국립목포대 [5], 익산시 [7][92], 천안시 [29][35] 등 지자체와 정치권 [11][30][33]은 반도체 연구·지원시설 현장점검, 소부장 육성 포럼, 특화단지 조성, 현장 간담회 등을 통해 지역 소부장 기업 성장을 지원하려는 움직임을 보이고 있다.\n\n### 3. 주요국 반도체 산업의 투자 및 전략 동향\n미국 뉴욕주 올버니에서는 100억 달러 규모의 반도체 연구 이니셔티브가 시작되었으며 [25], ASML의 High NA EUV 장비로 첫 웨이퍼 가동이 이루어지는 등 첨단 칩 제조 기술 분야에서 중요한 이정표를 세웠다 [21][23]. SK하이닉스는 미국 오하이오에 D램 팹을 연내 착공 추진하고 [66][74], 인디애나에 메모리 패키징 시설을 건설하는 등 미국 내 생산 거점 확대를 통해 공급망을 강화하고 있다 [77]. 일본은 AI 반도체 기판 분야에 2조 엔을 투자하여 이비덴이 기후현에 공장 4곳을 신설하는 등 첨단 소재 및 부품 분야에서 경쟁력을 확보하려는 움직임을 보이고 있다 [45][48][49]. 대만은 반도체 공장의 전력 수요 증가에 대응하기 위해 멈췄던 원전을 다시 가동하는 등 안정적인 전력 공급을 위한 정책적 변화를 모색하고 있다 [37][49][42][43].\n\n## 🕸️ 공급망 및 기술 동향\n\nEUV 리소그래피 수요는 2035년까지 열산 발생 장치 시장을 연평균 6~9% 성장시킬 것으로 예상되며 [20][24], 첨단 노드 웨이퍼 투입은 입자 제거 슬러리 시장을 연평균 6~8% 성장시킬 것이다 [70][75]. AI 반도체 확대로 HBM 투자 확대가 기대되며 [53], PCB 공급난은 2028년까지 지속될 것으로 전망된다 [85]. 국내에서는 동진쎄미켐과 솔브레인이 ASML 규제 갈등에 따른 국산화 수혜를 기대하고 있으며 [3], 원익IPS와 주성엔지니어링은 중국 반도체 수출 감시 강화 속에서 주목받고 있다 [13]. SK실트론은 아이에스티이로부터 반도체 풉 클리너 및 세정 장비를 공급받고 [79][80], 일본 스미토모화학은 익산에 반도체 세정액 연구 거점을 신설하여 삼성 및 SK와의 협력을 강화하고 있다 [82]. 메타일렉트로는 200℃ 이하 저온·무가압 은 나노분말을 개발하여 AI 및 전력반도체 시장을 공략하고 있으며 [52], 이렘은 유상증자를 통해 반도체용 고순도 STS 강관 공급 역량을 강화하고 있다 [68][98]. 고려아연은 삼성전자 및 SK하이닉스의 공급망 한 축으로서 반도체 황산 증산을 추진하고 있다 [86].\n\n## 💡 Analyst's View (시사점)\n\n미국의 대중국 반도체 규제 심화는 중국의 AI 기술 발전을 둔화시키겠지만 [2][4], 중국의 자체 기술 개발 및 패키징 분야 추격 가속화는 장기적인 관점에서 새로운 경쟁 구도를 형성할 것이다 [19][36]. 한국 반도체 산업은 메모리 편중과 소부장 경쟁력 취약이라는 구조적 한계를 극복하고 [15][31][41], '골든타임' 내에 국산화율을 제고하며 공급망을 다변화하는 것이 핵심 과제이다 [17][55]. 특히 AI 반도체 호황의 국내 파급 효과를 높이기 위해 [65][69][93], 소부장 기업 육성 및 지역 산업 생태계 강화 노력이 지속되어야 한다 [5][7][12][29][30][33][92]. 일본의 AI 반도체 기판 등 첨단 소재 분야 투자는 한국에게 새로운 경쟁이자 협력의 기회가 될 수 있으며 [45][48][49], 대만의 원전 재가동 사례는 안정적인 전력 공급이 반도체 산업 경쟁력의 핵심임을 시사한다 [37][40][42][43]. 따라서 한국은 기술 개발 얼라이언스 구축 [8], 친환경 반도체 기술 투자 [9], 그리고 핵심 광물 공급망 연계 강화 [89] 등을 통해 미래 경쟁력을 확보해야 할 것이다.",
     "articles": [
@@ -19312,314 +19461,5 @@
     ],
     "auto_generated": true,
     "generated_at": "2026-11-03 02:42 UTC"
-  },
-  {
-    "date": "2026-11-01",
-    "report": "## 📌 핵심 요약 (Executive Brief)\nSK하이닉스는 AI 메모리 공급망 강화를 위해 일본 반도체 소부장 기업 20여 곳과 기술 로드맵을 공유하며 협력을 확대하고 있다 [2][16]. 인텔은 AI 공급 부족 심화에 대응하여 소비자용 CPU 생산에서 서버용 CPU 생산으로 전환하고 있다 [26][40]. 경북 구미에 KMW가 3,455억 원을 투자하여 희토류 영구자석 생산기지를 유치하며 희토류 자석 공급망을 확장하고 있다 [3][43]. 엔비디아 젠슨 황 CEO와 가까운 중국 여성이 중국 스파이였다는 의혹이 제기되며 반도체 기밀 유출 가능성에 대한 우려가 커지고 있다 [11][12].\n\n## 🚨 핵심 이슈 심층 분석\n\n### AI 메모리 공급망 강화 및 일본 소부장 협력 확대\nSK하이닉스는 AI 메모리 공급망 강화를 위해 일본 반도체 소부장 기업들과의 협력을 확대하고 있다 [2]. 구체적으로 SK하이닉스는 일본 소부장 기업 20여 곳과 기술 로드맵을 공유하며 공급망 협력을 강화하는 전략을 추진 중이다 [16]. 이는 AI 열풍으로 일본 반도체 기업들의 순이익이 37배 폭증하는 등 역대급 실적을 기록하는 상황과 맞물려 [21], AI 시대에 핵심적인 메모리 반도체 소재 및 부품의 안정적인 확보를 위한 움직임으로 해석된다.\n\n### 인텔의 서버용 CPU 생산 전환과 AI 공급 부족 대응\n인텔은 프로세서 부족 심화에 대응하여 서버용 CPU 생산으로 전환하고 있다 [26]. 이는 AI 공급 부족 심화에 따른 것으로 [40], 인텔이 소비자용 CPU 생산에서 서버용 CPU 생산으로 생산 역량을 재배치하는 전략을 취하고 있음을 보여준다 [26][40]. 이러한 전환은 AI 시대에 고성능 서버용 반도체의 수요가 급증하고 있음을 시사하며, 인텔의 주가가 50년 만에 최악으로 폭락하는 상황 [22] 속에서 파운드리 차질 및 PC 침체 등의 문제를 극복하려는 노력으로 풀이된다.\n\n### 희토류 영구자석 생산기지 유치 및 공급망 확장\n경북 구미에 KMW가 3,455억 원을 투자하여 희토류 영구자석 생산기지를 유치하며 희토류 자석 공급망을 확장하고 있다 [3][43]. 이는 경북 포항에 이어 구미까지 희토류 자석 공급망을 넓히는 것으로 [43], 핵심 소재인 희토류의 안정적인 확보 및 국내 생산 역량 강화를 위한 전략적 움직임이다. \"조립은 배워도 재료는 사 와야 했다\"는 과거의 인식을 넘어 [1], 핵심 소재의 국내 생산 기반을 마련하려는 노력이 엿보인다.\n\n## 🕸️ 공급망 및 기술 동향\n\n인피니언은 오스트리아에 세계 최초 300mm GaN 전력반도체 양산 시설을 구축하며 전력반도체 기술 혁신을 주도하고 있다 [8]. 부산 또한 전력반도체 산업 육성을 강조하며 첨단산업도시로의 전환을 모색하고 있다 [9]. 소재·부품 비중을 70%로 확대하는 에프엔에스테크의 전략 [6]은 소재와 부품의 중요성이 더욱 커지고 있음을 보여준다. 전북대학교 이홍석 교수가 반도체 나노소재 연구 성과를 인정받아 한국물리학회 ‘반도체학술상’을 수상한 것은 [7] 국내 반도체 소재 기술 연구 역량이 지속적으로 발전하고 있음을 나타낸다.\n\n## 💡 Analyst's View (시사점)\n\nAI 시대의 도래는 반도체 소재 및 부품 공급망의 중요성을 더욱 부각시키고 있다. SK하이닉스의 일본 소부장 기업들과의 협력 확대 [2][16]는 AI 메모리 시장의 주도권을 확보하기 위한 핵심 소재 및 부품의 안정적인 공급망 구축이 필수적임을 시사한다. 또한, 인텔의 서버용 CPU 생산 전환 [26][40]은 AI 시대의 컴퓨팅 수요 변화에 따른 반도체 기업들의 전략적 재편을 보여주며, 이는 AI 반도체가 금융자산이 될 수 있을지에 대한 질문 [24]과 함께 막대한 비용 조달이 AI 패권의 승패를 좌우할 것이라는 전망 [13]과 연결된다. 젠슨 황 CEO 관련 중국 스파이 의혹 [11][12]은 반도체 기술 기밀 유출의 위험성을 상기시키며, 국가 안보 차원에서의 기술 보호 및 공급망 관리가 더욱 중요해질 것임을 시사한다.",
-    "articles": [
-      {
-        "Title": "조립은 배워도 재료는 사 와야 했다 - 브런치",
-        "Link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBnT1JpN1YwaVh0MjdxRTNTbTZfc1VlMG5OOUhpMXJpRkhhS0ptVE40NzN4UG84TVM1ZFhxUi1hYUhnX0p1VEhv?oc=5",
-        "Date": "Sat, 31 Oct 2026 03:00:02 GMT",
-        "Source": "브런치",
-        "ParsedDate": "2026-10-31 12:00:02"
-      },
-      {
-        "Title": "SK하이닉스, 일본 반도체 소부장 기업들과 협력 확대…AI 메모리 공급망 강화 - 폴리타임즈",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE01ZU1jZlVtNFNBQWpsYkdKQ0FvZjNrQjNYUHQxdGhBRVhzczJCekVtWVA4TkVXeUl1SFliTHNGMEhnTVlLcWc5dHdUbW5IUWdtWVBHZ1AtclZWMmFpRFoxdmwwd0FzVW9tYWZDUw?oc=5",
-        "Date": "Sat, 31 Oct 2026 09:19:04 GMT",
-        "Source": "폴리타임즈",
-        "ParsedDate": "2026-10-31 18:19:04"
-      },
-      {
-        "Title": "경북·구미, 희토류 영구자석 생산기지 유치…KMW 3455억 투자 - 뉴데일리 대구경북",
-        "Link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0tT0lpa3pzQUNmN1drM3hlYV81SndDcHQ4Smt3QTZyXzZ3UktEX2V0aG8zMGFXOVZOVV92Wks4OVlrRFIyeE5jRTVjOXNFWG9PSTVmSFlwM3Y1WUhNdzF3dy13aWgwNEtSN2J5YUhUQVpNZkhwUTRUWTBPcVZ4T3fSAX9BVV95cUxNLU9JaWt6c0FDZjdXazN4ZWFfNUp3Q3B0OEprd0E2cl82d1JLRF9ldGhvMzBhVzlWTlVfdlpLODlZa0RSMnhOY0U1YzlzRVhvT0k1ZkhZcDN2NVlITXcxd3ctd2loMDRLUjdieWFIVEFaTWZIcFE0VFkwT3FWeE93?oc=5",
-        "Date": "Sat, 31 Oct 2026 13:14:00 GMT",
-        "Source": "뉴데일리 대구경북",
-        "ParsedDate": "2026-10-31 22:14:00"
-      },
-      {
-        "Title": "2027 Chevy Bolt EV 75 MPH Highway Range Test. Here’s How America's Cheapest EV Performs. - InsideEVs",
-        "Link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9RTnBzRGxuc1JTM2NBcTZKVXZXUG1pYmxuQkRrM2VVUGpob29FNzZxU2lwdnhrRkVPeFVPODY2ZkxFVWFuUlRLWkNlaWVtLTV0VEZwR1M0ZjhWendaaGU4R0dZM2daT1R0SmZ1Ny1GUWVCdmRaZHpCTk1Qaw?oc=5",
-        "Date": "Sat, 31 Oct 2026 15:28:24 GMT",
-        "Source": "InsideEVs",
-        "ParsedDate": "2026-11-01 00:28:24"
-      },
-      {
-        "Title": "Intel chief says US-China chip gap is narrowing - Bangkok Post",
-        "Link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQVVMRHcyMmN1MXdFWHhoM2FjTHVIUmc4QUlxRFhjdktCYldkTzB0VnZWQndXckxKQjhfYmVQby04eTg0b252d3VyVHpFNkFqN1JRaVI2SDNhcjNzelRPWkJBMG5vQkIteHRSbUxIaGc3X2ZfQ25QMl90cF9KWFExTmNEY1Vkc3EycGZTUk5XZ3FxSW5DOHc?oc=5",
-        "Date": "Sat, 31 Oct 2026 04:21:00 GMT",
-        "Source": "Bangkok Post",
-        "ParsedDate": "2026-10-31 13:21:00"
-      },
-      {
-        "Title": "소재·부품 비중 70%로 확대…에프엔에스테크 사상 최대 이익률 도전 - 핀포인트뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA4Rnk3NDRsc2l4V3JVRzdLTmR0c3Z2Sk1QRFdSSUNQQUN4NHNEQmJjVUNaVkJZTHduTzVVUEJvR0ZHdmRLNE13ZlVMTzBBa3JkZkxmVVpPOE10aXptM3A3d3EwQi1qUkw3UmNhSndPZ2xIMGpZd0Zr0gF3QVVfeXFMUDhGeTc0NGxzaXhXclVHN0tOZHRzdnZKTVBEV1JJQ1BBQ3g0c0RCYmNVQ1pWQllMd25PNVVQQm9HRkd2ZEs0TXdmVUxPMEFrcmRmTGZVWk84TXRpem0zcDd3cTBCLWpSTDdSY2FKd09nbEgwall3Rms?oc=5",
-        "Date": "Sat, 31 Oct 2026 08:01:28 GMT",
-        "Source": "핀포인트뉴스",
-        "ParsedDate": "2026-10-31 17:01:28"
-      },
-      {
-        "Title": "전북대학교 이홍석 교수, 한국물리학회 ‘반도체학술상’ 수상…반도체 나노소재 연구성과 인정 - 한국강사신문",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBYWjBTNUpYRlN1Z0VYV3F6MklINzhNWDhqVXBXTzBLNFVNb1Q1MW13dVhMc2pLZ3FJeHBUSUlyRnZlQlZoRWdqeURTQmk4bVd3QWpMQzEwQTVWc0xpdEN0Z3Zwb0xLZ3NWOHRGWUt6WVo?oc=5",
-        "Date": "Sat, 31 Oct 2026 10:05:36 GMT",
-        "Source": "한국강사신문",
-        "ParsedDate": "2026-10-31 19:05:36"
-      },
-      {
-        "Title": "인피니언, 오스트리아에 세계 최초 300mm GaN 전력반도체 양산 시설 구축 - elec4",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xdDUxM0k2TE1iVTY5c3lJejNrU3JDT3BuTnI0SG81ME96ZUNGcFVNbDdZZlJTVjM0OWczSmZDODItNzZkbm5GZ2oxSXU4VnM0OEtweDM1eHFLNVliLXBtdlFWcmE1Q2ZGaXBhYjhn?oc=5",
-        "Date": "Sat, 31 Oct 2026 18:57:41 GMT",
-        "Source": "elec4",
-        "ParsedDate": "2026-11-01 03:57:41"
-      },
-      {
-        "Title": "주진우 “부산을 세계가 주목하는 첨단산업도시로”… 전력반도체 산업 육성 강조 - 프리진경제",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qMU9rQVRFQzhUZGJlQzFOQkFhejBReS1BcW43eUNkNTdfUE1adWdXZGxtd2lPakhxR3Y3Mk1nbEF2TzlrRGJSSzdPYWpoVExIamYwZ0owUEhyTXlqMENURklYRGlTdE5kY3ZpcA?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:24:31 GMT",
-        "Source": "프리진경제",
-        "ParsedDate": "2026-10-31 15:24:31"
-      },
-      {
-        "Title": "美반도체 7.2% 급락·SOXL 25% 폭락…외국인 1.6조 매도한 삼성·하이닉스, 월요일 추가 충격 우려 - 녹색경제신문",
-        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8zb2p0NnJyZ2dNaHNKNkhldU80NnB6VWZnTldhaVQ0b0pXX1RJd3FXR0RSTzdzaXl6c2ZjZ3A3Q0d3eW42ZHJSVEVZUVhPZWR2YWlHT3ZqaG9qSjV6d3dELVhNVENoYUJf?oc=5",
-        "Date": "Sat, 31 Oct 2026 07:27:15 GMT",
-        "Source": "녹색경제신문",
-        "ParsedDate": "2026-10-31 16:27:15"
-      },
-      {
-        "Title": "NYT \"젠슨 황과 상당히 가까운 여성, 중국 스파이였다\" > 시애틀 뉴스/핫이슈 - SeattleN",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE51dGNYT21uTEhLNzVtdFdfYUJ6cmJEaTZDTXlZRE1DTUdENERlMTl6ME9TbEszVWw4dWduNERQczFaeWVTaWk4YTM5V0Vsbzd1dlhOd0xoV1F5cTJ4Wkd5SjN6eFVQV1V2b2NPWEJGaFY?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:43:35 GMT",
-        "Source": "SeattleN",
-        "ParsedDate": "2026-10-31 15:43:35"
-      },
-      {
-        "Title": "젠슨 황 술자리 동석女, 중국 스파이 의혹...반도체 기밀 노렸나 [Y녹취록] - YTN",
-        "Link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5wUkYtdV9Yd2lyQV81STIxUFR6a1ZSOUFvWFZRX2dFVWNkb1JOMXZRdm44Vzhpa2tjaDdzcTRoSEdidm5GVVh2RDc0V09aR0UydkRub2Z5a2h5Zno5Z0E?oc=5",
-        "Date": "Sat, 31 Oct 2026 09:35:00 GMT",
-        "Source": "YTN",
-        "ParsedDate": "2026-10-31 18:35:00"
-      },
-      {
-        "Title": "\"AI가 만드는 제국주의 질서… 막대한 비용 조달이 승패 좌우\" - 머니투데이 - 머니투데이",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KeGRtZEV5c3lVNk5ja0hSeUZzcDRDUkNReDEtR0huRWZ1RE9IQVptdmw5OHpHazk3N09mdjhUMmdpVGtEQlF5aFhCUGxGdkJtMWZOeUI4RXNTQndXTVJGQmY0M2VhRnExQ3I1VHp30gFuQVVfeXFMTUp4ZG1kRXlzeVU2TmNrSFJ5RnNwNENSQ1F4MS1HSG5FZnVET0hBWm12bDk4ekdrOTc3T2Z2OFQyZ2lUa0RCUXloWEJQbEZ2Qm0xZk55QjhFc1NCd1dNUkZCZjQzZWFGcTFDcjVUenc?oc=5",
-        "Date": "Sat, 31 Oct 2026 21:00:00 GMT",
-        "Source": "머니투데이",
-        "ParsedDate": "2026-11-01 06:00:00"
-      },
-      {
-        "Title": "“52시간이 지켜지는 게 아니라 지워지고 있다” 정혜경, 반도체 소부장·자회사 특별근로감독 촉구 - 뉴스데일리",
-        "Link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LNFJiTTNFanFCdVo3bGpLeW91Y0hFUDlpc3pUMGRCOEVjMVltRHZpOWd6MmhmcW5FQU9kMmZLYkc1NXJjUng2OGFlUUJ1Qk94bENqQTNyZE1HX2FzS2xCQllySkE3blFQLXpr?oc=5",
-        "Date": "Sat, 31 Oct 2026 05:15:22 GMT",
-        "Source": "뉴스데일리",
-        "ParsedDate": "2026-10-31 14:15:22"
-      },
-      {
-        "Title": "반도체가 흔들릴 때 봐야할 비반도체 21종목 - 네이버 프리미엄콘텐츠",
-        "Link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUGNaUHdrNEcwU195MkR5UHp3SnE2OThFbElhZS1XUTNqQzJTdmpLemQtMDZsYzc0ekZ0eXhhU1hDWGw5bmtIN3R5ZWpEX0EzQXNXVno3Y2wyeVFpTkpRRFNVVUJOYTlsU18zN20tQ3NUM3VFTUU2dTJrT1c4VEtPZW45dw?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:04:00 GMT",
-        "Source": "네이버 프리미엄콘텐츠",
-        "ParsedDate": "2026-10-31 15:04:00"
-      },
-      {
-        "Title": "SK하이닉스, 日 소부장 20여곳과 기술 로드맵 공유…공급망 협력 강화 - 뉴스1",
-        "Link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ITU5GMFhVRUpqeXlHQmk5NkRoVDNyNUJTbXdwamJ3NU14TDkzWXh5Wl9MaHhrY29YYWFtLUZ6QUs5QVlLQWswQUdCM3Jzd1AzVHFNZUtIN0FKRENzX1JJb1hBcjQ?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:51:44 GMT",
-        "Source": "뉴스1",
-        "ParsedDate": "2026-10-31 15:51:44"
-      },
-      {
-        "Title": "美 중간선거 이후 코스피 10% 상승…'블루스윕' 반도체 부담 없을 듯 - 뉴스1",
-        "Link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1CM2JPNGxvWEVzTUlCQkt3R25sQy1FazN3OUZuTkMtdHBlZmNxTzBJckRQc0RycUY0NVZQcjVueV9VNnRwVGZ3S3hTdzdVTXJEMXpfT3I2TnRzcHhhQWxv?oc=5",
-        "Date": "Sat, 31 Oct 2026 21:00:00 GMT",
-        "Source": "뉴스1",
-        "ParsedDate": "2026-11-01 06:00:00"
-      },
-      {
-        "Title": "[21세기 국제정치학의 대전환 ⑤] AI·드론·반도체가 바꾸는 국가권력…21세기 패권은 누가 차지하는가 - https://www.climatepol.com/",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55VDVMdUxqRHNTQ29fZ3hkLXgwbjdrcGJDVEszM3VPSjdUNFdmTjJFbUtKem92SkNLai0zblJIMW9Zd2JQNHJtMGhCbDZSOFhuaXdheHdFWnFJVGhqTzlZcC1RM0ltTkl0eG1PTw?oc=5",
-        "Date": "Sat, 31 Oct 2026 17:49:58 GMT",
-        "Source": "https://www.climatepol.com/",
-        "ParsedDate": "2026-11-01 02:49:58"
-      },
-      {
-        "Title": "中 공장 경기 다시 위축…韓 대중 수출은 반도체로 두 배 - 이포커스",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15TzEzQzdmZ1hiaWhNcDZtRzNJdlV0MVM2ZnAtb1JzRGx0bTJTNHFkM3lENk4xUUsyZVA5SzFGeV9felMwRWdYejFQRW5Kdm9EdFBoZmNZSFJzUDV3X25UMjRsVHNEN196RW9MT2pn?oc=5",
-        "Date": "Sat, 31 Oct 2026 10:16:53 GMT",
-        "Source": "이포커스",
-        "ParsedDate": "2026-10-31 19:16:53"
-      },
-      {
-        "Title": "‘젠슨 황과 가까운 中 여성’ 스파이 의혹에 중국 발끈…“근거 없는 억측, 순전히 모함” - 서울경제",
-        "Link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9rUmJsWW5hZy1nX1FhYWRzUFk0U2NmWFI4NkQ1VGxwVFpOaVA0VFNWenJTeERrZ0w2Qkg5WW9QaGxzb1J0NUhrSDJ0TlI1SHRwS1VV0gFTQVVfeXFMT2tSYmxZbmFnLWdfUWFhZHNQWTRTY2ZYUjg2RDVUbHBUWk5pUDRUU1Z6clN4RGtnTDZCSDlZb1BobHNvUnQ1SGtIMnROUjVIdHBLVVU?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:53:48 GMT",
-        "Source": "서울경제",
-        "ParsedDate": "2026-10-31 15:53:48"
-      },
-      {
-        "Title": "“순이익 37배 폭증”…AI 열풍에 역대급 실적 터진 日 반도체 기업 [투자360] - 헤럴드경제",
-        "Link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yWVJCOVFzR2N2djQxTjFpcHh1NTZnTk1PNFVqVE91T1VOb3NqTWtndzlfQk5lOEhmQ1R6c1Q1TVpZa2xwYWszYjhGanVVdXNxR2NuWUVR?oc=5",
-        "Date": "Sat, 31 Oct 2026 04:54:27 GMT",
-        "Source": "헤럴드경제",
-        "ParsedDate": "2026-10-31 13:54:27"
-      },
-      {
-        "Title": "인텔 주가 50년만 최악 폭락…\"공장 폭발·PC 침체·파운드리 차질\" - 포쓰저널",
-        "Link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9wWVFhZFN2dHgyanRSSDhMTVA4MExLTFNnM1BxTkxMZDZMano4Q2Rrdnl4VUczbXlLZ2d2YWs1NDRpUjIybnNHZktKcDhudEV6Vm9QOEE3T3BrNk9zMjRuNExVVlM?oc=5",
-        "Date": "Sat, 31 Oct 2026 07:16:48 GMT",
-        "Source": "포쓰저널",
-        "ParsedDate": "2026-10-31 16:16:48"
-      },
-      {
-        "Title": "반도체 엔지니어 5만 명 양성: 품질 문제는 여전히 해결해야 할 과제입니다. - Vietnam.vn",
-        "Link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeXdmNl9LT2JTd196M3JObXppTHBCSE1IQV9wSWdOM3VUMVVpMlZoS3FxUHR3aDhERDh6SzNmMG82TlhXb2hiU3Y3X0l0VjE5THdYdE83V2ZxSlZCYXdKOFBjSml5Y2RVQ3JYUWVLa19JNlFfajJkRFVnNDMyS3BBdmZNTlZNN0JRMXhacm9BbDR4WDJrTFE?oc=5",
-        "Date": "Sat, 31 Oct 2026 06:14:11 GMT",
-        "Source": "Vietnam.vn",
-        "ParsedDate": "2026-10-31 15:14:11"
-      },
-      {
-        "Title": "AI 반도체는 금융자산이 될 수 있을까?…엔비디아·브로드컴의 도전 - 머니투데이 - 머니투데이",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93aGFzdW1PMHQ3T1RUSUcxanljT0YzUVd5d0VmLUxOSXhFd2Q3Q1ZjTFdZcXp1ejZDOW1mSU1NLWRfNldOU1FNRXI5bWZuY3FrNFB0MktVQlhSY1l0S1ZkS2FNa0lRbHpLZk5TVEFR0gFuQVVfeXFMT3doYXN1bU8wdDdPVFRJRzFqeWNPRjNRV3l3RWYtTE5JeEV3ZDdDVmNMV1lxenV6NkM5bWZJTU0tZF82V05TUU1FcjltZm5jcWs0UHQyS1VCWFJjWXRLVmRLYU1rSVFsektmTlNUQVE?oc=5",
-        "Date": "Sat, 31 Oct 2026 21:00:00 GMT",
-        "Source": "머니투데이",
-        "ParsedDate": "2026-11-01 06:00:00"
-      },
-      {
-        "Title": "\"AI 성장도 중요하지만 결국 현금\"…美 반도체 급락, 전문가가 짚은 변화 - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1ldTZ6ZWdydEFpbk1TOERFaWVVYlhBdEFhNjdndnFQV0JhUmtnSmtGdmt0TzZjREtocHFzYmZqR0R6NFhSbm1icmp2SUxJaTlBLWVJaVJabFlPaG9rTVp1T9IBeEFVX3lxTE1uLTFqSE1KelRoSUQ0Q3VXc05sR0x2QTdWcldZbk45eEE1WnhaV0N4SkdBUUhFb1ZqMHVLQklsVlJlOVNIalFBeDVfRzU1YjdzcU05Nnl6Z1NQbjdRbzdvOVVDNGp2cVVubjlReXZOTVBxU05wYzhoZA?oc=5",
-        "Date": "Sat, 31 Oct 2026 17:00:00 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-01 02:00:00"
-      },
-      {
-        "Title": "프로세서 부족 심화에 Intel, 서버용 CPU 생산으로 전환 - Mezha.net",
-        "Link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNX2VuUnRwbndFTkRCSkZURm1TQm9kZ2RESFVRQmZwS1VScWVFLTZVeHVYeXFmWW4tYk1ZZ2E5VU12NXFZajhvdDktUFFJZFVoczdxNEt1Mk1OSDBoSVBselp2dUZpNjhXa1g4UTdnNmtCWVRqWVdPVlREVkRjTnktOXRiaGhueFQyYXp0NXZKVmxKdTNkX284UVdUbmU?oc=5",
-        "Date": "Sat, 31 Oct 2026 09:11:00 GMT",
-        "Source": "Mezha.net",
-        "ParsedDate": "2026-10-31 18:11:00"
-      },
-      {
-        "Title": "Scientists say decades-old theory on the origin of life might be wrong - WPSD Local 6",
-        "Link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNSzFVTUNDeG9WTnZBZ0R4TjBMMXpVN05rOENITkI2VmkyNXVpei10QS1ZZzZPYkI2a0Fpc211cmwwWUszT3k0a0tNWkMwekkwOVFXaVEwSTJTb2VOLU9Wc2kyUnJKXzh4RXR2ZnFOUThpMU90b09CUk9Rdnk4am5aeG1VVVYwZ3hKaFh1QkVjT182d3F6dU1rQzBZWmFOVTVuZURZUGFzSVJFTDhhNE1weW03OXl6UU1YZ0ZGV0MyNld4Y2VhZEdNNjdhVjBUNHI5b2RVN1dPZHhiSWNrZ2xUMFg0eFpSY1E?oc=5",
-        "Date": "Sat, 31 Oct 2026 10:00:00 GMT",
-        "Source": "WPSD Local 6",
-        "ParsedDate": "2026-10-31 19:00:00"
-      },
-      {
-        "Title": "Every player from Alabama to play for the Boston Celtics - Benny Swain - Yahoo Sports",
-        "Link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNR3IwTWpFdGIyMzRFQzdxa3dMMEZkRG1IdGFMS0J4M2lzd3BoMXhFSm1Za2xpSFFkbHEzVlJtUGNzTFRQOTBSaDgtOVNndUFCSlFkOURQbnI2dGxKcVVnVWU5RGNJY0RnTWV4aDJtOFRqRnRVMlo1R3pwQ2IzWUFYZjU3V1AxS3p2?oc=5",
-        "Date": "Sat, 31 Oct 2026 13:00:24 GMT",
-        "Source": "Yahoo Sports",
-        "ParsedDate": "2026-10-31 22:00:24"
-      },
-      {
-        "Title": "Three Bold Predictions For Virginia-No. 14 Wake Forest Matchup - Sports Illustrated",
-        "Link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQV3FTTFFJczRVYTU0bTVONEtZNUhmTGdKeUFIa2UzNkFlck1nUGFIUUMyUVNsX1pVMHdIb2g3ZzI2YkxWUkxyVUN1MjNvV0JwSVBweDJ6Ri1aVE9uRm1XSDdRTEx1a1lpOWx1aGhOT2xVNWV2MWhPTHpvd1U1TUk3b1FlR1VxTklGb0ZJenZXUGE0YWVqYnRRQWRhcHhYT0tlRS1xLUZKZHlIX1h4R1FlMjU1dkgzaXJWbUpv?oc=5",
-        "Date": "Sat, 31 Oct 2026 16:00:00 GMT",
-        "Source": "Sports Illustrated",
-        "ParsedDate": "2026-11-01 01:00:00"
-      },
-      {
-        "Title": "5F-ADB Precursor, 5F-ADB Kit, and 5F-ADB Powder: A Comprehensive Guide For Laboratory Use - PC Tech Magazine",
-        "Link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdVZxcWNXb25haXJqczc2aW4zNFQwUjZoQ29BMjJnMTYwUU5Pcjg1STkyaS02NTdFZUU2LUxjTVc1U2hiZHAxWFpUZTRITDY2cnhKWTBkYUoyR0lNTkZXQVc4eWE4ZVdFZUNOOF9uTG9tb2NMeDhBTWwzTEdILXl6SDMzREUwaTBXN19ZU0FxQTVLU1JsR1V3YnM3ZUdDcWFlRzNVX0NTU2MxWHlzWnZDT08wQUw4SmxL?oc=5",
-        "Date": "Sat, 31 Oct 2026 04:09:48 GMT",
-        "Source": "PC Tech Magazine",
-        "ParsedDate": "2026-10-31 13:09:48"
-      },
-      {
-        "Title": "Obesogens - صحيفة مكة",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9lTUdBLVNab2wwYlBoRzdWTDN5MlV2ZmZSQVhORk5vbU1OUEJOYVR4aDBDTHR0V3hHamlmR09wQkp2VGVsRE5NNVFsSDRRQkJ0UnZabmpLQlVKQdIBWkFVX3lxTE9lTUdBLVNab2wwYlBoRzdWTDN5MlV2ZmZSQVhORk5vbU1OUEJOYVR4aDBDTHR0V3hHamlmR09wQkp2VGVsRE5NNVFsSDRRQkJ0UnZabmpLQlVKQQ?oc=5",
-        "Date": "Sat, 31 Oct 2026 16:49:57 GMT",
-        "Source": "صحيفة مكة",
-        "ParsedDate": "2026-11-01 01:49:57"
-      },
-      {
-        "Title": "European Diplomats Shun Russia at G20 Gathering in the US - Tempo.co English",
-        "Link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdU5PY0hNTTdhT3JWX1Joa1dLV2cyU0EtMkVKOFVKTURiSGJTWjNlc1FoM1NtU0tKUTZoQWRrVVFmV0lIVkhDR25VUmw0cG45NzBLSU90OERIeHhWMlU0clEtRnF3YkE1cktSNUdueS1nTlpIRFZXSzhldm1nemdPZjYyNm4zQi1NcHFETEFuZDBrblE?oc=5",
-        "Date": "Sat, 31 Oct 2026 09:49:50 GMT",
-        "Source": "Tempo.co English",
-        "ParsedDate": "2026-10-31 18:49:50"
-      },
-      {
-        "Title": "This UP factory was making rose water. Inside: 1,102.88 kg mephedrone worth Rs 200 crore - The Indian Express",
-        "Link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPbTBZM1VVb0xyV010bGV3eG5aWVdNQ3lUQ21ZWE5FanZ3OGo4WDk4M0tfVXNDSXd1dnFtblRmd0h3aklxVWI4VUt6NFRfeGpvc0p5bXMzZnVGNmJmaGdrbkctQmpLT0FySUZIcmRPeXQzSl9CNEtXWUlER09mTG9zLVZDMXhhck5zZ2xSeHoySVZDMWVDUlpwM2FSdkt2cllqNUxRb2h3djJSenNHYWpKLWdwUXhSM1JZT19iVW9vcEtiNmQyZW83WTlCdEh3X1VfRUluNXdwY0JMRks1QXBWRlViXy1DMC05blHSAeoBQVVfeXFMT20wWTNVVW9McldNdGxld3huWllXTUN5VENtWVhORWp2dzhqOFg5ODNLX1VzQ0l3dXZxbW5UZndId2pJcVViOFVLejRUX3hqb3NKeW1zM2Z1RjZiZmhna25HLUJqS09BcklGSHJkT3l0M0pfQjRLV1lJREdPZkxvcy1WQzF4YXJOc2dsUnh6MklWQzFlQ1JacDNhUnZLdnJZajVMUW9od3YyUnpzR2FqSi1ncFF4UjNSWU9fYlVvb3BLYjZkMmVvN1k5QnRId19VX0VJbjV3cGNCTEZLNUFwVkZVYl8tQzAtOW5R?oc=5",
-        "Date": "Sat, 31 Oct 2026 03:48:59 GMT",
-        "Source": "The Indian Express",
-        "ParsedDate": "2026-10-31 12:48:59"
-      },
-      {
-        "Title": "Local cadets commemorate Beersheba - Wimmera Mallee News",
-        "Link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPM0FJQTlQOG1menNlQm1PcHVONnFzTGhhZUJjTnNCcGxRUUdXVU4wOVdscXFoN3ptZTFwLWxubmY5NzZRcmRmX2l3dmZBcFJPZ1Rta2dlTl82T2hMYldDd1h2V2dOcWh0N3dvRGNuSHYxTk1CeWRITXBVRkVzVDVySHRZTnNPOG4xcGc?oc=5",
-        "Date": "Sat, 31 Oct 2026 05:52:00 GMT",
-        "Source": "Wimmera Mallee News",
-        "ParsedDate": "2026-10-31 14:52:00"
-      },
-      {
-        "Title": "Advanced Packaging (CoWoS): TSMC’s Chip-on-Wafer-on-Substrate Technology - FourWeekMBA",
-        "Link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUnE1YzJGbUFxd09GU0ZkZVZ4U3d1T0ZRZmJ2Q3hDbGJNdEFaVVhXQUV2OVZ2cXpuNk1KT3ZNbDVsbUI3OXRUOG9mTmJqa2dkSzBrTFdablh3cnFMVWZKWjdlbGJfZ3JUc1RhNHI5aG92blNveWhrOGl1a3JDdHlrRU9EVDVoM2szZUlHMjVaVmhISkdpZUFOTg?oc=5",
-        "Date": "Sat, 31 Oct 2026 16:00:30 GMT",
-        "Source": "FourWeekMBA",
-        "ParsedDate": "2026-11-01 01:00:30"
-      },
-      {
-        "Title": "Wafer Protein Treats: Per4m Adds Two Wafer-Inspired Flavours To Its Protein Range - Trend Hunter",
-        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZSUNUaE5rMnQxTzM3Y3VtS0o1OG1rSXAwS3ZVcHp6aHV0U1phcC1NUGZ1ZXZvRkNZM0NqTXJvcEJzcDBoYWpfX05XY1VJUnN1bE9HQ1FwVTRFQVpodk5wMnU1UEpVdw?oc=5",
-        "Date": "Sat, 31 Oct 2026 19:29:41 GMT",
-        "Source": "Trend Hunter",
-        "ParsedDate": "2026-11-01 04:29:41"
-      },
-      {
-        "Title": "Jakson Group plans 10 GW ingot and wafer plant in Andhra Pradesh - Solarbytes",
-        "Link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQWUpEOV84cGsyMWdfa25YVjRlX09CT24wWGpnTkRqckxsQTdVQXhXcXBJY0xlZ2VBZ1RRQURQbmFRWHFQSXRPM3c4VUstMk5GUi1LMHRPUThWbHhXaHNjMkpzbWl4VHN4M29wVXVRbG05QlJvVTJ6dk53a0dOTTk1ek1vYmh4OHROZW5tREhleEJMMjFrLXcyRWpFSnkyWEUyLWFqdVV3OHBaLTEtTDZXQXRfSG15LW1XQmgzc1ljeERrU0o0?oc=5",
-        "Date": "Sat, 31 Oct 2026 07:51:29 GMT",
-        "Source": "Solarbytes",
-        "ParsedDate": "2026-10-31 16:51:29"
-      },
-      {
-        "Title": "UMC stock: Q3 profit gains as foundry utilization reaches 92% - ad-hoc-news.de",
-        "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQ01jcTZZYUtBZkc0OHlvRnRIbkl2cjRjenVhemRObHFJZFVhV19BYU9haUlLNUtlNkZxbXdoeURvQk9vNWF1UmI0V0FCejFuS1FHdVFlWGlleTZfdkZhYkg1VlF3dXVTSlo4T0FveERoVDB5M2NTa0JfbkpPVTZjM0o5X2dHSm82NmtBWFNtZlh3VGpVSnFfTk5vWnZxc29OaUFfQlNCdUlyRHl2RVpIX0pQVFU4SkNOeEJrdndBQQ?oc=5",
-        "Date": "Sat, 31 Oct 2026 09:36:03 GMT",
-        "Source": "ad-hoc-news.de",
-        "ParsedDate": "2026-10-31 18:36:03"
-      },
-      {
-        "Title": "Backside Contact Probes Market in China: Size, Trends and Forecast to 2035 - IndexBox",
-        "Link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPMktJYUt1V2QzSlBWS3laOWQ3bE44R29jNDBQRzZ6bjNfbDRGaXpsRnBZMEJlbF9iRFJycWhZQUx6ckR2dDZqYXB6M1gtdXM2RFFRVGlMbGpfY0ZRLTZHTENBR0tCMTFaajdSUzlTb1NoSDVTQThudzJ6NEkySEZMM0RtMnFDRWZXaVpSMHNJVGtua256cGc0QmxWTy1VX1Y3d29xN1VfaWd5cVoxNHE0?oc=5",
-        "Date": "Sat, 31 Oct 2026 14:34:51 GMT",
-        "Source": "IndexBox",
-        "ParsedDate": "2026-10-31 23:34:51"
-      },
-      {
-        "Title": "Intel shifts capacity from consumer to server CPUs amid AI supply crunch - news.lavx.hu",
-        "Link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVmxxdkxLUl9BcEhIOHpLd1BodHpCY0dUR3NxOFZCdGhiVURTNUFrNVV5UllDX2R5NHJvSjN3WDFSSXdSdU5OYk96MXJNSFl3Um5XQWRnMTZ3cUNYVnhMVGFoLVItS09OakxxaDNLaXljTTZETTRxdEVNX3l0Z29zazU0Y2N0TW9KQXYxZ0IwcGNRTWtzZ2duQTZoTkh4Z25SLXVr?oc=5",
-        "Date": "Sat, 31 Oct 2026 13:24:50 GMT",
-        "Source": "news.lavx.hu",
-        "ParsedDate": "2026-10-31 22:24:50"
-      },
-      {
-        "Title": "Cerebras: A Durability Claim, a Wave of Law Firm Notices, and the Margin Question Behind Both - ad-hoc-news.de",
-        "Link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOODJSMVc3X05ZQTF4cjFwenNXOUZqSFBmVlZqam9xY3NYNUVPZ09KNEJhT1N0RF9TX3dWbGNqcmpDZ25Ta2dOak1CVEZuTk5IMi13cnZpM3RPeElhS0xGU1hzRjJOa1pUbWR2MGd2Q0ZiXzlwRXVSZVdtUXg2Q25nMUdmWWM3aDF6ODdkYzg4OGFjTy10NkxLdTU5WE9za05hX0txTks1VGxiRHhwM1N6amhDdElqYUIzejRNRmlPREx2NGdQanBrbVVSc2JSd0FzRGdCX2R2VnhQekRUMkt6cHpfcU9vYVRXejAxbjducXAwMHp3?oc=5",
-        "Date": "Sat, 31 Oct 2026 03:40:51 GMT",
-        "Source": "ad-hoc-news.de",
-        "ParsedDate": "2026-10-31 12:40:51"
-      },
-      {
-        "Title": "한국인의 핏속에는 이것이 흐른다 - 미디어오늘",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSd0s3a2RTalpFRmlKRHJONTN2UWVXa0FMVnphODVRMHp6RlA5LW5hRkJ6VnBycXlOd1hieEY4cWg1eXE1WTRwYTFnMG5VNEdGZlZ5eDMtVFpLQkJac2p1NV9iNUZwcUFTNVAzMnpjaWs?oc=5",
-        "Date": "Sat, 31 Oct 2026 04:10:46 GMT",
-        "Source": "미디어오늘",
-        "ParsedDate": "2026-10-31 13:10:46"
-      },
-      {
-        "Title": "경북, 포항 이어 구미까지…희토류 자석 공급망 넓힌다 - 데일리안",
-        "Link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPbEVWWUozZUtBckxabDFnZl8wMU5PU1dUY1RoUXg4NjZMVVc2RHJtTFNwSDNoSFIxaWd5N0RpeWVnS3JlMGo0SFU3S0RIWUdkWGZaSmMwbXdOaVg1OG8ySV9kM0JDOGo0aVVuM1BnUExlVnY3UVhxTjJnUmtkNmJ0aW9tYWFzSEVxUlRzTFdDUUlOVkdRT3dvR1pINFREOV81ZFlXYWY1enpMS2dXdlBFajVIcXV2YmJrVnFPeW1pTjFVdEhVb2U3dU5TWEhXMmczdUFSQ0YwVENOVDYxZ0p1M1BYbUtyN2dRQkdxSUVCa0dmQ3FnaDVIQ045VjNUaFNZR1QwT3Z4eHk4a2RvVVJPLW1iR0UtMzg?oc=5",
-        "Date": "Sat, 31 Oct 2026 03:24:00 GMT",
-        "Source": "데일리안",
-        "ParsedDate": "2026-10-31 12:24:00"
-      }
-    ],
-    "auto_generated": true,
-    "generated_at": "2026-10-31 23:51 UTC"
   }
 ]
