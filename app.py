@@ -10,10 +10,11 @@ from datetime import datetime, timedelta, time as dt_time, timezone
 import json
 import os
 import re
-import time
 import logging
 from github import Github
 import concurrent.futures
+
+from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, generate_report
 
 # ==========================================
 # 로깅 설정
@@ -27,15 +28,13 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # ==========================================
 # 0. 페이지 설정
 # ==========================================
-st.set_page_config(layout="wide", page_title="Semi Insight", page_icon="◆")
+st.set_page_config(layout="wide", page_title="Semi Insight · 패터닝 기술", page_icon="◆")
 
 DAILY_REPORT = "Daily Report"
 KEYWORD_FILE = 'keywords.json'
 HISTORY_FILE = 'daily_history.json'
 MAX_HISTORY = 30   # 아카이브 최대 보관 수 (generate_report.py와 동일하게 유지)
 NEWS_LIMIT = 160   # 기사 제목 160건도 입력 토큰 2만 개 안팎 수준 → Gemini 컨텍스트 윈도우에 여유 있음.
-                    # 과거 응답 절단 문제의 실제 원인은 기사 수가 아니라 gemini-2.5의
-                    # "thinking" 토큰이 출력 예산을 잠식한 것이었고 thinkingBudget=0으로 해결됨.
 
 # [수정] api_key 전역 기본값 선언 → NameError 방지
 api_key = ""
@@ -111,6 +110,9 @@ html, body, .stApp, [data-testid="stAppViewContainer"], .block-container,
 [data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; font-size: 18px !important; }
 .stApp, [data-testid="stAppViewContainer"] { background: var(--bg) !important; color: var(--ink); }
 [data-testid="stHeader"] { background: transparent !important; }
+/* 투명 헤더가 상단 바 버튼의 클릭을 가로채지 않게 한다 */
+[data-testid="stHeader"], [data-testid="stHeader"] div { pointer-events: none !important; }
+[data-testid="stHeader"] button, [data-testid="stHeader"] a { pointer-events: auto !important; }
 .stAppDeployButton, [data-testid="stDecoration"] { display: none !important; }
 .block-container { max-width: 1360px !important; padding: 24px 40px 96px !important; }
 .stMarkdown, .stMarkdown p, .stMarkdown li { color: var(--ink2); }
@@ -322,7 +324,7 @@ def load_keywords():
         except Exception as e:
             logger.warning(f"Local keyword load error: {e}")
     if not data.get(DAILY_REPORT):
-        data[DAILY_REPORT] = ["반도체", "삼성전자", "SK하이닉스"]
+        data[DAILY_REPORT] = list(DEFAULT_KEYWORDS)
     return data
 
 def save_keywords(data):
@@ -331,7 +333,7 @@ def save_keywords(data):
             json.dump(data, f, ensure_ascii=False, indent=4)
     except Exception as e:
         logger.warning(f"Local keyword save error: {e}")
-    sync_to_github(KEYWORD_FILE, data)
+    st.session_state.keyword_sync_failed = not sync_to_github(KEYWORD_FILE, data)
 
 def load_daily_history_from_source():
     if "GITHUB_TOKEN" in st.secrets:
@@ -451,7 +453,7 @@ def fetch_news(keywords, days=1, limit=NEWS_LIMIT, strict_time=False, start_dt=N
         end_dt = datetime(now_kst.year, now_kst.month, now_kst.day, 6, 0, 0)
         if now_kst.hour < 6:
             end_dt -= timedelta(days=1)
-        start_dt = end_dt - timedelta(hours=18)
+        start_dt = end_dt - timedelta(hours=24)
 
     # [수정] per_kw_limit: 전체 limit을 키워드 수로 동적 배분.
     # 키워드가 많을 때(예: 20개 이상) limit // 키워드수가 바닥값(3)에 걸려 NEWS_LIMIT을
@@ -489,25 +491,8 @@ def fetch_news(keywords, days=1, limit=NEWS_LIMIT, strict_time=False, start_dt=N
     return df.head(limit).to_dict('records')
 
 # ==========================================
-# 3. AI 리포트 생성 (Google Gemini REST API)
+# 3. 리포트 본문 처리
 # ==========================================
-@st.cache_data(ttl=3600)
-def get_available_models(api_key):
-    """[수정] @st.cache_data(ttl=3600) 추가 → 매번 API 호출 방지"""
-    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
-    try:
-        res = requests.get(url, timeout=10)
-        if res.status_code == 200:
-            data = res.json()
-            return [
-                m['name'].replace("models/", "")
-                for m in data.get('models', [])
-                if 'generateContent' in m.get('supportedGenerationMethods', [])
-            ]
-    except Exception as e:
-        logger.warning(f"Model list fetch error: {e}")
-    return []
-
 def sanitize_url(url_str):
     """[추가] URL scheme 검증 → XSS 방지"""
     try:
@@ -535,122 +520,18 @@ def split_report_sections(report_html):
         sections.append(current)
     return sections
 
-def inject_links_to_report(report_text, news_data):
-    def replace_match(match):
-        try:
-            idx = int(match.group(1)) - 1
-            if 0 <= idx < len(news_data):
-                link = sanitize_url(news_data[idx]['Link'])
-                accent = T['accent']
-                return (
-                    f"<a href='{link}' target='_blank' "
-                    f"style='color:{accent};font-weight:600;text-decoration:underline;'>[{match.group(1)}]</a>"
-                )
-        except Exception:
-            pass
-        return match.group(0)
-    return re.sub(r'\[(\d+)\]', replace_match, report_text)
-
-def generate_report_with_citations(api_key, news_data):
-    models = get_available_models(api_key)
-    if not models:
-        models = ["gemini-2.0-flash", "gemini-2.5-pro", "gemini-1.5-flash"]
-    else:
-        # gemini-2.0-flash 우선 정렬
-        preferred = [m for m in models if "2.0-flash" in m]
-        others = [m for m in models if "2.0-flash" not in m]
-        models = preferred + others
-
-    news_context = ""
-    for i, item in enumerate(news_data):
-        clean_title = re.sub(r'<[^>]+>', '', item['Title'])
-        news_context += f"[{i+1}] {clean_title} (Source: {item['Source']})\n"
-
-    prompt = f"""당신은 글로벌 반도체 소재 전략 수석 애널리스트입니다.
-아래 뉴스만 근거로, 바쁜 임원이 핵심을 즉시 파악할 [일일 반도체 기술·소재 브리핑]을 작성하세요.
-
-[절대 금지] "오늘날 반도체 산업은", "오늘 반도체 시장은", "최근 반도체 업계는", "글로벌 반도체 산업은", "전 세계 반도체 시장은", "반도체 시장이 급변하는 가운데" 등 산업 전체를 막연히 요약하는 상투적 도입 문장을 단 한 곳에도 쓰지 말 것 - 이 규칙은 핵심 요약뿐 아니라 Key Issues, Supply Chain, Analyst's View 등 모든 섹션의 첫 문장에 동일하게 적용됨. 모든 문장은 구체적 기업명·기술명·숫자·사건으로 바로 시작. 제목 나열/번역 금지. 뉴스에 없는 내용 추측 금지.
-[작성 원칙] 1) 두괄식: 각 섹션 첫 문장에 결론 제시 후 근거. 2) 서술형, 군더더기 없이 간결하게. 3) 모든 주장에 뉴스 번호 [1][2] 인용.
-
-[뉴스 데이터]
-{news_context}
-
-[보고서 구조 - Markdown]
-## 📌 핵심 요약 (Executive Brief)
-가장 중요한 판단 3~4개를 각 1문장, 결론부터. 인용 번호 포함.
-
-## 🚨 Key Issues & Deep Dive (핵심 이슈 심층 분석)
-이슈 2~3가지, 소제목마다 결론 먼저 제시 후 서술형으로 상세 분석. 인용 번호 필수.
-
-## 🕸️ Supply Chain & Tech Trends (공급망 및 기술 동향)
-소재·소부장 기술 변화와 공급망 핵심만 결론 우선 서술.
-
-## 💡 Analyst's View (시사점)
-시사점과 향후 관전 포인트를 결론부터 서술.
-"""
-
-    headers = {'Content-Type': 'application/json'}
-    data = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "safetySettings": [{"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"}],
-        "generationConfig": {
-            "temperature": 0.4,
-            "maxOutputTokens": 2048,  # 무료 Gemini API 토큰 한도에 맞춘 보수적인 출력 예산
-            # gemini-2.5 계열은 기본적으로 "thinking" 토큰이 maxOutputTokens를 잠식해
-            # 실제 응답이 조기 절단될 수 있으므로 명시적으로 비활성화
-            "thinkingConfig": {"thinkingBudget": 0},
-        }
-    }
-
-    # [수정] 429 응답 시 Exponential Backoff 적용, 모델별로 순차 재시도
-    last_error = "응답 없음"
-    for model in models:
-        if "vision" in model:
-            continue
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        retry_wait = 1
-        for attempt in range(3):
-            try:
-                response = requests.post(url, headers=headers, json=data, timeout=60)
-                if response.status_code == 200:
-                    res_json = response.json()
-                    candidates = res_json.get('candidates')
-                    if candidates:
-                        raw_text = candidates[0]['content']['parts'][0]['text']
-                        if len(raw_text) < 300 or "##" not in raw_text:
-                            # 응답이 비정상적으로 짧거나(조기 절단) 구조가 없으면 폐기하고 재시도
-                            logger.warning(f"리포트가 비정상적으로 짧음 [{model}] ({len(raw_text)} chars) → 재시도")
-                            last_error = f"응답이 비정상적으로 짧음 [{model}] ({len(raw_text)} chars)"
-                            continue
-                        return True, inject_links_to_report(raw_text, news_data)
-                    last_error = f"200 응답이지만 candidates 없음 [{model}]: {response.text[:300]}"
-                    break  # candidates 없으면 다음 모델로
-                elif response.status_code == 429:
-                    logger.warning(f"Rate limit hit [{model}], retrying in {retry_wait}s...")
-                    last_error = f"429 Rate limit [{model}]"
-                    time.sleep(retry_wait)
-                    retry_wait *= 2  # Exponential backoff
-                    continue
-                else:
-                    last_error = f"{response.status_code} [{model}] {response.text[:300]}"
-                    logger.warning(f"Gemini API 오류: {last_error}")
-                    break
-            except Exception as e:
-                last_error = str(e)
-                logger.warning(f"Report generation error [{model}]: {e}")
-                break
-
-    return False, f"AI 분석 실패 (Gemini API): {last_error}"
-
 # ==========================================
 # 4. 키워드 관리 UI
 # ==========================================
 def render_keyword_manager():
+    if st.session_state.get("keyword_sync_failed"):
+        st.warning("키워드가 GitHub에 저장되지 않아 자동 브리핑에는 반영되지 않습니다. "
+                   "Streamlit secrets의 GITHUB_TOKEN 만료 여부와 REPO_NAME을 확인해주세요.")
     c1, c2 = st.columns([3, 1])
 
     new_kw = c1.text_input(
         "수집 키워드 추가",
-        placeholder="예: HBM, 패키징",
+        placeholder="예: MOR, High-NA EUV",
         label_visibility="collapsed",
         key="kw_input"
     )
@@ -737,7 +618,7 @@ top_l, top_kw, top_key, top_mode = st.columns([6, 1.5, 1.5, 1.3], vertical_align
 with top_l:
     st.markdown(
         "<div class='si-brand'><span class='si-mark' aria-hidden='true'><i></i><i></i><i></i><i></i></span>"
-        "<span class='si-name'>Semi Insight <span>· 반도체 소재 브리핑</span></span></div>",
+        "<span class='si-name'>Semi Insight <span>· 패터닝 기술 브리핑</span></span></div>",
         unsafe_allow_html=True
     )
 with top_kw:
@@ -788,7 +669,7 @@ if view_entry:
         "<section class='si-hero'>"
         "<div>"
         f"<div class='si-kicker'><span class='si-dot{kicker_state}'></span>{kicker_text}</div>"
-        f"<h1 class='si-h1'>{when}의 반도체 소재 브리핑</h1>"
+        f"<h1 class='si-h1'>{when}의 {_esc(view_entry.get('title', LEGACY_REPORT_TITLE))}</h1>"
         f"<p class='si-lead'>{_with_citations(lead_html, articles)}</p>"
         "</div>"
         "<aside class='si-panel' aria-label='이번 브리핑 수치'>"
@@ -810,7 +691,7 @@ else:
         "<section class='si-hero'>"
         "<div>"
         f"<div class='si-kicker'><span class='si-dot is-idle'></span>{target_date_str} · 아직 발행 전</div>"
-        "<h1 class='si-h1'>오늘의 반도체 소재 브리핑. <span class='si-q'>아직 만들어지지 않았습니다.</span></h1>"
+        f"<h1 class='si-h1'>오늘의 {REPORT_TITLE}. <span class='si-q'>아직 만들어지지 않았습니다.</span></h1>"
         f"<p class='si-lead-empty'>매일 06:00 KST에 자동으로 발행됩니다. 다음 자동 발행은 {next_run_dt} 06:00 KST입니다. "
         "지금 바로 만들려면 Gemini API Key를 넣고 아래 버튼을 누르세요.</p>"
         "</div><div></div></section>",
@@ -824,7 +705,7 @@ def _run_generation(strict):
     status_box.write(f"뉴스 수집 중 (최대 {NEWS_LIMIT}건)...")
     if strict:
         end_dt   = datetime.combine(target_date, dt_time(6, 0))
-        start_dt = end_dt - timedelta(hours=18)
+        start_dt = end_dt - timedelta(hours=24)
         # fetch_news 내부에서 시간필터 결과가 부족하면 재크롤링 없이 자동 폴백 처리
         news_items = fetch_news(daily_kws, days=2, limit=NEWS_LIMIT,
                                 strict_time=True, start_dt=start_dt, end_dt=end_dt)
@@ -834,17 +715,18 @@ def _run_generation(strict):
         status_box.update(label="수집된 뉴스가 없습니다.", state="error")
         return
     status_box.write(f"AI 분석 중... ({len(news_items)}건)")
-    success, result = generate_report_with_citations(api_key, news_items)
-    if success:
-        save_data = {'date': target_date_str, 'report': result, 'articles': news_items}
+    try:
+        report = generate_report(api_key, news_items)
+    except RuntimeError as e:
+        status_box.update(label="AI 분석 실패", state="error")
+        st.error(str(e))
+    else:
+        save_data = {'date': target_date_str, 'title': REPORT_TITLE, 'report': report, 'articles': news_items}
         status_box.write("GitHub에 저장 중...")
         save_daily_history(save_data)
         status_box.update(label="완료", state="complete")
         st.session_state.view_date = target_date_str
         st.rerun()
-    else:
-        status_box.update(label="AI 분석 실패", state="error")
-        st.error(result)
 
 if not today_report:
     if not api_key:
@@ -858,7 +740,7 @@ if view_entry:
     h_l, h_r1, h_r2 = st.columns([7, 1.4, 1.6], vertical_alignment="bottom")
     with h_l:
         st.markdown(
-            "<div class='si-h2row'><h2 class='si-h2'>핵심 이슈와 공급망 분석</h2></div>",
+            "<div class='si-h2row'><h2 class='si-h2'>상세 분석</h2></div>",
             unsafe_allow_html=True
         )
     with h_r1:
