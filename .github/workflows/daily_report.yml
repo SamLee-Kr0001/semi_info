@@ -1,7 +1,7 @@
 # .github/workflows/daily_report.yml
 #
-# 매일 06:00 KST (= 21:00 UTC 전일) 자동 리포트 생성
-# 수동 실행: GitHub Actions 탭 → "Run workflow"
+# 리포트 수동 생성 (정기 자동 실행 없음)
+# 실행: GitHub Actions 탭 → "Run workflow"
 #
 # 필요한 GitHub Secrets (Settings → Secrets → Actions):
 #   GEMINI_API_KEY  : Gemini API 키
@@ -9,19 +9,15 @@
 #
 # GITHUB_TOKEN은 Actions에서 자동 제공되므로 별도 등록 불필요.
 
-name: Daily Report Generator
+name: Report Generator (manual)
 
 on:
-  schedule:
-    # 매일 21:00 UTC = 06:00 KST (다음날)
-    - cron: "0 21 * * *"
   workflow_dispatch:
-    # 수동 실행 시 날짜 강제 지정 가능 (비워두면 오늘 날짜 사용)
     inputs:
-      force_date:
-        description: "강제 실행 날짜 (YYYY-MM-DD, 비워두면 자동)"
-        required: false
-        default: ""
+      dry_run:
+        description: "시험 실행 (저장하지 않고 로그에만 출력)"
+        type: boolean
+        default: false
 
 jobs:
   generate:
@@ -52,8 +48,7 @@ jobs:
             requests \
             beautifulsoup4 \
             lxml \
-            PyGithub \
-            urllib3
+            PyGithub
 
       # ── 4. 리포트 생성 실행 ───────────────────────────────
       - name: Run report generator
@@ -61,7 +56,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN:   ${{ secrets.GITHUB_TOKEN }}
           REPO_NAME:      ${{ secrets.REPO_NAME }}
-          FORCE_DATE:     ${{ github.event.inputs.force_date }}
+          DRY_RUN:        ${{ inputs.dry_run }}
         run: |
           python generate_report.py
 
