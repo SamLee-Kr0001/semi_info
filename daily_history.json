@@ -1,152 +1,501 @@
 [
   {
     "date": "2026-12-22",
-    "title": "반도체 패터닝 기술 브리핑",
-    "report": "## 핵심 요약\nSamsung, imec, ASML은 High-NA EUV 노광을 통해 18nm 피치 수준의 커브드(Curvilinear) 금속 레이아웃을 단일 패터닝(Single Patterning)으로 구현하며 공정 단순화 가능성을 실증했습니다 [4]. 국내 연구진(ETRI)은 EUV 블랭크마스크 검사 장비의 핵심 기능을 가상으로 구현하며 마스크 품질 검증 기술의 고도화를 추진하고 있습니다 [18]. Obducat의 나노임프린트 리소그래피(NIL) 장비 수주는 대안 패터닝 기술의 학술 및 연구개발 저변이 지속 확장되고 있음을 보여줍니다 [10][11]. Micron은 2030년까지 EUV 노광 장비 공급을 확보하여 메모리 패터닝 공정의 EUV 전환 및 미세화를 안정적으로 이어나갈 기반을 마련했습니다 [6].\n\n## 노광 기술\n\n### High-NA EUV 기반 단일 패터닝 실증\nSamsung과 imec, ASML은 High-NA EUV 노광 장비를 활용하여 18nm 피치의 곡선형(Curvilinear) 금속 레이아웃을 단일 패터닝(Single Patterning)으로 형성하는 데 성공했습니다 [4]. 이는 기존 0.33 NA EUV에서 복수의 마스크와 멀티 패터닝(LELE 또는 SAQP 등)을 거쳐야 했던 미세 금속 배선 공정을 단일 노광으로 대체할 수 있음을 입증한 결과입니다 [4]. 공정 단계를 줄임으로써 멀티 패터닝 시 발생하는 오버레이(Overlay) 마진 부족 및 엣지 배치 오차(EPE) 리스크를 낮추고, 2nm 이하 차세대 노드에서의 배선 패터닝 자유도를 확보할 수 있게 됩니다 [4].\n\n### EUV 공정 도입 확방 및 대안 기술(NIL) 동향\nMicron은 메모리 미세화 패터닝을 위해 2030년까지 ASML로부터 EUV 노광 장비를 장기 공급받는 계약을 확정하며 DRAM 미세 공정의 EUV 적용 비율을 지속 늘리고 있습니다 [6]. \n대안 패터닝 기술 측면에서는 Obducat이 아시아권 대학으로부터 200만 스웨덴 크로나(SEK) 규모의 나노임프린트 리소그래피(NIL) 시스템 주문을 수주했습니다 [10][11]. 이는 극미세 노광 장비의 높은 비용을 극복하기 위한 대안 패터닝 공정 연구가 차세대 연구 기관을 중심으로 계속되고 있음을 나타냅니다 [10][11].\n\n## 포토레지스트·패터닝 소재\n\n### EUV 블랭크마스크 검사 기술 개발\n한국전자통신연구원(ETRI)은 약 400억 원 규모의 사업을 통해 EUV 노광용 블랭크마스크 검사 장비의 주요 기능을 가상으로 구현하는 기술을 개발했습니다 [18]. EUV 패터닝에서는 마스크의 무결점이 결함 밀도(Defect Density) 및 웨이퍼 전사 수율을 결정짓는 핵심 요소입니다 [18]. 이번 가상 검사 기술 구현은 고가의 실제 EUV 검사 장비 부담을 줄이면서 마스크 하부 기판 및 박막의 초미세 결함을 정밀하게 시뮬레이션하고 검증할 수 있는 환경을 제공합니다 [18].\n\n### 레지스트 원료 및 유기 소재 시장 동향\n디아조나프토퀴논(DNQ) 화합물 시장은 전력 반도체 및 성숙 공정(Mature Node)용 g-line/i-line 포토레지스트 수요 지속에 따라 성장세를 보이고 있습니다 [1]. 한편 프로필렌 카보네이트(PC) 시장의 배터리 유전체 중심 성장은 패터닝 화학 소재 공급망 전반의 기초 유기 용제 수급 환경에 인접 영향 요인으로 작용하고 있습니다 [2].\n\n## 공정 적용과 양산\nSamsung과 imec, ASML의 18nm 피치 커브드 금속 레이아웃 해상 실증은 High-NA EUV가 첨단 로직 및 메모리의 백엔드(BEOL) 및 미세 배선 공정에 즉시 적용될 수 있는 정밀도를 확보했음을 보여줍니다 [4]. 커브드 라인 형성은 광학 근접 에러 보정(OPC)을 극대화하여 굴곡 부위의 브릿지(Bridge)나 단선(Open) 결함을 줄이고 얇은 피치에서의 LER(Line Edge Roughness)과 EPE 한계를 개선할 수 있는 공정 통합 솔루션으로 평가됩니다 [4]. \n\n메모리 분야에서는 Micron이 2030년까지 EUV 장비를 수급하여 DRAM 공정 노드 전환을 차질 없이 진행 중입니다 [6]. 타타(Tata) 그룹의 포토마스크 국산화 추진은 포토마스크 제조 생태계 확장의 신호이나, 실제 양산 수율을 맞추기 위해서는 해외 파운드리 공정과의 통합 및 마스크 검사·전사 정밀도 확보가 과제로 남아있습니다 [19].\n\n## 기술 시사점\nHigh-NA EUV를 이용한 18nm 피치 단일 패터닝 성공은 멀티 패터닝 복잡도에 한계에 다다른 반도체 제조사들에게 노광 횟수를 줄이고 수율을 개선할 수 있는 기술적 이정표를 제시합니다 [4]. \n\n향후 패터닝 기술의 핵심 관전 포인트는 다음과 같습니다:\n1. **High-NA EUV 레지스트 및 커브드 OPC 적용**: 18nm 이하 피치에서 스티킹(Sticking)과 붕괴(Collapse)를 방지할 소재(금속산화물 포토레지스트 MOX 또는 건식 레지스트)의 적용 여부 및 커브드 레이아웃의 실제 식각 전사(Etch Transfer) 수율 확보 [4].\n2. **EUV 마스크 결함 제어**: ETRI의 가상 검사 기술 등 검사 장비 고도화를 통해 High-NA 및 표준 EUV 마스크의 프린팅 결함을 식각 전 단계에서 차단할 수 있는지 여부 [18].\n3. **메모리 양산 공정 내 EUV 층 확대**: Micron 등 주요 메모리 업체의 EUV 장비 도입 증가가 DRAM 패터닝 공정 단수를 어디까지 단순화할 수 있는지 확인 [6].",
+    "title": "패터닝 소재 기술 브리핑",
+    "report": "## 핵심 요약\n극자외선(EUV) 및 High-NA EUV 공정 미세화에 대응하여 감도, 해상도, 거칠기(LER/LWR/LCDU) 간의 상쇄 관계를 극복하기 위한 금속산화물 레지스트(MOR)와 수증기/건식 현상 공정의 도입이 본격화되고 있습니다 [3][8][9][32]. 기존 화학증폭형 레지스트(CAR)의 확률적 결함을 통제하기 위해 조율된 광산발생제(cPAG)와 불소화 분자글래스 등 고흡수·정밀 화학 구조가 도입되는 동시에, 비화학증폭형(n-CAR) 메커니즘을 통한 질량 손실 최소화 및 불화키랄성물질(PFAS) 대체 소재 개발이 가속화되고 있습니다 [15][16][18][21][34]. 또한 고종횡비 패터닝 시 파손 및 결함을 방지하기 위해 분자층 증착(MLD) 기반의 선택적 자가 정렬 건식 레지스트와 차세대 극박형 하부막(FSTP) 기술이 핵심 솔루션으로 부상하고 있습니다 [33][38][39].\n\n## 새로운 기술\n\n### 유기주석 및 주석-실록산 하이브리드 클러스터 레지스트\n주석 기반 클러스터의 배위 환경을 조율하여 차세대 나노패터닝 성능을 극대화한 신소재 기술이 제시되었습니다 [3][8]. 주석-옥소 클러스터(TOC)의 기본 구조에 근접 Si-O 결합을 도입한 Sn4-Si6Ph12 하이브리드 소재는 전자빔 리소그래피(EBL)에서 11.43 nm의 단일 선폭과 1.81 nm의 라인 에지 거칠기(LER)를 기록했으며, 22 nm 핑거/하프피치 EUV 노광 시 발생하던 교량(bridging) 현상을 해결했습니다 [3]. 유기주석 음각 레지스트 연구에서는 불포화 카르복실산 리간드(X 그룹)와 주석 결합 유기 그룹(R 그룹)의 구조 차이에 따른 이미징 특성이 밝혀졌으며, 프로피놀레이트 리간드를 도입한 MA-257 소재가 아크릴레이트 유사체 대비 비선형 음각 EUV 명암비(contrast) 반응을 획기적으로 개선했습니다 [8].\n\n### 원자 경제적 분자 내 재배열 기반 비화학증폭형(n-CAR) 레지스트\nEUV 및 High-NA EUV 공정의 레지스트 박막화 요구 조건에서 식각 내성을 확보하기 위해 질량 손실이 없는 고막잔류형 n-CAR 소재가 개발되었습니다 [16]. o-니트로벤즈알데히드(o-NBA)가 변형된 PMMA 고분자(PoMA) 기반 소재는 광노광 시 기존 분해 반응에 따른 막 두께 감소 대신, 분자 내 광재배열 반응을 통해 ortho-니트로소벤조산(o-NSBA)으로 변환됩니다 [16]. 이러한 광화학적 극성 전환 메커니즘을 통해 질량 손실 없이 높은 음각 현상(NTD) 패터닝 선택성을 확보할 수 있습니다 [16].\n해설: 초박막 레지스트 공정에서 종래의 탈보호/분해 반응으로 인한 질량 손실 및 식각 저항성 저하 문제를 원천적으로 극복할 수 있는 디자인 전략으로 평가됩니다.\n\n### 기상 카르복실산 기반 MOR의 건식 현상 공정\n유기주석 메탈옥사이드 레지스트(SnOx MOR)의 나노패터닝을 위하여 기상 카르복실산 현상액의 분자 구조별 반응 메커니즘이 규명되었습니다 [9]. 아세트산(AA), 프로피온산(PA), 부티르산(BA), 이소부티르산(iBA)을 이용한 실험 결과, 노광되지 않은 레지스트 영역만 선택적으로 제거되고 노광으로 형성된 Sn-O 네트워크는 그대로 유지됨이 밝혀졌습니다 [9]. 124 °C 공정 온도 조건에서 분지형 이소부티르산(iBA) 개발자는 직경형 부티르산(BA) 대비 유사한 명암비를 유지하면서 임계 도즈(D0 및 D100) 수치를 약 30% 낮추어 20 nm 하프피치 선형 패턴을 안정적으로 형성했습니다 [9].\n\n### 영역 선택적 분자층 증착(AS-MLD) 건식 레지스트\n액상 용매 사용 시 발생하는 패턴 붕괴와 계면 불합치 문제를 해결하기 위해 영역 선택적 분자층 증착(AS-MLD)을 이용한 PMMA 건식 레지스트 기술이 구현되었습니다 [39]. 플라즈마 라디칼의 수명 차이를 제어함으로써 Si/SiO2 기판 성장은 억제하고 전자빔 리소그래피 레지스트(EBLR) 표면상에만 97.5% 이상의 높은 선택도로 자가 정렬된 PMMA 박막을 최대 122.5 nm 두께까지 성장시켰습니다 [39].\n해설: 이종 재료의 자가 정렬 집적 및 서브나노급 3차원 하이브리드 패터닝 공정으로의 확장이 용이할 것으로 기대됩니다.\n\n### 위치 지정 광산발생제(cPAG) 배위 결합 유기 지르코늄 클러스터\n지르코늄-옥소 클러스터 레지스트 내 산 반응 지점의 불균일성에 따른 확률적 결함을 통제하기 위해 위치 지정 광산발생제(cPAG) 전략이 개발되었습니다 [18]. cPAG가 유도하는 사전 배위 결합 및 클러스터 가교 반응을 통해 노광 에너지 감도를 100배(two orders of magnitude) 향상시켰으며, 전자빔 공정 조건에서 10 nm 이하의 라인 선폭을 구현했습니다 [18].\n\n## 포토레지스트 트렌드\n포토레지스트 기술은 EUV 및 High-NA EUV 노광 조건에서 해상도, 감도, 거칠기(LER/LWR) 간의 광학적·화학적 한계를 극복하기 위해 반응 메커니즘과 소재의 다변화를 추진하고 있습니다 [2][6][15][21][22][30]. \n\n광산발생제(PAG) 분야에서는 양이온과 음이온의 구조가 EUV 산발생 효율(C-파라미터)에 미치는 상관관계 분석을 통해 전자 친화도 단독 지표의 한계를 극복하는 고효율 이온성 PAG 설계 연구가 진행 중입니다 [2]. 비화학증폭형(n-CAR) 분자 글래스 레지스트의 감도를 높이기 위해 EUV 광자 흡수 단면적이 높은 불소(F-C 결합)를 펜타플루오로벤질페닐메틸술포늄(AD-4PF) 구조 형태로 도입하여 2차 전자 방출량을 극대화하는 시도가 확인되었습니다 [21]. 고해상도 음각 분자 레지스트 연구에서는 음이온 크기가 클수록 해상도가 향상되고, 조절제(regulator)의 분자 크기가 작고 pKa가 높을수록 거칠기가 개선되며, 광교학성 기무(Rm)의 낮은 이동성이 패턴 선명도 제어의 핵심 요소임이 증명되었습니다 [6].\n\nHigh-NA EUV 환경에서 정격 초점 깊이(DOF) 마진 단축 문제에 대응하기 위해, 노광 후 배킹(PEB) 온도 상승, 분자량 감소, 보호기(PG) 비율 축소 및 고활성화 에너지 PG 적용 등 저명암비 레지스트 구성을 활용하여 노광 누설광 민감도를 낮추고 DOF 상쇄 구간을 확보하는 연구가 지속되고 있습니다 [22]. 한편, 모델 PFAS-free CAR 레지스트의 경우 EUV 노광 및 PEB 과정에서 선량 증가에 따른 고분자 매트릭스의 고분자량화(광유도 교차결합) 및 가스 방출 메커니즘을 추적 분석하여 화학적 안정성을 보완하고 있습니다 [15].\n\n금속산화물 레지스트(MOR) 트렌드는 유기주석(SnOx) 중심에서 Zr 등 다종 금속 코어로 확장되고 있습니다 [3][12][30]. methacrylate(고감도)와 cyclobutylcarboxylate(고해상도) 리간드를 이중 융합한 지르코늄(Zr6) 클러스터 컴포지트를 통해 감도-해상도 상쇄 관계를 완화했습니다 [12]. DRAM 스토리지 노드 패터닝을 위해 기존 양각 dark-field 이미징용 CAR을 대체할 28 nm 피치 육각 콘택트 홀 전용 스핀온 양각 개발 MOR(PTD-MOR) 공정 연구가 전개되고 있습니다 [30].\n\n| 레지스트 분류 | 소재/화학 메커니즘 | 해상도 (CD / Pitch) | 감도 / 노광량 | 거칠기 (LER/LWR/LCDU) | 주요 특징 및 한계 | 자료 번호 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| 금속-실록산 하이브리드 | Sn4-Si6Ph12 주석-옥소 클러스터 | 11.43 nm (EBL) / 22 nm HP (EUV) | - | 1.81 nm (LER) | Si-O 가교를 통한 브릿징 방지, 식각 내성 우수 | [3] |\n| n-CAR 광재배열형 | o-NBA 변형 PoMA 고분자 | - | - | - | 광재배열(o-NSBA)을 통한 질량 손실 없음 (Near-zero loss) | [16] |\n| 음각 분자 레지스트 | 거대 음이온 PAG + 고-흡수기 가교제 | 12.1 nm (L/S), 14.4 nm (Pillar) | - | 2.62 nm (LWR), 1.95 nm (uLCDU) | 구동 기무의 낮은 이동성으로 하이-NA 한계 극복 | [6] |\n| cPAG 지르코늄 클러스터 | Zr-oxo 클러스터 + 사전배위 cPAG | < 10 nm (EBL) | 노광 도즈 100배 감소 | - | 반응 지점 정밀 제어를 통한 불확실성 결함 억제 | [18] |\n| 불소화 분자글래스 n-CAR | AD-4PF 펜타플루오로벤질 술포늄 | 나노 패턴 | 노광 흡수 증대 | 낮은 LER | 높은 EUV 흡수 단면적으로 2차 전자 발생 촉진 | [21] |\n| 기상 증착 Ti 하이브리드 | Ti-DVG (1,5-hexadiene-3,4-diol) | 25 nm L/S (EBL) | 성장률 ~0.1 nm/cycle | 2.347~2.959 nm (LER) | 용매 미사용 MLD 방식, 연속 초박막 형성 | [38] |\n\n## 주변 패터닝 소재 트렌드\n\n### 하부막 및 하드마스크 소재\nHigh-NA EUV 노광 시 레지스트 박막화(10~20 nm 수준) 현상에 대응하여, 기존 3층/4층 적층 구조의 에칭 마진 부족을 해결할 차세대 극박형 하부막 기술인 FSTP(Functional Surface Treatment Process & Primers) 소재가 등장했습니다 [33]. 무기 CVD 하드마스크 표면에 스핀 코팅 형태로 처리되는 이 극박 표면 개질 소재는 기판 밀착성과 식각 선택비를 동시에 제공합니다 [33].\n\n### 현상액 및 린스 기술\n요소(Iodine) 포함 고흡수 CAR 소재의 소수성으로 인한 현상액 불용 및膨潤(swelling) 결함을 방지하기 위해, TMAH 기반 현상액에 비이온성 계면활성제의 친수성-리포필릭 균형(HLB) 수치를 정밀 제어하는 조율 현상액(tuned developer)이 개발되어 25 nm 하프피치 패턴의 교량 및 붕괴 현상을 억제했습니다 [28]. 또한, 노광 후 레지스트 상부 영역을 현상 후 30 nm 리세스(상부 제거) 처리하는 공정용 소재를 적용하여, 노광 시 두꺼운 레지스트(70 nm)의 낮은 LCDU(4.41 nm) 이점을 활용한 뒤 초점 이탈 영역을 제거하여 최종 40 nm의 높은 DOF 프로파일을 확보하는 리세싱 기법이 확보되었습니다 [35].\n\n### 자가조립유도(DSA) 소재\nEUV 수평 패턴의 스토캐스틱 불량이 초래하는 정밀도 저하를 보정하기 위해 블록공중합체(BCP)를 활용한 자가정렬 교정 기술이 발전하고 있습니다 [4]. 30 nm 피치 라인/스페이스 패턴 내 인위적 결함에 대한 BCP 자가조립 정제 공정을 통해 LER 및 LWR을 65% 이상 감소시켰으며, 라인 단선 및 미싱 결함에 대한 자유 에너지 지형 조절 메커니즘을 입증했습니다 [4].\n\n## 산업 적용\nHigh-NA EUV(0.55 NA) 장비 도입에 맞춰 금속산화물 레지스트(MOR) 기반의 로직 금속 배선 패터닝 적용 연구가 성과를 내고 있습니다 [17][66][68][70]. 삼성전자, imec, ASML은 공동 연구를 통해 단일 High-NA EUV 노광 공정으로 18 nm 및 20 nm 피치의 곡선형(curvilinear) 및 표준 티어-투-티어(T2T) 금속 로직 구조를 구현했습니다 [17][66][68][70]. 건식 MOR 레지스트와 레지스트 방향성 식각 공정을 조합하여 18 nm 피치 구조에서 T2T 크기를 9 nm까지 줄이면서도 3 nm 이하의 국소 임계전원 균일도(LCDU)를 유지하고 하드마스크 전사 후 대면적 전자빔 결함 검증을 완료했습니다 [17].\n\n또한 0.55 NA 시스템에서 3D 건식 레지스트(Dry-deposited/Dry-developed resist)를 사용하여 Hexagonal Contact Hole(C2C 28 nm) 및 Random Via(P30) 패터닝 공정이 평가되었습니다 [32]. PEB 및 건식 현상 공정 최적화를 통해 초점 깊이(DoF) 결함 마진을 확장하고 도즈 감도를 낮추는 개선 결과를 확인했습니다 [32]. 반도체 공급망 차원에서는 글로벌 화학물질 규제에 대응하여 리소그래피 전반의 PFAS-free 소재 전환 성숙도 평가(TRL Scale 기반) 조사가 진행 중입니다 [34].\n\n## 기술 시사점\nHigh-NA EUV 시대의 핵심 소재 과제는 레지스트 극박화에 따른 식각 저항성 확보와 확률적 결함(Stochastic Defect)의 통제입니다 [16][18][27][33]. conventional CAR의 3차원 레지스트 효과(R3D top-loss, 하단 닫힘) 한계를 극복하기 위해 물리적 광학 특성과 3차원 기상 증착/건식 현상 공정의 융합이 필수적입니다 [9][27][32].\n\n연구개발 관점에서는 첫째, 기상 분자층 증착(MLD) 및 건식 현상 MOR 공정을 정밀 통제할 수 있는 화학적 반응 모델 정립이 요구됩니다 [9][38][39]. 둘째, fluorine 및 iodine과 같은 고-EUV 흡수 원소를 박막 분자 구조 내에 안정적으로 배치하면서도 현상 시 스웰링을 제어할 계면활성제 및 용매 조율이 수반되어야 합니다 [21][28]. 마지막으로, 극박 레지스트 하단에서 식각 전사 마진을 보장하는 FSTP 기계적 표면 개질제 및 BCP 기반 DSA 기술의 하이브리드 적용이 차세대 미세공정의 핵심 관전 포인트가 될 것입니다 [4][33].",
     "articles": [
       {
-        "Title": "전력 소자와 성숙 공정 생산이 뒷받침하는 디아조나프토퀴논 화합물 시장 성장 전망 - 뉴스 및 통계 - IndexBox",
-        "Link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPdktDc2F4QVVXY1U0R1NoRlhwR0JjUlVkbDE5SjNpUWluMG1wU3FIYVVxLXlpUlRfYVJieHVBa2x4b1MxbUM5UVBNUkx0blQ4X3ExM0hxTmNiWnFxeUZHdDFydGZPQ0I3clJMYlZrWXVhdFJTRk01UHM0Q1pMMlBiUFBHZGFrZ2QxYm9tNFpIbVhRMkFXRzFncnROdU5DaEgtQ2RPS0hZcGRKNC1hMnV2N2VUVFYyZFV3dGxIb25RQ0w0VmdPOUpOb29PVjFLanRnMXdiX0l1eHhsN3Rsd3Zj?oc=5",
-        "Date": "Mon, 21 Dec 2026 07:01:15 GMT",
+        "Type": "논문",
+        "Title": "Long‐Term Storable Quantum Dot Photoresist Ink Based on a Dual Photo‐Activated Crosslinker",
+        "Link": "https://doi.org/10.1002/smll.77249",
+        "Source": "Small",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "논문",
+        "Title": "Photoacid generation efficiency in EUV chemically amplified resists: linking C-parameter measurements to dissociative electron attachment reactivity",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011206",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "논문",
+        "Title": "Proximal Siloxane Hybridization of Tin–Oxo Clusters for Improved Nanopatterning Performance in Electron-Beam and Extreme Ultraviolet Lithography",
+        "Link": "https://doi.org/10.1021/acs.nanolett.6c05646",
+        "Source": "Nano Letters",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "논문",
+        "Title": "Rectifying Tight-Pitch Patterns via Directed Self-Assembly of Block Copolymer Thin Films",
+        "Link": "https://doi.org/10.1021/acsami.6c14652",
+        "Source": "ACS Applied Materials & Interfaces",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "논문",
+        "Title": "Parallel stochastic reaction–diffusion simulation of post-exposure bake in chemically amplified resists: a GPU-based time-driven method",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011209",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-12-15"
+      },
+      {
+        "Type": "논문",
+        "Title": "Negative-tone Molecular Resist for High-resolution EUV Lithography",
+        "Link": "https://doi.org/10.2494/photopolymer.39.371",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Micro-Patterning Performance of a Sustainable Water-Developable Negative Photoresist Based on Hyaluronic Acid",
+        "Link": "https://doi.org/10.2494/photopolymer.39.313",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Ligand-Dependent Performance in Negative-Tone Organotin EUV Resists",
+        "Link": "https://doi.org/10.2494/photopolymer.39.361",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Carboxylic Acid Structure-Dependent Vapor-Phase Dry Development of SnOx Metal-Oxide Resists for Nanoscale Patterning",
+        "Link": "https://doi.org/10.1021/acsanm.6c04792",
+        "Source": "ACS Applied Nano Materials",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Single-development dual-layer negative photoresist/sacrificial layers for patterning hexagonal Bravais class-like UV optical micro-cavity array",
+        "Link": "https://doi.org/10.1016/j.mne.2026.100408",
+        "Source": "Micro and Nano Engineering",
+        "Date": "2026-12-07"
+      },
+      {
+        "Type": "논문",
+        "Title": "Interference Lithography Optics Fundamental Principles Nanopattern Generation and Advanced Applications",
+        "Link": "https://doi.org/10.22214/ijraset.2026.85879",
+        "Source": "International Journal for Research in Applied Science and Engineering Technology",
+        "Date": "2026-11-30"
+      },
+      {
+        "Type": "논문",
+        "Title": "Dual‐Ligand Engineered Zr 6 Clusters With Regulated Radical Behavior for High‐Resolution Lithography",
+        "Link": "https://doi.org/10.1002/adfm.79863",
+        "Source": "Advanced Functional Materials",
+        "Date": "2026-11-27"
+      },
+      {
+        "Type": "논문",
+        "Title": "Electron‐beam versus EUV resist sensitivity: Correlations, limitations, and implications for resist screening",
+        "Link": "https://doi.org/10.1002/bkcs.70281",
+        "Source": "Bulletin of the Korean Chemical Society",
+        "Date": "2026-11-22"
+      },
+      {
+        "Type": "논문",
+        "Title": "Factors influencing the determination of molecular weight and its distribution of KrF photoresist resin by GPC",
+        "Link": "https://doi.org/10.1117/12.3133879",
+        "Source": "Fifth International Conference on New Materials, Machinery, and Vehicle Engineering (NMMVE 2026)",
+        "Date": "2026-11-18"
+      },
+      {
+        "Type": "논문",
+        "Title": "Investigating EUV-induced crosslinking using a model PFAS-free chemically amplified resist",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011205",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-16"
+      },
+      {
+        "Type": "논문",
+        "Title": "Atom-Economic Intramolecular Rearrangement Enables High-Film-Retention Non-chemically Amplified Resists for Advanced Lithography",
+        "Link": "https://doi.org/10.1021/acsami.6c17511",
+        "Source": "ACS Applied Materials & Interfaces",
+        "Date": "2026-11-15"
+      },
+      {
+        "Type": "논문",
+        "Title": "Enabling single-exposure metal logic with high-NA lithography",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011005",
+        "Source": "Journal of Micro/Nanopatterning Materials and Metrology",
+        "Date": "2026-11-11"
+      },
+      {
+        "Type": "논문",
+        "Title": "Coordinating Photoacid Generators Enable Site-Defined Metal–Oxo Cluster Lithography",
+        "Link": "https://doi.org/10.1021/acsnano.6c17157",
+        "Source": "ACS Nano",
+        "Date": "2026-11-06"
+      },
+      {
+        "Type": "논문",
+        "Title": "High landing energy SEM dimensional metrology for High NA EUVL",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011004",
+        "Source": "Journal of Micro/Nanopatterning Materials and Metrology",
+        "Date": "2026-11-06"
+      },
+      {
+        "Type": "논문",
+        "Title": "Effect of photoacid generator loading and quencher on development pathways in a model chemically amplified photoresist",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011204",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-05"
+      },
+      {
+        "Type": "논문",
+        "Title": "Fluorination enhanced lithographic performance of sulfonium-based molecular nonchemically-amplified resist",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011203",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-05"
+      },
+      {
+        "Type": "논문",
+        "Title": "Balancing DOF margin and stochastic failure in high-NA EUV process",
+        "Link": "https://doi.org/10.1117/1.jmm.26.1.011003",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-05"
+      },
+      {
+        "Type": "논문",
+        "Title": "Influence of Trifunctional RAFT Chain-Transfer-Agent-Mediated Polymerization Conditions on the Negative-Tone Patterning Behavior of Methacrylate-Based Photoresists",
+        "Link": "https://doi.org/10.3390/jmmp10110460",
+        "Source": "Journal of Manufacturing and Materials Processing",
+        "Date": "2026-10-30"
+      },
+      {
+        "Type": "논문",
+        "Title": "Metal-oxide resist height variations through pitch in EUV lithography",
+        "Link": "https://doi.org/10.1117/12.3115935",
+        "Source": "41st European Mask and Lithography Conference (EMLC 2026)",
+        "Date": "2026-10-29"
+      },
+      {
+        "Type": "논문",
+        "Title": "Stacked grayscale lithography using intra-level e-beam exposure on latent resist image of i-line structures using specialized data preparation methods",
+        "Link": "https://doi.org/10.1117/12.3114390",
+        "Source": "41st European Mask and Lithography Conference (EMLC 2026)",
+        "Date": "2026-10-29"
+      },
+      {
+        "Type": "논문",
+        "Title": "Designing Stable Photoresists Using Polymers With Photoinduced Reversible Solid‐to‐Liquid Transitions for Nanoimprint Lithography",
+        "Link": "https://doi.org/10.1002/smll.76466",
+        "Source": "Small",
+        "Date": "2026-10-27"
+      },
+      {
+        "Type": "논문",
+        "Title": "Understanding and counteracting the resist 3D effects in EUV lithography from aerial image and diffraction properties to directional defects in photoresist/etched patterns",
+        "Link": "https://doi.org/10.1117/12.3118273",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Developer tuning approach for iodine-containing EUV chemically amplified resists toward high-resolution patterning",
+        "Link": "https://doi.org/10.1117/12.3117002",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Analysis of pattern-dependent variation transfer in dry and wet metal oxide resist processes for EUV lithography",
+        "Link": "https://doi.org/10.1117/12.3117432",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Optimization of positive-tone metal-oxide resist process for high-NA DRAM applications",
+        "Link": "https://doi.org/10.1117/12.3118464",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Accelerating EUV metal oxide resist development via physicochemical feature-enhanced machine learning",
+        "Link": "https://doi.org/10.1117/12.3118009",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Extendibility of 3D-engineered resist films for 0.55 NA EUV lithography: bright-field hexagonal contact holes and random via patterning",
+        "Link": "https://doi.org/10.1117/12.3118152",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Ultimate thin underlayer ‘’FSTP’’ towards high-NA EUV enablement",
+        "Link": "https://doi.org/10.1117/12.3119006",
+        "Source": "International Conference on Extreme Ultraviolet Lithography 2026",
+        "Date": "2026-10-23"
+      },
+      {
+        "Type": "논문",
+        "Title": "Technology readiness of PFAS-free lithography materials: an anonymized survey of resist and ancillary material maturity",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.040901",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-10-21"
+      },
+      {
+        "Type": "논문",
+        "Title": "Recessing material and process for improving contact hole patterns for high-NA and hyper-NA EUV lithography",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044601",
+        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-10-21"
+      },
+      {
+        "Type": "논문",
+        "Title": "Hyper-NA EUV lithography: challenges and opportunities for advanced interconnect patterning",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.041806",
+        "Source": "Journal of Micro/Nanopatterning Materials and Metrology",
+        "Date": "2026-10-14"
+      },
+      {
+        "Type": "논문",
+        "Title": "Dry Mask Transfer Lithography for High-Resolution Patterning of Nanomaterials and Molecular Interfaces on Arbitrary Substrates",
+        "Link": "https://doi.org/10.1021/acsami.6c13121",
+        "Source": "ACS Applied Materials & Interfaces",
+        "Date": "2026-10-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Molecularly deposited titanium–dienediol hybrid photoresists for high-resolution electron-beam and EUV lithography",
+        "Link": "https://doi.org/10.26599/nr.2026.94909246",
+        "Source": "Nano Research",
+        "Date": "2026-10-07"
+      },
+      {
+        "Type": "논문",
+        "Title": "Area-selective deposition for self-aligned e-beam lithography resist",
+        "Link": "https://doi.org/10.1039/d6mh00704j",
+        "Source": "Materials Horizons",
+        "Date": "2026-10-07"
+      },
+      {
+        "Type": "논문",
+        "Title": "Development and performance of a university-scale extreme ultraviolet (EUV) lithography source",
+        "Link": "https://doi.org/10.1063/5.0314577",
+        "Source": "Review of Scientific Instruments",
+        "Date": "2026-10-01"
+      },
+      {
+        "Type": "전문지",
+        "Title": "The precision chemistry of AI chips - Chemical & Engineering News",
+        "Link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQaUhjQUdiZzRpb3dkQ3JwX05qRkNJVjMxY3pTQ1NhMUFNUVZjQnIyRzZfTU9OUHFxYlUySnhzaDNnTTUwTnRiRFBiNTVoZlZfemNkSGNKZkRSVUFqYTIyUEFoeDFaNVNIVnNiTC1nQkw3WUpnMVZ2d2dFVndyMEpzMG5FNDdFZjd2OWdobnJwQS12c3FMV3pORzdHY0hmSHF3NWZLbDlJMGdmd2JxVlBEc2UwOVo0SXczM1NqOU10ZjlHbHF3?oc=5",
+        "Source": "Chemical & Engineering News",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "전문지",
+        "Title": "High-NA EUV: The Next Generation Of AI Chipmaking Emerges - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObTBTX2o1VmJMVVNfRHgyYS1SVW9YRDlFeFZCZndGRG5kZ2VwenRIdWJ2bW1TMFdWRHRVN1BOSEFVN2xTZ0s0WlJqcUo4S1duVmoxMjdfWEdyYzEwV2VaZW93VDB0c3pGeXhtTXJPQUtOOXBWT3NOeVFxXy1EMVd1cFMtZlN3bGlHZnE0czF3?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Chip Industry Week In Review - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4wVDdFR2xvSkFEdXI0a1FCN1FSdEFUY0pDUl85R09TTVZuWUhTNlNqanc5c3U0d2hSYUY0SVo5Nmc5c1gwMUFRbU9EYmtnZUJGb1RwcmdmTkpIYXo0WEtDZkVVWE4yMlBtSDhVVTZB?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Leading-Edge Processes For The AI Era - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE50XzVHRkFGck1NOUY0dVZKN0RvVVpNSFo2Wkt5ektIWFVmS3JzWHBVaVdqalVlRTJVSk9JQ2xGazdJSUFtb2Q4UHFTTDVGMWtCMGJNWENBWHV2WThrdXdxMEh5VFVaY0lHbmpBLW5YOWdJN3Bl?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Unlocking Z-Pitch Scaling For Next-Generation 3D NAND Flash - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcmEzZG1JOUlvUHJBSUxfRl8zUUp3U0tpQXlBTUpQVDltMVZGLTBxWmM5dE1aZVVUOVpsVDJfcE4yankyaUFoY3V6Um1DN29Mckt6MmpYMkxzZW1QTzlxQjlTTURhaUFXRXdLVDFXZlJWMy1DeTJQZTFXb25ZTUozOTJJQ0FzaW55NGFKNWZtZGRCZw?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "전문지",
+        "Title": "High-Sn gradient block copolymers for sub-20 nm directed self-assembly - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQMDBMekpudl80R2hmSXozNldTVnZEQi1SMmRJUmVrREJRamxUNmtpaTBZUUxjLTM5eEZ1MlJIOUxqZGxDbXJUVFNqaUlrRWV2Q2xRUjNaVmZwRmhzcW1Iblg1S25GV1Vfb1pxclhJcndfc0tBdUlweUVxS3dvSl9MTGNPYjRCcTRCVi0zaHJwTWRJOUxVYlFYbi1pTXppQm9WY3FWUmI1UjBSb3BBUG82d1FzT016c1U?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Improved cleanliness performance of a next-generation POU filter for demanding EUV photoresist applications - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPWHNNSG9BNzNqcnpVNFlDOW45czRsZjBSRU5LUFhRbEdHM2pORXRNTkFQX1E0WVk1R29TSmR5SFZKaThKR1RmdE9IUlNxZkhjR0czUlBFS0NmbWU4RlpKS1oybHdUb3F0b21peGtZRTBlb1lMS09lelIzZmdHTHZubjR4b3JSOExDWnZkU0ZwWlZQM25sNW5tMmVqV3RSUFZIemVtcUVHbm56YzBnTmVYNlNPWUd0U2RwaE5XZ0ZQTXhWYlRubWdZ?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Hybrid molecular layer deposition of tin-aminates toward EUV resists - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQVVOMEF1c1RidzkwSm9ncXRGbHE2aHJ1SEhrazl2OTdyUFAzZ3NRcFkxNDEwVTV4eVh1MFp5QmtEZFpzb2JRQ09uVC1RdnhlenZzSllRZnFUT1dDajJRZl83dUJpV0ZKZmc3SEROVnhoaG5Pd1hTY0N3c2pJbHRKQUhaeUxWcWNfR0xhUks0LUlSTkNBeWxjUU1vWEQzMGtQclRPdWxCZThZSkgxTXU5QUFmX3RjcmpXeDNXaUJEY1BxWUJKSnl3?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-15"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Reading hidden polarization patterns with quantum light - Phys.org",
+        "Link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9jVFJzbFlLRG1sMmRJSG5KaEI5TmliSGZYc1hldEpQNlBCSlNUNFFFUHAxdmZKNlFyS1E0S1BDYXlhQXVnQXItY1R4SVdtbVdDcENJQ2w2SEt6RUNMbmlKdVNVMC1RQV9Ucm9leFh4dVBRazBpSEtNLV9zOA?oc=5",
+        "Source": "Phys.org",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Atomic Layer Processing: Applications in Advanced Semiconductor Devices| Lill | Publications - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB0TzE1NHFneGRtS2FqSm9pSFo2RDhpMXh3OGNnY3FHaVRXaERPQmdEWl9FdEJteWdaMHNLMjkwNW0zeENlUkdnUXpNc3d3TnFHc2pj?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-09"
+      },
+      {
+        "Type": "전문지",
+        "Title": "A 6-degree difference in shape can change the size of molecular rings - Phys.org",
+        "Link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1KeUZlZXNOaERncVhISFhrMkFzUTZiUkFxeHVuRzR0WHFpVUJxVWpDemRRZUNoTFRnX25DdW9WU3FFNmdnVkpmWlNOZjJnenZRd3Q3bGhYb05JQ1p6eTRkNGN4UzNzd083Tm12NHYyMFd0WFNSbWc?oc=5",
+        "Source": "Phys.org",
+        "Date": "2026-12-02"
+      },
+      {
+        "Type": "전문지",
+        "Title": "So Long, And Thanks For All The MIPs - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBwUzdrM1pfOGl0WEhLUTVLU05jenU5RWFQdnFfN3JDU3RHVWZFc2JpSFUzSUI4Q04xTUNESjVraXo0ek9OdUdlaENSUzYxUk8xVjRNNFhnT0ZPN3pHUy1GVHVJZWZpRThkLTBiMjdwWFlCdw?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-21"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Epitaxial engineering of spectrally distinct InGaN/GaN island-on-rod emitters for multicolor displays - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUkFacDVxRFo5N1ZtMk5fWV9JTTdTMVRrc1lxeUNtWC0xdXB3VDBFYmxRZm54dWpyTWd3Nl9JWFc3QjN5ZTVvUUwyZ2xJZjN6OVp4QnFMTi1RSjJYNGdCNTlwZUQ4ZHkxVERIYTlwamZZT25qajJhUktNTjlQR2hWQmlyUlU1Rl9JOTFMSkJYY1RRQUNfUGZVdXhjYmZfMW5RQXhsSVZEdDZUTmRMZjdTYUlhQjQ1QTRHdnNsSzdnVQ?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Extending Advanced Inspection and Metrology Into Front-End Process Control - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTkJLd3NxSS1pMVNhc3AtdkZ6aG5oUjZXNGIxem1NeDNDX2NxRjFYRlpYMjFJSkZkdlZkVTdDS1hHNWptbVVPWXY5R0VuaF85MkljRW14aTI3XzQ2dUdsRG5uVGF0Zm5hZEw1UElkaWdEYWkzcGpIUWtqQmN4amoxYnRKWXNiNW55eHRLa0I5bjEzT09ZNm1oZS1SR0lCOWQ4TnlDS0FR?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-08"
+      },
+      {
+        "Type": "전문지",
+        "Title": "TSMC to Build $22.6B Fab in Texas - EE Times",
+        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zWDl5QW96NDVtUmFOVFYxdkVjVllWOExSdVJhRm02WDVVQVI1dXQ4S1pMOWJZZUUxSXRXTm1LcVc0UDBtczdSR0dadTJyNllScW9hZEVVa0lYQS1Lb0Y5VUhkX3hpLUta?oc=5",
+        "Source": "EE Times",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Reconfigurable photonic device uses light to reprogram its own optical state - Phys.org",
+        "Link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONWl2WjBtdTA5RWV5dDlaTm9fNnhEeGZuNjZVNlJ3M21IbUF2VFc5eURyWTFxdmZYZGctcjRVazZGTmtpcnpmZnZPS3dCMzd1UlE0Y2J0d2hVUi0zZGlIMWhkMF81dFVhaFk5ZXFoN1hyUGVmdE5lVHJYbkFfeWY2d2N4Ym50Z0NTTFQw?oc=5",
+        "Source": "Phys.org",
+        "Date": "2026-12-14"
+      },
+      {
+        "Type": "전문지",
+        "Title": "EUV exposure for photo-chemical materials and LPP-EUV source research for semiconductor manufacturing III - SPIE, the international society for optics and photonics",
+        "Link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOd2JyMGo1bDJmOE54dGZqZEMtRmhPbEZwbVNDbEJVR2pjTjhwOWc1MFZDd3FNLVduMGk2WTlIMnJfMjVOb0xYVGpjeExwV3RST2VXSW9BMlk5bWxNaFRfcHBaMVV4c3N0QnViN3lWWVRsdUFBYnpFWWFCTVg0d1JXWlRsb1J6d3BvWXg1NUo1eEdONElBRW52N1k5VXpoUnR1a3ZLQTRmbUF5bTZ2dkNxT0FoUjdNY0t0R0tCdA?oc=5",
+        "Source": "SPIE, the international society for optics and photonics",
+        "Date": "2026-12-20"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "반도체 투자·EUV 확산에 포지티브 톤 포토레지스트 재료 시장 2035년까지 성장 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxONUJKck5IWGFnS2RWaGk3M3JWcFp1U29KWmJHOGR3aF83QVM5d2FTN2lrVnFUc0QxZFpzYmVFOU56bzlsTFoxd0xLS0NTWS1QNS1RdF9ocEtsLVl4THNHSUZxZ0xyX0xsWmR3UlloM0g0a3RrSGgyNk1va3pqbER6WFFmbVZxRHNVUWpWRUNIUHJYN0hhVDJ0M19jVEpWU3ZEVFdvWE01ZUVhTEhwcF9ta2tCck1ocHRydldJWjUzLUZ5SFFXVWowb0VsUHkyNnpab1BQS2F5Y2psaHRlRmZFajZfcllRd3Vp?oc=5",
         "Source": "IndexBox",
-        "ParsedDate": "2026-12-21 16:01:15"
+        "Date": "2026-12-16"
       },
       {
-        "Title": "배터리 전해질과 전기차 생산 증가에 힘입어 2035년까지 성장하는 프로필렌 카보네이트 용제 시장 - 뉴스 및 통계 - IndexBox",
-        "Link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQMm9FWDZScTdQTjVhcUJ2Vzl1Vk9fS05fdFJ1elBaUmM1ZTRfTWp5VFlHYURJWUhrZ18wWk5JOWVEQ2M5VUFNSXNRY052eUNMcV9GZjczSUNCX2loNXBTYmhmay0tRnRDeWtXMGJxRi01NXBVWlVGMkdXemRDQnZqbms1YmNuM28xN1BuaXVSQl9jU3NDd1lqRFQwcm0wSFZGcjFRV2RZTDRZTVM5czFvOFpCWkxXQjBULUVhN2c5SFlNX2IwN2hZT3BWS3FSNndCMTFSTWMxRzU2RXhFZi0ySjJ1M2xVTHBpblRnSm5B?oc=5",
-        "Date": "Mon, 21 Dec 2026 06:46:18 GMT",
+        "Type": "뉴스",
+        "Title": "Fujifilm invests ¥18 billion in photoresist development - Evertiq",
+        "Link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSkJxVWFfTmYzVHRYaTR0U0l1QnFLMVZJNGlUUGd0UlFiNEJLRjRieDN0dkN4Tko4bnhNSUpydVNSS2FmY1ZtbEJJWGVqeTBBakF1eXZucnBFeFhQWmhTTFZTV3RMdXo3SlhoR25OMGhteVllelJqQ18zM2hzM1VpMTlFWkp4Tnh4RHRtNlAzNVZxalVMcFJR?oc=5",
+        "Source": "Evertiq",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "초임계 이산화탄소로 웨이퍼 감광액 제거 연구 - 비건뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBOX1oyN1JGY25VWGF0T2RrbjVkaHljMGFPSUhBUktSZTI2enBiU0d1cWhCX3oxa2JKS3NkbHA3Mkd3N1cwUVRweG5oSVRtYU4ycjN3UndGWGxwcC1nbEd6dlFEazhUQQ?oc=5",
+        "Source": "비건뉴스",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "반도체 공정 미세화로 글로벌 마이크로리소그래피 재료 시장, 2035년까지 성장 전망 - 뉴스 및 통계 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX21MSmE0V2RpYkZ3WWhYaHVTa09YdTBhNEF6c0Q0M2FoUVlFZTIxaHZQckRocjIxQmJxMzJKbEVDUzVDc3ZJYmJYS1VkLXVDVW9fY2FmUUpxV0xrMTV6cEtIbmtibHRIem9QX1JwX3NjLWNuNTBCa1p4S3IyTzJhY2x3czl5eU9vYTBmZkhWVGdaN2l3dzgzUTdDalJMOXRoOTFHV204T3RuRlN5akZDS1hQeU83N1JVN1NoejRlUk9ZRUxUT2tSaEFYRHVfUUNUZjZMVmJVTEtSdkFCc1ZWX1ZkOFdfRmc?oc=5",
         "Source": "IndexBox",
-        "ParsedDate": "2026-12-21 15:46:18"
+        "Date": "2026-12-19"
       },
       {
-        "Title": "Wall Street Just Cut ASML's Target But I'm Buying at $1,400 Because They're Missing the 58% Upside Call Still Buried Inside - 24/7 Wall St.",
-        "Link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNWFlRUXZ1WkxmZU93VTZBS3E3M1htMGZrU3hEaXA0X0EyTkc1bkJWY0dwTjJCOFpaUW1rTnpVYmxjYkxYZXVQeWpTWWJWMjQ4X3dDRXc3UTdnSkg0SWJkVVM5Y0xnWl9TX25NMHBVZDRta0lpZjNWeTRGbkhadWVEcTFXWlBIaVo0blJUdkRfWjhlTUNLb3ZwcHRYTGV3cWV4XzFxcVNDbUNsd3dzUkR3OVNjTU9zUS0zemxkU3QtMU9MNE9IYnp3eVRPUE45UG1UR3RtNldESldYc25xRDJwX1l6VnBWcktpVVFqZFEzbXJXX1E?oc=5",
-        "Date": "Mon, 21 Dec 2026 15:47:00 GMT",
-        "Source": "24/7 Wall St.",
-        "ParsedDate": "2026-12-22 00:47:00"
+        "Type": "뉴스",
+        "Title": "극자외선·첨단 공정 수요 확대…화학증폭형 포토레지스트 시장, 2035년까지 성장 전망 - 뉴스 및 통계 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNaUd0QU5JZ0Z6aUZDOFVzazg3TDVUWGZyMWVJQ2xQckxaMnItUldBUmtPczl0bDVnaGxpal9QWnBVbmR6cjRJSU5PdVoxdnZ4N0NLVHJueEdSd0puYUtjdWJJUUlHa0VOc3k5RUxmN0RDZ2tqb2xmUUJkZ281WmZ3cHBTR3RZNHk4VWtwekVldHlubGpMcHh2elhoWThZelNmczc2YTBLdGYxUGU5YnpqaWtMNnVqdHBmbG16bGJHYUUzWDFoTmFBMHBIbThORGZjS1h1TzNpdzByclE?oc=5",
+        "Source": "IndexBox",
+        "Date": "2026-12-18"
       },
       {
-        "Title": "Samsung, imec, and ASML demonstrate high NA EUV single patterning of curvilinear metal layouts at 18nm pitch - DQ",
-        "Link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTHAyYmNlVUd2ZUNUbFVSUzgwakxEQlJrcklvS1o5Z1AwVGkyYUtZQnIxM2lOZ2NNcUNNcXV4V3RDaDd5aFVwYlRfQ0lsbWJNTzJjR01hV3cyWmNJZWlLSkZtdFhBS2J6WXVSV3FIRnQ2QzFrTmlXOVhtaFlxbU1FWnRRMVFNQ3Rab3FIVDFveklDZ2RlMWItZjdXanBkTlQ3RW93al9oZTZSNDN3RnVYeThHSVB3VmxrMmZBV0l5dU9RVlpsRHhjTDlZRVA0REhTOFJMdG1uSTdqcUpDbENDT05BelN6b2I1Y2fSAeoBQVVfeXFMTkxwMmJjZVVHdmVDVGxVUlM4MGpMREJSa3JJb0taOWdQMFRpMmFLWUJyMTNpTmdjTXFDTXF1eFd0Q2g3eWhVcGJUX0NJbG1iTU8yY0dNYVd3MlpjSWVpS0pGbXRYQUtiell1UldxSEZ0NkMxa05pVzlYbWhZcW1NRVp0UTFRTUN0Wm9xSFQxb3pJQ2dkZTFiLWY3V2pwZE5UN0Vvd2pfaGU2UjQzd0Z1WHk4R0lQd1ZsazJmQVdJeXVPUVZabER4Y0w5WUVQNERIUzhSTHRtbkk3anFKQ2xDQ09OQXpTem9iNWNn?oc=5",
-        "Date": "Mon, 21 Dec 2026 02:00:37 GMT",
-        "Source": "DQ",
-        "ParsedDate": "2026-12-21 11:00:37"
-      },
-      {
-        "Title": "China’s Memory-Chip Makers Will Take on the World in 2027 - IEEE Spectrum",
-        "Link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1PUUQ1QUdLS0ppUVI3bTR6dUhwTUUxWGJHbUtuaUZ1U21IV0pDM0F3RGJreHRCZUllcW00eWp3TDF0SWwtRmltY3NQMEc4dmN0aFhVQzctX1NPMjVCeFE?oc=5",
-        "Date": "Mon, 21 Dec 2026 15:00:25 GMT",
-        "Source": "IEEE Spectrum",
-        "ParsedDate": "2026-12-22 00:00:25"
-      },
-      {
-        "Title": "ASML's China Exposure Cuts Both Ways as Micron Locks In EUV Supply Through 2030 - AD HOC NEWS",
-        "Link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNam9iX051M0JLNXRRN1Q1Vk9UVlZMUUpPTTN2YjV2bnNlMm4tZ1FHS2gyUVRnTHQ0Vzd5YkluMUlPci12QlRtV0pQTUQxTWVlVzlCZGFiNFZ5aXA5WlZJMlhPN0FwY1ExUDdld2V3am1uTl9PcUx1cjdHMmpGWUpDd1pxZVoxbDJiaEh4aDZwQWkwS1Yyd0xjVXRjMk5lUWx4OUktb2owbGpabU9nVDFDVjlYWWYzZ0hqa3VfWGo4QVB0ckZrbnpzM1ltQ0NWbDBtYjVBb1c0bUd3RlUyajlNbGd2VTVCUQ?oc=5",
-        "Date": "Mon, 21 Dec 2026 19:03:37 GMT",
-        "Source": "AD HOC NEWS",
-        "ParsedDate": "2026-12-22 04:03:37"
-      },
-      {
-        "Title": "[세계의 지도자들] 크리스토프 푸케와 ASML, 세계 반도체 산업의 운명을 쥔 기업 - 강릉뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxQ1E0SlNjTGxZZDRhYk1FZ25jRUpyWUdKeTlBTXRDVmJmX0xCZVNMaFU0V1ZiSXNNWmFwYWlNTG1pT2hDMjBPUXRVZThENE5UcmNZQ3dLbTA4YTRzelJMd3FvaFQzWjBMY1B2NGJtVQ?oc=5",
-        "Date": "Mon, 21 Dec 2026 15:22:34 GMT",
-        "Source": "강릉뉴스",
-        "ParsedDate": "2026-12-22 00:22:34"
-      },
-      {
-        "Title": "Weekly news roundup:AI chip supply chain faces intensifying competition, capacity constraints and packaging challenges - digitimes",
-        "Link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOUjVtZm8zVENYQl9SMHJhLUhFQUNNMmZrMTMxSnczanBWRks5M0pwWGt3MVJnMjVsUXBCeHBvVmF2Qm9GaFhrM09YNmNucGFHMFR0SGdsaE5NeUhCTkVaYjN6akFaMldEb2JESUZLU0RjUW9PX2UtRy1IeEVXME5sX2xJcWFvMnZSM0JzRC1LTzBoMjYt?oc=5",
-        "Date": "Mon, 21 Dec 2026 00:04:47 GMT",
-        "Source": "digitimes",
-        "ParsedDate": "2026-12-21 09:04:47"
-      },
-      {
-        "Title": "ASML - The Tech Buzz",
-        "Link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1ZVDJQSi05VUg0TWJia3ZfdFExOWFVRmU1Sm9iYTJocGozMTNFdFJfVU0wSEJ2UGcxTXdEOU13b2R2a1JmXzNBcV9kWGVGRzQzdTZn?oc=5",
-        "Date": "Mon, 21 Dec 2026 10:30:14 GMT",
-        "Source": "The Tech Buzz",
-        "ParsedDate": "2026-12-21 19:30:14"
-      },
-      {
-        "Title": "Obducat receives order for NIL system from Asian university - TradingView",
-        "Link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQM2ZCQWNEdE5nSzlXV0IyUDg4MUF5UWtMamxHbUxvYWkxeWVudXNDdHRqTWE1Y0ZyaGdVeFFkTXViNDRCRWVYdzlmZngwbVdCdl9UMVlZOVVJblFEX014VnFWNExEdl9UWmlNekZjODVXZnN5MjFtTWNlWFlYVk9QY0s5SmtleFdWV3FOOU13WG5UeThpUHU0QlJzaHhFdFJ1dHd1Q3I4UGl5N0F1dHNYUFF2R01GVDd1RGVveEV2M0RFOWc?oc=5",
-        "Date": "Mon, 21 Dec 2026 09:50:00 GMT",
-        "Source": "TradingView",
-        "ParsedDate": "2026-12-21 18:50:00"
-      },
-      {
-        "Title": "Obducat AB (publ) (OBDU.B) Receives SEK 2.0M System Order - TradingView",
-        "Link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZHkwQnoxMDAxUVZHNFRQX0g2Tkp0dWhlb1MwZmhfRWNxcHNza1hiOTZxSG8wcEdUeHFEUUxOcmlQVzlpTC1XNU9rcFlIX3A0YmpfcmVGOWlWakVtbUFSSHljd2N3T2kxb0ozTWRsc0JXcFhaT3hqZFdQVDVwODF2RkZRSTZoQ05jUXhHM0cwd2dvbFBjc1FvSU1YUWxpbUw3aUJZOFVpYVYxWVJFVFVsOTB0MDhtdw?oc=5",
-        "Date": "Mon, 21 Dec 2026 09:50:00 GMT",
-        "Source": "TradingView",
-        "ParsedDate": "2026-12-21 18:50:00"
-      },
-      {
-        "Title": "경남정보대·경성전자고 학생 13명, 도쿄서 반도체 장비 기술 체험 - 시사매거진",
-        "Link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DQmlOa1dzUm9rUTN1N2NWLXdGMTlNLWl6bkltMkp0NlNvNGZxZ0hXVGZxbHE4cW42OHp1aGlIWXpCSWswYngydTVLMGgtRzdGWEVhRGprekM1ZjI4N1lfaEhB?oc=5",
-        "Date": "Mon, 21 Dec 2026 08:17:24 GMT",
-        "Source": "시사매거진",
-        "ParsedDate": "2026-12-21 17:17:24"
-      },
-      {
-        "Title": "OpenAI, 공동 연구개발 프로그램 Voyager 발표… 첫 모델은 GPT-Ada - GeekNews",
-        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1JNnJxUWFnam9ibHJ6MFNaejMxWC1jRVRISnNKQ3YxTmNyam9KRm9QYjlPOVFMUTd5UEgxem9adFVrTUltY0tMRVFYSQ?oc=5",
-        "Date": "Mon, 21 Dec 2026 15:45:41 GMT",
-        "Source": "GeekNews",
-        "ParsedDate": "2026-12-22 00:45:41"
-      },
-      {
-        "Title": "美, 中HBM 굴기 막는다…TC본더에 하이브리드 본더까지 수출통제 추진 - 디일렉",
-        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE92UDY0UlhDdVpaMnpEVDkwVUt4TW9BMko0d3MwZkdLOV9MN04xaEN1YUFhaUNHRjMtdlNvOU8xWFNIa0FQcFdHeDdva1RlZHYyZ0dYT19YMG12M0xuOElGSnlDZl8xdw?oc=5",
-        "Date": "Mon, 21 Dec 2026 05:44:13 GMT",
+        "Type": "뉴스",
+        "Title": "SK하이닉스, TSMC 주도 EUV 포토마스크 대형화 컨소시엄 합류 - 디일렉",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBHY0xuS3QxMEtqSHgxekdPQ0pYdTB5ak1PcVJhcUNjdzdCUjBpTm1HbndMY29BQTFJYTBMRVBjVWY1d0xuT2pxOFAwSTZUU3BlSDkza1VoN2lIdExpRWJmOTRfTGRsdw?oc=5",
         "Source": "디일렉",
-        "ParsedDate": "2026-12-21 14:44:13"
+        "Date": "2026-12-16"
       },
       {
-        "Title": "ASML, 유럽 최초 시총 1조 달러 도전…미·중 반도체 갈등에도 기술 장벽 견고 - 제민일보",
-        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBWZzhIV1h6QWlDNHJBd2FrWnNGSVd6UHA2ek5lV2lBRUk4NGdkNUV5TVdablRrbDhvd0xReWtoZHpoMzQycXFVb2RDbUlpa0t3eElBTDVBMk1VNDdjOVJIQWtPaGtjNkU?oc=5",
-        "Date": "Mon, 21 Dec 2026 02:55:24 GMT",
-        "Source": "제민일보",
-        "ParsedDate": "2026-12-21 11:55:24"
+        "Type": "뉴스",
+        "Title": "NY Creates Opens Advanced EUV Lithography Center - Optics & Photonics News",
+        "Link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRmQwdkxtU0lUVXBXTFFybURoTHJNTEJkeUVncVlpa1RtNTJRa0ZaRHRka2VNNmhOOWtLNUZVUm44MUNaTmhWMzFBV19BZllYNDhhbnhnNlB4NXJNWC1kTDNKOV82Ym1oYkJLMUhQcF9TM0ptYVRvS2lsd1h2dmt0X2x1SUN1ZUJBdHZHTjdhWGR6Sk5NeE1laGQ1VENoZjVKYmc2VGVJWQ?oc=5",
+        "Source": "Optics & Photonics News",
+        "Date": "2026-12-15"
       },
       {
-        "Title": "Voir SCU, 반도체 업체에 제공하는 모션 신호 전송·세정·필터링·단열·가열 솔루션 - 스페셜타임스",
-        "Link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5Sb0Nxc01oM2kwbk5QOXYwcTNZTTc1bG5oX011SC1EWHo3R0VBanhwUVVHTnZWc050OGt3UjM0R3hUU2dRRlNVVHVDNFJWQTR4a2UzMGc1TmVBd3RZY2NfUW9QYVlPVHhHdlpZcGtpdTc1bk0?oc=5",
-        "Date": "Mon, 21 Dec 2026 09:25:58 GMT",
-        "Source": "스페셜타임스",
-        "ParsedDate": "2026-12-21 18:25:58"
+        "Type": "뉴스",
+        "Title": "EUV·다중 패터닝 수요 확대에 실리콘 함유 반사 방지 재료 시장, 2035년까지 성장 전망 - 뉴스 및 통계 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPcjVzZW0tYllyZWNzakVRLWpZNmMtWVNTbDg0cFVKVkpJc1hGemxCUTR3ZUZnSjBadjJmajc1ZG1NYlRHNVM3SThYRURuSER5bjEtb251TGNOV0RYdDBWZ0Zjd1dHZG1VaWdoejZ0X0NQRzZPUGNDb2FFTjJUaWt0eld5LTFlZFpORUFrbDdFYUoyTVNKNkloTTJvWDB2cGdkWHRsMzJIRm1GZ295UnZsY0JLRUJscU1hYXJmVnRvSTE4Wkl3TGIzSkdnYmliNjBoVHFmTGktUzNoVFpFVVlXdQ?oc=5",
+        "Source": "IndexBox",
+        "Date": "2026-12-17"
       },
       {
-        "Title": "경남정보대 기술사관 고교생·대학생, ‘SEMICON Japan 2026’ 견학 - 국제신문",
-        "Link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ3BOLVBfeGFxdnJ2ZFpyVDVoQXB4ME5pbzNlS2FCbm5NOF9peGViRzBPUjdHd051bk5BalJCSHpwdHdLUGZnanExWjJELUUtMURQYXhaSXo4X0NnZXh1WHhKdkoxc1FQUlFpOEpBZ2d5c29MWjZjSXc3RG9pVGRNUFBCRFl4WnBrak5RT3N6OEJVZm8?oc=5",
-        "Date": "Mon, 21 Dec 2026 07:23:00 GMT",
-        "Source": "국제신문",
-        "ParsedDate": "2026-12-21 16:23:00"
+        "Type": "뉴스",
+        "Title": "Samsung, imec and ASML demonstrate curved metal structures with 18 nm pitch in a single High-NA EUV exposure - igor´sLAB",
+        "Link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaXdPVk0wSjdzWS1TVUp4TGlkbmJiNFUwdVZySzc2SjNVLVZYWElFMXJmWWtKeDc5WE9xalBsa1Jja2FuOEJlcXIwOHhCVnh1S1ljMnhuYVdiQTlNNTZMRUVWTWVhaHVZdnYycFZkdXNTaVVRLU02VEhzUHpjMDcxSm5BY2JMX2hkTTI1YVQ4NDNGZ1N5UzlDSUZWbktTYWFzZi1VNnFSQ09tNVhq?oc=5",
+        "Source": "igor´sLAB",
+        "Date": "2026-12-17"
       },
       {
-        "Title": "ETRI, 400억대 \"EUV용 블랭크마스크 검사장비 기능 가상 구현\" - 생생비즈플러스",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yWElGeVBuUDlzazV4NVc4aGxTWHIyZ0tZMWJXQnVLcmNSdWZaYVJ4RUEyVW9Ra2ZRXzUxUmVsdmR1RmxpS1RmVXRNNkxlWGVQSUFibGQ3LXFxbnZVUUVWQkZGOUlvb2JXQzlVRg?oc=5",
-        "Date": "Mon, 21 Dec 2026 03:29:05 GMT",
-        "Source": "생생비즈플러스",
-        "ParsedDate": "2026-12-21 12:29:05"
+        "Type": "뉴스",
+        "Title": "[심층분석] ‘EUV 장벽’ 넘으려는 中 반도체… ‘추격론’의 허와 실 - :: 위즈경제 ::",
+        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5vVWVWT2VXMURPMlBGVjgyS2t3ZEI5ZUlUU043OFB2aTJJX2k0cnFBTXRLemhmbmJpM1VReExXRTJ2Rzd6QnlDU21UeWxFNkw2c1RvQg?oc=5",
+        "Source": ":: 위즈경제 ::",
+        "Date": "2026-12-17"
       },
       {
-        "Title": "Tata backs photomask localization, but India may need overseas foundry demand - digitimes",
-        "Link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODZxT2JqekpFZnFVeGh3bnRsUUFJWWdPWC14Rld5OFgwUV9kZGgycEs3NTNfM0Y1cENYWnIyeGxpWGtPYXFrRXVWeHZzMHZDZGJyVzJnZTgxVWZNQVFHSlU2UmJzQW00c0hoNkNxYXl0elRmeU1kZ0laaEZxbGNyLWIzV3pwTTByWlJGamgyMXRRaDZFTUs0Xy03WFkxOWZCRU5wQmJJaw?oc=5",
-        "Date": "Mon, 21 Dec 2026 01:34:29 GMT",
-        "Source": "digitimes",
-        "ParsedDate": "2026-12-21 10:34:29"
+        "Type": "뉴스",
+        "Title": "Samsung, imec and ASML demonstrate High NA EUV single patterning of curvilinear metal layouts at 18nm pitch - EEJournal",
+        "Link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNYm5NOHFaTWZKX3B5TkptMV9MRG04SUd6di1kNC1DUlBPbm1ZRTg1SWtEQWxlR1FHSEhnd2ZlZ0k2bGc4NHVSTUFzRnRGTWdVRkJuTV9TZ0Jya3FhTnA5ZjVSOUhuRnZZcWNtUVBJYTB0WTYtbHYyZUhnc0NKb3NtTG9qM3N4RDNsbDQ2OVlzd2h3aGJKeUlqWERNTXZyemtERjlELWRlNmstMWZtTU96YUtzbUtYb01xa0VXbThmNUF2czRqbWxfWmd4SG1yY2JiS2F3RTFLUUswUVluODV4Vw?oc=5",
+        "Source": "EEJournal",
+        "Date": "2026-12-15"
       },
       {
-        "Title": "Live Tekscend Photomask Corp. (429A/JPY) Technical Analysis - Traders Union",
-        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1lV0o3c3RzajVEU1ExODNRNFRCYnB0Mkp1d1lOaXoxaUQ0UEo3cnZQNzhsTzNielEtME9ONEgyMUtmY3hFTXMtSGVwQXRqRUx4NHBFdXNXdE9UUjVFSkppQ0FSd2lVRVNWQldFdlVvdw?oc=5",
-        "Date": "Mon, 21 Dec 2026 08:46:10 GMT",
-        "Source": "Traders Union",
-        "ParsedDate": "2026-12-21 17:46:10"
+        "Type": "뉴스",
+        "Title": "SK hynix Joins TSMC-Led Consortium for Larger EUV Photomasks - THE ELEC, Korea Electronics Industry Media",
+        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBnVXg3Qk0yNWtxM2lMRWs2a1Y5Mk9SaVoyS3h1Q3ZVRzcwclZvc1I3dlpRenJ6UWgxYzR1dTc3V3pZSjJKbUlNdUN2UUJyb1hPRFRsWDZBdDA2dHhHVm5SVkV3SHlpVEU?oc=5",
+        "Source": "THE ELEC, Korea Electronics Industry Media",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "High-NA EUV interconnect patterning: 18 nm demo - NeoTeo",
+        "Link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcnVLcTVkUkY5dEdydFBCazZxRjJTM2NrMlkzWUVCSkZRN0RBTFo1WmtUUjFFLUhDZkJLVGNqY0Fmb1oxZ2tpQTBfMm5nUG5fRzlhSzh0RzhjdGZvNFJOOVpvRmsyRWdBV1BQd0xqTHFmSjcteWVwY3o3Ni1SYl9lZzdJRV9YS1RVVGZIMQ?oc=5",
+        "Source": "NeoTeo",
+        "Date": "2026-12-16"
       }
     ],
-    "auto_generated": true,
-    "generated_at": "2026-12-22 06:04 UTC"
+    "generated_at": "2026-12-22 06:54 UTC"
   },
   {
     "date": "2026-12-01",
