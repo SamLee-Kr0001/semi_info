@@ -39,7 +39,8 @@ _RELEVANCE = [
     (2, r"lithograph|\bnanoimprint|\bhard-?masks?\b|area[- ]selective (?:atomic|deposition|ALD)|directed self-assembl"),
     (1, r"\bEUV\b|extreme[- ]ultraviolet|semiconductor|\bpattern(?:ing|ed)\b|line[- ]edge roughness|block copolymer"),
 ]
-_MIN_RELEVANCE = 2
+_MIN_RELEVANCE = 3      # 광학 전반을 다루는 SPIE 학회 논문
+_MIN_RELEVANCE_JM3 = 2  # 패터닝 전문 저널
 
 _NEWS_TOPIC = re.compile(
     r"레지스트|감광|노광|리소그래피|패터닝|포토마스크|펠리클|하드마스크|극자외선|나노임프린트"
@@ -116,6 +117,10 @@ def _google_news(query, days, edition, kind, seen, keyword=None):
     return items
 
 
+def _days_ago(days):
+    return (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+
+
 def _spie_papers(since, keyword=None):
     """SPIE 논문을 키워드로 찾는다. 키워드가 없으면 JM3의 새 논문을 모두 가져온다.
     검색어가 길면 일치 조건이 엄격해져 결과가 없으므로 키워드를 합치지 않는다. since는 DOI 등록일 기준."""
@@ -124,7 +129,8 @@ def _spie_papers(since, keyword=None):
         "https://api.crossref.org/works",
         params={
             **({"query.bibliographic": keyword} if keyword else {}),
-            "filter": f"{scope},from-created-date:{since}",
+            # 예전 논문의 DOI가 새로 등록되는 경우가 있어 발표일도 최근 반년으로 제한한다
+            "filter": f"{scope},from-created-date:{since},from-pub-date:{_days_ago(180)}",
             "select": "DOI,title,container-title,abstract,published",
             "rows": 30 if keyword else 100,
         },
@@ -172,7 +178,7 @@ def _select_papers(papers, keywords, seen):
         text = f"{paper['Title']} {paper['Abstract']}"
         score = relevance(text)
         if _title_key(paper["Title"]) not in seen and (
-            score >= _MIN_RELEVANCE or any(_has_keyword(k, paper["Title"]) for k in keywords)
+            score >= (_MIN_RELEVANCE_JM3 if "/1.jmm." in paper["Link"].lower() else _MIN_RELEVANCE) or any(_has_keyword(k, paper["Title"]) for k in keywords)
         ):
             scored.append((score, paper["Date"], paper))
     scored.sort(key=lambda x: x[:2], reverse=True)
@@ -187,7 +193,7 @@ def covered_titles(history, today):
 def collect_sources(keywords, seen=frozenset()):
     """이전 보고서에서 다루지 않은(seen에 없는) 자료를 논문 → 전문지 → 뉴스 순서로 모은다.
     논문에는 요약에 쓸 Abstract가 들어 있다."""
-    since = (datetime.now(timezone.utc) - timedelta(days=PAPER_DAYS)).strftime("%Y-%m-%d")
+    since = _days_ago(PAPER_DAYS)
     english = [k for k in keywords if k.isascii()] or ["photoresist"]
     sites = " OR ".join(f"site:{s}" for s in _TRADE_SITES)
 
