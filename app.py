@@ -477,8 +477,23 @@ def _with_citations(html, articles):
         return f"<span class='si-cites'>{chips}{m.group(2)}</span>"
     return re.sub(r'\s?((?:\[\d+\])+)([.,]?)', repl, html)
 
+def _formula_html(m):
+    """$Sn_4-Si_6Ph_{12}$ 같은 LaTeX 표기를 위·아래 첨자 HTML로 바꾼다."""
+    t = m.group(1)
+    for tex, char in ((r'\times', '×'), (r'\pm', '±'), (r'\mu', 'μ'), (r'\cdot', '·'), (r'\ ', ' ')):
+        t = t.replace(tex, char)
+    t = re.sub(r'\\(?:text|mathrm)\{([^}]*)\}', r'\1', t)
+    t = re.sub(r'_(?:\{([^}]*)\}|(\w))', lambda x: f"<sub>{x[1] or x[2]}</sub>", t)
+    t = re.sub(r'\^(?:\{([^}]*)\}|(\w))', lambda x: f"<sup>{x[1] or x[2]}</sup>", t)
+    return re.sub(r'[\\{}]', '', t)
+
+def _tidy_report(text):
+    """모델이 양식을 어겨도 인용 링크와 화학식이 제대로 보이도록 보정한다."""
+    text = re.sub(r'\[(\d+(?:\s*,\s*\d+)+)\]', lambda m: ''.join(f"[{n}]" for n in re.findall(r'\d+', m[1])), text)
+    return re.sub(r'\$(?=\S)([^$\n가-힣]{1,80}?)(?<=\S)\$(?!\d)', _formula_html, text)
+
 def _sections_of(entry):
-    report_html = md.markdown(entry['report'], extensions=['tables'])
+    report_html = md.markdown(_tidy_report(entry['report']), extensions=['tables'])
     report_html = report_html.replace('<table>', "<div class='si-table'><table>").replace('</table>', '</table></div>')
     return split_report_sections(report_html), report_html
 
