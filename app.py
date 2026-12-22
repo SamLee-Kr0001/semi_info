@@ -604,8 +604,8 @@ else:
         "<div>"
         f"<div class='si-kicker'><span class='si-dot is-idle'></span>{target_date_str} · 아직 만들기 전</div>"
         f"<h1 class='si-h1'>오늘의 {REPORT_TITLE}. <span class='si-q'>아직 만들어지지 않았습니다.</span></h1>"
-        "<p class='si-lead-empty'>이전 보고서에 없던 논문, 전문지, 뉴스를 찾아 패터닝 소재 기술을 정리합니다. 신규 논문이 있는 날에는 논문 브리핑이 포함됩니다. "
-        "아래 버튼을 누르면 만들어지며, 몇 분 걸릴 수 있습니다.</p>"
+        "<p class='si-lead-empty'>이전 보고서에 없던 SPIE 논문, 전문지, 뉴스를 찾아 패터닝 소재 기술을 정리합니다. 신규 논문이 있는 날에는 논문 브리핑이 포함됩니다. "
+        "아래 버튼을 누르면 만들어지며, 보통 1~3분 걸립니다.</p>"
         "</div><div></div></section>",
         unsafe_allow_html=True
     )
@@ -613,7 +613,7 @@ else:
 # ── 리포트 생성 액션 ───────────────────────────────────
 def _run_generation():
     status_box = st.status("브리핑을 만드는 중...", expanded=True)
-    status_box.write("이전 보고서에 없던 새 논문·전문지·뉴스를 찾는 중...")
+    status_box.write("수집 키워드로 새 뉴스·전문지·SPIE 논문을 찾는 중...")
     try:
         items = collect_sources(st.session_state.keywords[DAILY_REPORT],
                                 covered_titles(st.session_state.daily_history, target_date_str))
@@ -691,7 +691,7 @@ if view_entry:
     refs_html = "".join(
         f"<a class='si-ref' href='{sanitize_url(a.get('Link', '#'))}' target='_blank' rel='noopener'>"
         f"<b>{n:02d}</b><div><span>{_esc(re.sub(r'<[^>]+>', '', a.get('Title', '')))}</span>"
-        f"<em>{_esc(' · '.join(filter(None, [a.get('Type'), re.sub(r'<[^>]+>', '', a.get('Source', ''))])))}</em></div></a>"
+        f"<em>{_esc(' · '.join(filter(None, [a.get('Type'), re.sub(r'<[^>]+>', '', a.get('Source', '')), a.get('Keyword') and f"키워드 {a['Keyword']}"])))}</em></div></a>"
         for n, a in enumerate(articles, start=1)
     )
     st.markdown(

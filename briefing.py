@@ -1,7 +1,9 @@
 """app.py와 generate_report.py가 함께 쓰는 보고서 주제·양식·Gemini 호출."""
 
 import logging
+import queue
 import re
+import threading
 import time
 
 import requests
@@ -18,6 +20,9 @@ DEFAULT_KEYWORDS = ["photoresist", "포토레지스트", "EUV lithography", "Hig
 _API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 _FALLBACK_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 _MAX_MODELS = 6
+_TIMEOUT = 150      # 모델 하나의 응답 대기 한도(초)
+_HEDGE_AFTER = 20   # 이 시간 안에 답이 없으면 다음 모델에도 함께 요청한다
+_DEADLINE = 300     # 전체 작성 한도
 
 _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소재를 연구하는 수석 화학자이자 기술 애널리스트입니다.
 아래 자료만 근거로, 소재 연구원과 기술 임원이 매일 읽는 [{title}]을 작성하세요.
@@ -68,6 +73,7 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
 """
 
 _REQUIRED_HEADINGS = ("## 핵심 요약", "### 산업계", "### 기술", "## 신규 기술 동향", "## 업체 동향", "## 기술 시사점")
+_ALLOWED_SECTIONS = {h for h in _REQUIRED_HEADINGS if h.startswith("## ")} | {"## 신규 논문"}
 
 # 신규 논문이 있는 날에만 양식에 들어간다
 _PAPER_SECTION = """
@@ -133,47 +139,76 @@ def _extract_report(payload):
     missing = [h for h in _REQUIRED_HEADINGS if h not in lines]
     if missing:
         return None, f"양식 누락: {', '.join(missing)}"
-    return text[start:], None
+    sections = re.split(r"(?m)^(?=## )", text[start:])
+    kept = [sec for sec in sections if sec.split("\n", 1)[0].strip() in _ALLOWED_SECTIONS]
+    return "".join(kept).strip(), None
+
+
+def _call_model(headers, model, contents, no_thinking_control):
+    """한 번 호출해 (본문, 오류, 재시도 가능 여부)를 반환한다."""
+    config = {"temperature": 0.4, "maxOutputTokens": 8192}
+    if model not in no_thinking_control:
+        config["thinkingConfig"] = {"thinkingBudget": 0}
+    try:
+        res = requests.post(
+            f"{_API_BASE}/models/{model}:generateContent",
+            headers=headers,
+            json={"contents": contents, "generationConfig": config},
+            timeout=_TIMEOUT,
+        )
+        if res.status_code == 200:
+            text, error = _extract_report(res.json())
+            return text, error, True
+    except (requests.RequestException, ValueError) as e:
+        return None, str(e), False
+    error = f"{res.status_code} {res.text[:300]}"
+    if res.status_code == 400 and model not in no_thinking_control:
+        no_thinking_control.add(model)  # 사고 기능을 끌 수 없는 모델
+        return None, error, True
+    return None, error, res.status_code in (429, 500, 503)
 
 
 def generate_report(api_key, items):
-    """패터닝 소재 브리핑 Markdown을 생성한다. 모든 모델이 실패하면 RuntimeError."""
+    """패터닝 소재 브리핑 Markdown을 생성한다. 모든 모델이 실패하면 RuntimeError.
+
+    최신 모델은 자주 과부하라 순서대로 기다리면 몇 분씩 걸린다. 실패하면 즉시, 답이 늦으면
+    _HEDGE_AFTER초 뒤에 다음 모델에도 요청하고 가장 먼저 완성된 보고서를 쓴다."""
     headers = {"x-goog-api-key": api_key}
     contents = [{"parts": [{"text": build_prompt(items)}]}]
+    waiting = list(dict.fromkeys(_candidate_models(headers)))
+    no_thinking_control = set()
+    results = queue.Queue()
+    running = 0
+    failures = 0
     last_error = "응답 없음"
+    deadline = time.monotonic() + _DEADLINE
 
-    for model in _candidate_models(headers):
-        config = {
-            "temperature": 0.4,
-            "maxOutputTokens": 8192,
-            "thinkingConfig": {"thinkingBudget": 0},
-        }
-        for attempt in range(3):
-            try:
-                res = requests.post(
-                    f"{_API_BASE}/models/{model}:generateContent",
-                    headers=headers,
-                    json={"contents": contents, "generationConfig": config},
-                    timeout=120,
-                )
-                if res.status_code == 200:
-                    text, error = _extract_report(res.json())
-                    if text:
-                        logger.info(f"리포트 생성 완료 [{model}] ({len(text)} chars)")
-                        return text
-                else:
-                    error = f"{res.status_code} {res.text[:300]}"
-            except (requests.RequestException, ValueError) as e:
-                res, error = None, str(e)
+    def work(model):
+        try:
+            results.put((model, *_call_model(headers, model, contents, no_thinking_control)))
+        except Exception as e:
+            results.put((model, None, str(e), False))
 
-            last_error = f"[{model}] {error}"
-            logger.warning(f"Gemini 실패 {last_error}")
-            status = res.status_code if res is not None else None
-            if status == 400 and "thinkingConfig" in config:
-                del config["thinkingConfig"]  # 사고 기능을 끌 수 없는 모델
-            elif status in (429, 500, 503):
-                time.sleep(2 ** (attempt + 1))
-            elif status != 200:
-                break
+    while (waiting or running) and time.monotonic() < deadline:
+        if waiting:
+            # 데몬 스레드라서 먼저 끝난 결과를 쓰고 나면 남은 요청을 기다리지 않는다
+            threading.Thread(target=work, args=(waiting.pop(0),), daemon=True).start()
+            running += 1
+        wait = _HEDGE_AFTER if waiting else max(1, deadline - time.monotonic())
+        try:
+            model, text, error, retryable = results.get(timeout=wait)
+        except queue.Empty:
+            continue
+        running -= 1
+        if text:
+            logger.info(f"리포트 생성 완료 [{model}] ({len(text)} chars)")
+            return text
+        last_error = f"[{model}] {error}"
+        logger.warning(f"Gemini 실패 {last_error}")
+        if retryable:
+            waiting.append(model)
+            failures += 1
+            if failures % 4 == 0:
+                time.sleep(5)  # 모두 과부하일 때 요청을 몰아치지 않는다
 
     raise RuntimeError(f"AI 리포트 생성 실패: {last_error}")

@@ -165,7 +165,7 @@ def main():
 
     if DRY_RUN:
         for i, a in enumerate(articles, start=1):
-            print(f"{i} {a['Type']} | {a['Source']} | {a['Date']} | 초록 {len(a.get('Abstract', ''))}자 | {a['Title']}")
+            print(f"{i} {a['Type']} | {a['Source']} | {a['Date']} | {a.get('Keyword', '')} | 초록 {len(a.get('Abstract', ''))}자 | {a['Title']}")
         print(report_text)
         return
 
