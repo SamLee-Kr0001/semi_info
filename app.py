@@ -1,7 +1,6 @@
 import streamlit as st
 import base64
 import markdown as md
-import urllib3
 from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta, timezone
@@ -20,8 +19,6 @@ from sources import PAPER, collect_sources, without_abstracts
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-# SSL 경고 무시 (Google News RSS 수집 전용)
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # ==========================================
 # 0. 페이지 설정

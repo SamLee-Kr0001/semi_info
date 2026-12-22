@@ -34,7 +34,7 @@ _RELEVANCE = [
     (2, r"lithograph|\bnanoimprint|\bhard-?masks?\b|area[- ]selective (?:atomic|deposition|ALD)|directed self-assembl"),
     (1, r"\bEUV\b|extreme[- ]ultraviolet|semiconductor|\bpattern(?:ing|ed)\b|line[- ]edge roughness|block copolymer"),
 ]
-_MIN_RELEVANCE = 3
+_MIN_RELEVANCE = 2
 
 
 def relevance(text):
