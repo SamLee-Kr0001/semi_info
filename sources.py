@@ -31,6 +31,7 @@ _TRADE_SITES = [
 _TRADE_QUERIES = ["photoresist", "EUV resist", "lithography materials", "area-selective deposition", "directed self-assembly"]
 
 _SPIE_DOI_PREFIX = "10.1117"
+_JM3_ISSN = "2708-8340"  # SPIE의 패터닝 전문 저널(Journal of Micro/Nanopatterning, Materials, and Metrology)
 
 # 논문 검색은 단어 일부만 맞아도 결과에 넣으므로 패터닝 소재 관련 표현의 점수로 거른다
 _RELEVANCE = [
@@ -115,18 +116,19 @@ def _google_news(query, days, edition, kind, seen, keyword=None):
     return items
 
 
-def _spie_papers(keywords, since):
-    """SPIE(학회·JM3 등) 논문만 요청 한 번으로 찾는다. since는 DOI가 새로 등록된 날짜 기준이다."""
-    words = dict.fromkeys(w for k in keywords for w in k.lower().split())
+def _spie_papers(since, keyword=None):
+    """SPIE 논문을 키워드로 찾는다. 키워드가 없으면 JM3의 새 논문을 모두 가져온다.
+    검색어가 길면 일치 조건이 엄격해져 결과가 없으므로 키워드를 합치지 않는다. since는 DOI 등록일 기준."""
+    scope = f"prefix:{_SPIE_DOI_PREFIX}" if keyword else f"issn:{_JM3_ISSN}"
     res = requests.get(
         "https://api.crossref.org/works",
         params={
-            "query.bibliographic": " ".join(words),
-            "filter": f"prefix:{_SPIE_DOI_PREFIX},from-created-date:{since}",
+            **({"query.bibliographic": keyword} if keyword else {}),
+            "filter": f"{scope},from-created-date:{since}",
             "select": "DOI,title,container-title,abstract,published",
-            "rows": 100,
+            "rows": 30 if keyword else 100,
         },
-        timeout=40,
+        timeout=20,
     )
     res.raise_for_status()
     papers = []
@@ -166,7 +168,7 @@ def _interleave(groups):
 
 def _select_papers(papers, keywords, seen):
     scored = []
-    for paper in _dedupe(papers):
+    for paper in papers:
         text = f"{paper['Title']} {paper['Abstract']}"
         score = relevance(text)
         if _title_key(paper["Title"]) not in seen and (
@@ -192,14 +194,17 @@ def collect_sources(keywords, seen=frozenset()):
     news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, seen, k)) for k in keywords for ed in (_KO, _EN)]
     trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE, seen)) for q in _TRADE_QUERIES]
 
+    paper_jobs = [("SPIE JM3", _spie_papers, (since,))]
+    paper_jobs += [(f"SPIE {k}", _spie_papers, (since, k)) for k in english]
+
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         google_future = pool.submit(_run, trade_jobs + news_jobs, 5)
-        paper_future = pool.submit(_run, [("SPIE 논문", _spie_papers, (english, since))], 1)
+        paper_future = pool.submit(_run, paper_jobs, 1)  # Crossref 익명 요청은 동시 1건만 허용된다
         google, paper_groups = google_future.result(), paper_future.result()
 
     if not google and not paper_groups:
         raise RuntimeError("모든 자료 검색에 실패했습니다. 잠시 후 다시 시도해주세요.")
-    found = [p for g in paper_groups for p in g]
+    found = _dedupe([p for g in paper_groups for p in g])
     covered = sum(_title_key(p["Title"]) in seen for p in found)
     papers = _select_papers(found, keywords, seen)
     logger.info(f"SPIE 검색 {len(found)}건 → 이미 다룸 {covered}건, 신규 관련 논문 {len(papers)}건")
