@@ -4,6 +4,7 @@ import concurrent.futures
 import html
 import logging
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
@@ -35,6 +36,12 @@ _RELEVANCE = [
     (1, r"\bEUV\b|extreme[- ]ultraviolet|semiconductor|\bpattern(?:ing|ed)\b|line[- ]edge roughness|block copolymer"),
 ]
 _MIN_RELEVANCE = 2
+
+_NEWS_TOPIC = re.compile(
+    r"레지스트|감광|노광|리소그래피|패터닝|포토마스크|펠리클|하드마스크|극자외선|나노임프린트"
+    r"|photo-?resist|\bEUV\b|lithograph|photomask|pellicle|hard-?mask|nanoimprint|patterning|self-assembl|area[- ]selective",
+    re.I,
+)
 
 
 def relevance(text):
@@ -76,6 +83,8 @@ def _google_news(query, days, edition, kind):
             continue
         if published < cutoff or not node.title or not node.link:
             continue
+        if kind == NEWS and not _NEWS_TOPIC.search(node.title.text):
+            continue
         items.append({
             "Type": kind,
             "Title": _plain(node.title.text),
@@ -96,6 +105,7 @@ def _paper(title, link, journal, date, abstract):
 
 
 def _crossref(query, since):
+    time.sleep(1)  # 익명 요청은 동시 1건, 초당 1건 안팎만 허용된다
     res = requests.get(
         "https://api.crossref.org/works",
         params={
@@ -185,12 +195,15 @@ def collect_sources(keywords):
 
     news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS)) for k in keywords for ed in (_KO, _EN)]
     trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE)) for q in _TRADE_QUERIES]
-    paper_jobs = [(f"{fn.__name__[1:]} {k}", fn, (k, since)) for k in english for fn in (_crossref, _openalex)]
+    crossref_jobs = [(f"Crossref {k}", _crossref, (k, since)) for k in english]
+    openalex_jobs = [(f"OpenAlex {k}", _openalex, (k, since)) for k in english]
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         google_future = pool.submit(_run, trade_jobs + news_jobs, 6)
-        paper_future = pool.submit(_run, paper_jobs, 3)
-        google, paper_groups = google_future.result(), paper_future.result()
+        crossref_future = pool.submit(_run, crossref_jobs, 1)
+        openalex_future = pool.submit(_run, openalex_jobs, 3)
+        google = google_future.result()
+        paper_groups = crossref_future.result() + openalex_future.result()
 
     papers = _select_papers(paper_groups)
     trade = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == TRADE]))[:TRADE_LIMIT]
