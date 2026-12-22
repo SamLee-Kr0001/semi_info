@@ -6,6 +6,8 @@ import time
 
 import requests
 
+from sources import PAPER
+
 logger = logging.getLogger(__name__)
 
 REPORT_TITLE = "패터닝 소재 기술 브리핑"
@@ -18,7 +20,8 @@ _FALLBACK_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 _MAX_MODELS = 6
 
 _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소재를 연구하는 수석 화학자이자 기술 애널리스트입니다.
-아래 논문·전문지·뉴스만 근거로, 소재 연구원과 기술 임원이 읽을 [{title}]을 작성하세요.
+아래 자료만 근거로, 소재 연구원과 기술 임원이 매일 읽는 [{title}]을 작성하세요.
+자료는 모두 이전 보고서에서 다루지 않은 신규 자료입니다. 분량은 자료의 양에 맞추고, 자료가 적은 날은 짧게 씁니다.
 
 [관점] "패터닝 소재에 어떤 새 기술이 나왔고, 기술이 어디로 가고 있는가"에 답합니다.
 - 다룰 것: 포토레지스트(CAR·금속산화물·건식·분자/하이브리드), PAG·수지·첨가제, 하부막·하드마스크, 현상·린스, DSA·선택적 증착(ASD), 나노임프린트 레지스트, 펠리클·마스크 소재. 화학 구조, 반응 메커니즘, 공정 조건, 해상도·감도·LER·식각 내성.
@@ -46,24 +49,24 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
 [자료]
 {sources}
 
-[보고서 양식 - Markdown. 아래 여섯 개의 ## 제목을 순서와 표기 그대로 사용하고, 제목 앞뒤에 다른 글을 쓰지 않습니다]
+[보고서 양식 - Markdown. 아래 ## 제목들을 순서와 표기 그대로 사용하고, 제목 앞뒤에 다른 글을 쓰지 않습니다]
 ## 핵심 요약
-가장 중요한 기술 변화 3~4문장. 목록 없이 한 문단.
-
-## 새로운 기술
-새로 보고된 소재·합성·공정 기술 3~5가지. 기술마다 ### 소제목을 두고 무엇을 만들었는지, 작동 원리, 보고된 성능, 남은 한계나 개발 단계를 자료에 있는 범위에서 서술.
-
-## 포토레지스트 트렌드
-여러 자료를 묶어 CAR·금속산화물·건식 등 레지스트 기술이 향하는 방향을 서술.
-
-## 주변 패터닝 소재 트렌드
-하부막·하드마스크·현상액·DSA·ASD·펠리클 등 레지스트 외 소재의 방향을 서술.
+오늘 새로 확인된 가장 중요한 기술 내용 2~4문장. 목록 없이 한 문단.
+{paper_section}
+## 소재 기술 동향
+전문지·뉴스에서 새로 확인된 포토레지스트와 주변 패터닝 소재(하부막·하드마스크·현상액·DSA·ASD·펠리클 등)의 기술 변화.
 
 ## 산업 적용
 소재·장비·칩 기업의 개발, 평가, 양산 적용 소식.
 
 ## 기술 시사점
-연구개발 관점에서 주목할 점과 앞으로 확인할 관전 포인트.
+오늘 자료가 연구개발에 주는 의미와 앞으로 확인할 관전 포인트.
+"""
+
+# 신규 논문이 있는 날에만 양식에 들어간다
+_PAPER_SECTION = """
+## 신규 논문
+패터닝 소재와 관련된 논문을 중요한 순서로 다룹니다. 10편 이하면 빠짐없이, 그보다 많으면 비슷한 주제끼리 묶습니다. 논문(또는 묶음)마다 ### 소제목을 두고 무엇을 만들거나 밝혔는지, 작동 원리, 보고된 성능, 남은 한계를 자료에 있는 범위에서 서술합니다.
 """
 
 
@@ -74,7 +77,10 @@ def _source_line(i, item):
 
 def build_prompt(items):
     sources = "\n".join(_source_line(i, item) for i, item in enumerate(items, start=1))
-    return _PROMPT.format(title=REPORT_TITLE, sources=sources)
+    has_papers = any(item["Type"] == PAPER for item in items)
+    return _PROMPT.format(
+        title=REPORT_TITLE, sources=sources, paper_section=_PAPER_SECTION if has_papers else ""
+    )
 
 
 def rank_models(names):

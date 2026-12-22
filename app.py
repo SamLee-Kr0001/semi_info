@@ -11,7 +11,7 @@ import logging
 from github import Github
 
 from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, generate_report
-from sources import PAPER, collect_sources, without_abstracts
+from sources import PAPER, collect_sources, covered_titles, without_abstracts
 
 # ==========================================
 # 로깅 설정
@@ -559,7 +559,7 @@ if view_entry:
         f"<div class='si-panel-head'><span>{_ko_date(v_date)}</span><span>{len(rest)}개 장</span></div>"
         "<div class='si-stats'>"
         f"<div class='si-stat'><b>{len(articles)}</b><span>읽은 자료</span></div>"
-        f"<div class='si-stat'><b>{sum(a.get('Type') == PAPER for a in articles)}</b><span>학술 논문</span></div>"
+        f"<div class='si-stat'><b>{sum(a.get('Type') == PAPER for a in articles)}</b><span>신규 논문</span></div>"
         f"<div class='si-stat'><b>{n_keywords}</b><span>수집 키워드</span></div>"
         "</div>"
         "<div class='si-src-title'>자료가 많은 출처</div>"
@@ -574,7 +574,7 @@ else:
         "<div>"
         f"<div class='si-kicker'><span class='si-dot is-idle'></span>{target_date_str} · 아직 만들기 전</div>"
         f"<h1 class='si-h1'>오늘의 {REPORT_TITLE}. <span class='si-q'>아직 만들어지지 않았습니다.</span></h1>"
-        "<p class='si-lead-empty'>학술 논문, 전문지, 뉴스를 모아 패터닝 소재의 새로운 기술과 트렌드를 정리합니다. "
+        "<p class='si-lead-empty'>이전 보고서에 없던 논문, 전문지, 뉴스를 찾아 패터닝 소재 기술을 정리합니다. 신규 논문이 있는 날에는 논문 브리핑이 포함됩니다. "
         "아래 버튼을 누르면 만들어지며, 몇 분 걸릴 수 있습니다.</p>"
         "</div><div></div></section>",
         unsafe_allow_html=True
@@ -583,12 +583,18 @@ else:
 # ── 리포트 생성 액션 ───────────────────────────────────
 def _run_generation():
     status_box = st.status("브리핑을 만드는 중...", expanded=True)
-    status_box.write("논문·전문지·뉴스 수집 중...")
-    items = collect_sources(st.session_state.keywords[DAILY_REPORT])
-    if not items:
-        status_box.update(label="수집된 자료가 없습니다.", state="error")
+    status_box.write("이전 보고서에 없던 새 논문·전문지·뉴스를 찾는 중...")
+    try:
+        items = collect_sources(st.session_state.keywords[DAILY_REPORT],
+                                covered_titles(st.session_state.daily_history, target_date_str))
+    except RuntimeError as e:
+        status_box.update(label="자료 수집 실패", state="error")
+        st.error(str(e))
         return
-    status_box.write(f"AI 분석 중... ({len(items)}건)")
+    if not items:
+        status_box.update(label="이전 보고서 이후 새로 나온 자료가 없습니다.", state="complete")
+        return
+    status_box.write(f"AI 분석 중... (자료 {len(items)}건, 신규 논문 {sum(i['Type'] == PAPER for i in items)}건)")
     try:
         report = generate_report(api_key, items)
     except RuntimeError as e:
