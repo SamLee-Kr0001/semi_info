@@ -1,5 +1,134 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "패터닝 소재 기술 브리핑",
+    "report": "## 핵심 요약\n### 산업계\n삼성전자, imec, ASML이 EXE:5000 스캐너를 활용해 18 nm 피치에서 곡선형 금속 레이아웃에 대한 고개구수(High-NA) 극자외선(EUV) 단일 패터닝 검증을 시연했습니다 [5, 17]. 해상도 한계 극복을 위한 마스크 및 패터닝 최적화가 가속화되고 있습니다 [5, 17].\n\n### 기술\n비정질 금속-이미다졸레이트(a-M:Im) 박막 레지스트의 공정 조건을 정량화하기 위해 실험적 선량 행렬 패터닝과 기계 학습을 결합한 데이터 기반 프레임워크가 개발되었습니다 [6]. 또한 325 nm 레이저와 고굴절 프리즘을 결합한 고체 침전 리소그래피로 정재파 왜곡을 억제하면서 서브파장 격자를 제작하는 공정이 보고되었습니다 [1].\n\n## 신규 기술 동향\n관련 신규 자료 없음.\n\n## 업체 동향\n삼성전자, imec, ASML은 EXE:5000 스캐너를 사용하여 18 nm 피치의 곡선형 금속 레이아웃에 대한 고개구수 극자외선 단일 패터닝을 시연했습니다 [5, 17].\n\n## 신규 논문\n### 하이브리드 공간-편광 변조와 고체 침전 리소그래피를 이용한 서브파장 격자 제작\n325 nm 헬륨-카드뮴 레이저를 이용한 간섭 노광과 맞춤형 프리즘 기반 고체 침전 리소그래피를 결합하여 서브파장 격자 편광자를 제작했습니다 [1]. 프리즘은 침전 매질 역할과 함께 노광 기여도를 제어하며 글리세롤이 광학적 결합을 제공하여 정재파로 인한 포토레지스트 프로파일 왜곡을 억제합니다 [1]. 현상과 반응성 Ion 식각 이후 석영 기판으로 패턴이 전사됩니다 [1].\n\n### 직접 레이저 묘화 리소그래피를 이용한 홀로그래픽 회색조 구조물 제작\n가우스 비움 전파와 흡수성 포토레지스트 내부의 감쇠를 이해하여 가변 높이 미세렌즈, 블레이즈 회절격자, 컴퓨터 생성 홀로그램 등의 3D 홀로그래픽 구조물을 제작했습니다 [2]. 기존 전자빔 리소그래피로 구현하기 어려운 형상과 치수를 갖는 미세광학 소자의 결함을 줄였습니다 [2].\n\n### 회색조 레이저 직접 묘화와 유도 결합 플라즈마 식각을 이용한 대형 구경 실린더형 렌즈 배열 제작\n회색조 노광으로 3D 포토레지스트 외형을 생성하고 저식각 선택비를 활용해 석영 기판으로 패턴을 전사하는 공정을 개발했습니다 [3]. 스핀 코팅, 프리베이크, 노광, 현상 파라미터 최적화로 영화 두께 불균일도 미만 3%, 설계 sag 높이 대비 프로파일 편차 5% 미만을 달성했습니다 [3]. 유도 결합 플라즈마 식각 파라미터 최적화를 통해 4인치 석영 기판 전면에 걸쳐 표면조도(Ra) 30 nm 미만의 평활한 식각 표면을 얻었습니다 [3].\n\n### 차세대 극자외선을 위한 몰리브덴 기반 다층막\n비균형 마그네트론 스퍼터링으로 MoxN/B 다층막을 제작하여 신기능 극자외선(BEUV) 거울용 고반사율, 고내구성을 평가했습니다 [4]. 80쌍 다층막의 6.60 nm 파장에서 시뮬레이션된 반사율은 약 67.5%이며 실험적으로는 8.5%를 얻었습니다 [4].\n\n### 고개구수 극자외선 금속 로직 단일 패터닝을 위한 마스크 로드맵\nEXE:5000 스캐너의 온웨이퍼 검증을 통해 마스크 관련 선택이 공정 여유도, 확률적 변동성, 생산성에 미치는 영향을 정량화했습니다 [5]. 마스크 기술이 20 nm 피치 이하의 복잡한 로직 레이아웃을 구현할 수 있음을 보였습니다 [5].\n\n### 기계 학습을 이용한 비정질 제올라이트 이미다졸레이트 레지스트의 리소그래피 파라미터 결정\n원자/분자층 증착으로 약 10 nm 두께의 비정질 아연 이미다졸레이트(aZnMIm) 박막을 증착하고 5~30 keV 에너지의 전자빔으로 패터닝한 뒤 헥사플루오로아세틸아세톤(hfacH) 증기로 건식 현상했습니다 [6]. 원자간력显微镜(AFM)으로 추출한 정규화된 높이, 면적, 부피, 둘레 등의 출력값을 선형 회귀, 2차 다항식 회귀, 기하학적 조화 기계 학습 알고리즘에 학습시켜 공정 조건을 성능 지표에 매핑하는 프레임워크를 구축했습니다 [6].\n\n### 차세대 극자외선 마스크와 거울의 광학적 연구\n유한 이동성 고체상-고체(solid-on-solid) 모델을 도입하여 기체 반응성 증착 중의 동역학적 거칠기를 기술하고 반사율을 개선하기 위한 반사면 표면 성장 메커니즘을 조사했습니다 [7]. 질화물 기반 차세대 극자외선 마스크 흡수체의 광학 성능 제어를 다뤘습니다 [7].\n\n### 곡선형 마스크 데이터 형식과 마스크-웨이퍼 충실도에 미치는 영향\nSEMI P49 표준에 정의된 MULTIGON 데이터 구조를 사용하여 베지에 곡선과 B-스플라인 곡선을 포함하는 곡선형 표현을 처리하는 워크플로를 개발했습니다 [8]. 다양한 최대 허용 오차 제약 아래 조각 설계 레이아웃을 곡선형 데이터로 변환하고 항공 이미지 시뮬레이션을 수행한 결과, 웨이퍼 인쇄 오차가 실제 마스크 오차보다 일관되게 낮아 마진을 형성함을 확인했습니다 [8].\n\n### 전송 교차 계수 절단에 따른 이미지 아티팩트\n광학 리소그래피 이미지 시뮬레이션에서 합고유시스템(SOCS)의 전송 교차 계수(TCC) 절단으로 발생하는 음의 이미지 강도와 비주기적 이미지 등의 아티팩트를 분석했습니다 [9]. 광학 이미지의 나이퀴스트 그리드 크기보다 작은 그리드 크기를 사용하여 해당 오류를 회피할 수 있음을 보였습니다 [9].\n\n## 기술 시사점\n오늘 보고된 자료들은 High-NA EUV 및 BEUV 공정에서의 마스크-웨이퍼 정밀도 확보를 위한 데이터 기반 모델링과 곡선형 데이터 처리의 중요성을 보여줍니다. 특히 비정질 금속-이미다졸레이트 레지스트의 기계 학습 기반 공정 최적화 방식[6]과 회색조 리소그래피를 통한 3D 미세구조 제어 기술[2, 3]은 차세대 패터닝 공정의 변동성 저감 연구에 직접 적용할 수 있습니다. 향후 실제 양산 환경에서 곡선형 레이아웃 도입에 따른 패턴 전사 충실도와 식각 균일성이 어떻게 확보되는지 관찰해야 합니다 [5, 8, 17].",
+    "articles": [
+      {
+        "Type": "논문",
+        "Title": "Subwavelength grating fabrication via hybrid spatial–polarization modulation and solid-immersion lithography toward Mueller matrix imaging",
+        "Link": "https://doi.org/10.1117/12.3122082",
+        "Source": "SPIE · Holography, Diffractive Optics, and Applications XVI",
+        "Date": "2026-12-05"
+      },
+      {
+        "Type": "논문",
+        "Title": "New achievements in holographic gray-scale structures fabrication using direct laser writing lithography",
+        "Link": "https://doi.org/10.1117/12.3143087",
+        "Source": "SPIE · 24th Czech-Polish-Slovak Optical Conference on Wave and Quantum Aspects of Contemporary Optics",
+        "Date": "2026-12-21"
+      },
+      {
+        "Type": "논문",
+        "Title": "High-fidelity fabrication of large-aperture ultra-low-NA cylindrical lens arrays via grayscale laser direct writing and ICP etching",
+        "Link": "https://doi.org/10.1117/12.3121826",
+        "Source": "SPIE · Holography, Diffractive Optics, and Applications XVI",
+        "Date": "2026-12-05"
+      },
+      {
+        "Type": "논문",
+        "Title": "Mo-based multilayer for beyond EUV lithography",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.040501",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-12-01"
+      },
+      {
+        "Type": "논문",
+        "Title": "Mask roadmap for image optimization in high-NA EUVL metal logic single patterning",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044403",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-28"
+      },
+      {
+        "Type": "논문",
+        "Title": "Determining lithographic parameters of amorphous zeolitic imidazolate resists using machine learning",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044604",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-27"
+      },
+      {
+        "Type": "논문",
+        "Title": "Optical study of beyond EUV mask and mirrors",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044402",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-25"
+      },
+      {
+        "Type": "논문",
+        "Title": "Curvilinear data formats and the impact on mask-to-wafer fidelity",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044404",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-12-14"
+      },
+      {
+        "Type": "논문",
+        "Title": "Image artifacts by transmission cross coefficient truncation",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.043201",
+        "Source": "SPIE · Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-11-23"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Physics Matters More In AI-Driven EDA - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Bc0RJMVN3c2JvaTUzN1Q2S1dZdkNTTXNmN29VR1Z6TkZ5c3BjZ3hsLXFGeVlURzJKaHJsVkhsbUp0azJ4X3BFaEoyUjgtTnQ5WGc1dXZGMndKcGw4QWN5NUJMVjdhVjEwVGRYcnhHSVlvdTFf?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-22"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Unlocking z-pitch scaling for next-generation 3D NAND flash - IMEC",
+        "Link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcEhJdzdyZ0RtdUV0NHc4SEJHbnFLYXlvWXVRbjRjclNQN2NuMTZ6OFI2M21YQVhIcWZwTzRkcmZzVGx6U3hNc3ktblozNjAtaF9mV0lfOExRd0tKX0RHcTRKVkctd1p0M1Z4NTkzNG1yUmJWVnB0WlV1T2FreTM1M0dNdEJzZUkwV0VpT0hHdDl3ZWdJc3FUbUp3?oc=5",
+        "Source": "IMEC",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Precisely placed signals coax stem cells to form the beginnings of a human midsection - Phys.org",
+        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05bENhUUhkYVNva1BtUWJiLXRxQ0VkMlExM05ZcWZWNy1uUWVBeVRSejFmMmNPUGl3VWxSZFhRRHNtVG41dW9kdV83UzlQYnlNa0hqRHlTRndxRGwwVXNJVGtxeGJnZ0RBc0VoUkxRaE41WlNL?oc=5",
+        "Source": "Phys.org",
+        "Date": "2026-12-01"
+      },
+      {
+        "Type": "전문지",
+        "Title": "Optical Analysis Of Masks And Mirrors For Beyond-EUV Lithography - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON1daejVRUW5EXzRTblRIdXhRbUhONDFBcVJQTXdrUnZTeWZzcHU5TlZyVVV3cEZQV2V5d3ZtYXZBdmNfckNtNEtGQ1pnQnM1bXlFdm5MM29YLWpVWTd6YnRBRlB4UHlzaU9laTRzUGJfcHNSbDhkajRJZkhxeG55ZENYeW9fM0hPVkRiajNYMnlQQXRqb0sxQQ?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-11-30"
+      },
+      {
+        "Type": "전문지",
+        "Title": "IEDM 2026 - IMEC",
+        "Link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNUVDVWE3S0NWWDc4cTFkWU1pMU5JMzJDRHQ2emNKbmRaSlRsRWJfNUZHNk40VTlSV01zc1pPUmxHQkhYeWhTWldfZnJmWTZP?oc=5",
+        "Source": "IMEC",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "전문지",
+        "Title": "U.S. MATCH Act Puts Semiconductor Inspection in Focus - EE Times",
+        "Link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZXJ2c24tckhFZmhURmZlNFhvRUROMEdXdVctTEl1MTViOUxOYllYNXFPbHVrUVNDcnp0YjN5NzR4cm1aMDR3UHNJRkpIQ3ZHMzhSMFh4LWJnaDRiaE1fd05MOVF5VDdCZEYzdC1HVTMyTEtWeE5vTF9DeGNDMk05VUpLUEJ6ZnRMLWUwVkM0Wi1vMVFVaWVJ?oc=5",
+        "Source": "EE Times",
+        "Date": "2026-11-27"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Photoresist Removal Chemistries Market in Australia: Size, Trends and Forecast to 2035 - IndexBox",
+        "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQUFSYXJfY0NlYzZ1c3VhR0lEY3lSOUYtQ2l1Zmx3Q0VudS1DVGV0azUtZDhUX3VZODJwTjVHQjJkSjVRSVpMb2VOVFpvRlVPa2NBZ0sxNk9wUEdQTUlTVjZaWG41NTlaZk9CNWhBQzZadFRwSWhKUDNmZld5Ul80YlBHQ19QZm5GdktfMjdDbndvR1lBai1ZTnR3VjRneTYwQmZrV241MlpXMzdLeHZISTNGTDBYWFBSRU5RNGlYVQ?oc=5",
+        "Source": "IndexBox",
+        "Date": "2026-12-22",
+        "Keyword": "photoresist"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Samsung, imec, and ASML demonstrate high NA EUV single patterning of curvilinear metal layouts at 18nm pitch - DQ",
+        "Link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOTHAyYmNlVUd2ZUNUbFVSUzgwakxEQlJrcklvS1o5Z1AwVGkyYUtZQnIxM2lOZ2NNcUNNcXV4V3RDaDd5aFVwYlRfQ0lsbWJNTzJjR01hV3cyWmNJZWlLSkZtdFhBS2J6WXVSV3FIRnQ2QzFrTmlXOVhtaFlxbU1FWnRRMVFNQ3Rab3FIVDFveklDZ2RlMWItZjdXanBkTlQ3RW93al9oZTZSNDN3RnVYeThHSVB3VmxrMmZBV0l5dU9RVlpsRHhjTDlZRVA0REhTOFJMdG1uSTdqcUpDbENDT05BelN6b2I1Y2fSAeoBQVVfeXFMTkxwMmJjZVVHdmVDVGxVUlM4MGpMREJSa3JJb0taOWdQMFRpMmFLWUJyMTNpTmdjTXFDTXF1eFd0Q2g3eWhVcGJUX0NJbG1iTU8yY0dNYVd3MlpjSWVpS0pGbXRYQUtiell1UldxSEZ0NkMxa05pVzlYbWhZcW1NRVp0UTFRTUN0Wm9xSFQxb3pJQ2dkZTFiLWY3V2pwZE5UN0Vvd2pfaGU2UjQzd0Z1WHk4R0lQd1ZsazJmQVdJeXVPUVZabER4Y0w5WUVQNERIUzhSTHRtbkk3anFKQ2xDQ09OQXpTem9iNWNn?oc=5",
+        "Source": "DQ",
+        "Date": "2026-12-21",
+        "Keyword": "High-NA EUV"
+      }
+    ],
+    "generated_at": "2026-12-22 23:48 UTC"
+  },
+  {
     "date": "2026-12-22",
     "title": "패터닝 소재 기술 브리핑",
     "report": "## 핵심 요약\n### 산업계\n삼성전자, imec, ASML 컨소시엄이 단일 하이 NA(High-NA) EUV 노광으로 18 nm 피치의 곡선형 금속 패턴 구현을 시연했으며, SK하이닉스는 TSMC 주도의 대형 EUV 포토마스크 컨소시엄에 합류했다 [63, 66, 67]. 후지필름은 포토레지스트 개발 역량 강화를 위해 180억 엔을 투자하기로 했다 [59].\n\n### 기술\n주석-옥소 클러스터(TOC) 포토레지스트에 프록시마실록산(Si-O) 도입과 동적 공유결합 조립(DCA) 등 구조 제어를 통해 EUV 및 전자선(E-beam) 패터닝에서 해상도와 라인에지거칠기(LER)를 개선하는 연구가 진행되었다 [4, 34]. 바이오 유래 소재 및 수계 현상액 기반의 친환경 포토레지스트와, 375 nm 파장에서 구동하는 감광성 고분자 희생막 기술이 보고되었다 [1, 7, 17, 38].\n\n## 신규 기술 동향\n\n### EUV 및 전자선 리소그래피용 금속-옥소 클러스터 및 무기 레지스트 개량\n주석-옥소 클러스터(TOC)와 아연-옥소 클러스터(ZOC) 등 무기 포토레지스트의 성능 한계를 극복하기 위해 분자 구조 개량과 건식 현상 최적화가 진행되고 있다. 주석-옥소 클러스터에 Si-O 결합을 근접 도입한 계열은 전자선 및 EUV 리소그래피에서 실록산 네트워크 형성을 통해 해상도와 LER을 크게 개선시켰으며 [4], 하이드로로마르타이트 유래 주석 다이옥사이드 분자 시스템은 광산 발생이나 용해도 스위칭 없이 EUV 조명 하에서 직접 화학적 콘트라스트를 형성하는 경로를 제시했다 [24]. 또한 아연-옥소 클러스터에 동적 공유결합 조립(DCA)을 도입하여 현상액의 산 해리 상수(pKa)에 따른 용해 동작 제어 가능성이 확인되었다 [34].\n\n### 친환경 수계 현상 및 바이오 유래 패터닝 소재\n기존의 불소계면활성제(PFAS)와 TMAH 등 유해 물질을 배제하고 물을 현상액으로 사용하는 친환경 포토레지스트 연구가 활발하다. 히알루론산 메타크릴레이트와 메틸-베타-사이클로덱스트린(MBCD) 등 바이오 유래 올리고머 및 거대단량체를 365 nm 광 반응성 아크릴레이트 작용기로 기능화하여, 유기 용매 없이 순수 물만으로 명확한 미세 패턴을 형성하면서도 팽윤비를 2% 미만으로 억제하는 공정이 보고되었다 [7, 17]. 이와 함께 양자점(QD) 직접 포토리소그래피를 위해 이중 광활성화 가교제를 도입하여 365 nm에서 감도를 높이고 저장 안정성을 확보한 기술이 개발되었다 [1].\n\n### 하부막 및 자기정렬 패터닝을 위한 선택적 증착·식각 공정\n기체상 건식 현상 공정에서는 주석-옥소 금속산화물 레지스트에 대한 카복실산 증기 개발자의 분자 구조가 콘트라스트와 용량 응답에 미치는 영향이 분석되었다 [10]. 나아가 화학적으로 유사한 유전체 표면에서 Si3N4를 열적 원자층 증착(ALD)으로 선택적으로 성장시켜 패터닝 정렬 한계를 극복하는 기술과 [33], 아미노실란 억제제와 오존 화학을 결합하여 이산화규소 증착과 희생 루테늄 식각을 동시에 수행하는 통합 영역 선택적 증착·식각(ASD/ASE) 전략이 보고되었다 [37].\n\n## 업체 동향\n- 삼성전자, imec, ASML은 단일 하이-NA EUV 노광을 통해 18 nm 피치의 곡선형(curvilinear) 금속 구조 레이아웃 구현을 공동 시연했다 [66, 67].\n- SK하이닉스는 TSMC가 주도하는 12인치 EUV 포토마스크 대형화 및 표준화 컨소시엄에 합류했다 [63, 68].\n- 후지필름은 포토레지스트 개발 역량 확대를 위해 180억 엔을 투자하기로 결정했다 [59].\n\n## 신규 논문\n\n### 금속-옥소 클러스터 및 무기·하이브리드 레지스트 기술\n- **주석-옥소 클러스터의 실록산 혼성화를 통한 나노패터닝 성능 향상 [4]**: Sn6Ph6, Sn4Ph2-Si5Ph10, Sn4-Si6Ph12 구조의 클러스터 시리즈에서 프록시마 Si-O 도입이 전자선 및 EUV 리소그래피 성능에 미치는 영향을 규명했다. Sn4-Si6Ph12는 11.43 nm 고립 선 폭과 1.81 nm LER을 달성했으며, EUV 공정에서 22 nm 하프피치 패턴을 브리징 없이 해상했다.\n- **하이드로로마르타이트 유래 주석 다이옥사이드 무기 EUV 레지스트 [24]**: Sn6O8 옥시수산화물 전구체를 화학적으로 변환하여 카복실산/카복실레이트 리간드로 안정화된 SnO2/Sn(OH)2 혼합 모티브의 용액 공정 가능한 분자 시스템을 개발했다. EUV 조명 하에서 광산 발생 없이 화학적 콘트라스트를 보여 고해상도 패터닝이 가능함을 확인했다.\n- **아연 옥소 클러스터 레지스트의 산 해리 공학 [34]**: 아민 및 알데히드 작용기 ZOC 빌딩 블록을 결합해 ZOC-DCA-01을 합성하고, 카복실산 현상액의 pKa가 용해 동작과 감도에 미치는 영향을 평가했다.\n- **지르코늄 클러스터의 이중 리간드 공학 [13]**: 메타크릴레이트 리간드의 고감도와 사이클로부틸카복실레이트 리간드의 고해상도를 통합하기 위해 화학적 배합 및 물리적 블렌딩 전략을 적용하여 Zr6 클러스터의 트레이드오프를 개선했다.\n- **음성 톤 유기주석 EUV 레지스트의 리간드 의존성 [9]**: 18종의 오르가노틴 화합물 중 5종(MA-257, MA-258, MN-16, MN-17, MN-51)을 상세히 평가한 결과, 프로피노에이트 리간드를 포함한 MA-257이 아크릴레이트 대비 급격한 비선형 음성 톤 EUV 콘트라스트 응답을 나타냈다.\n\n### 친환경·수계 현상 및 분자형 레지스트\n- **이중 광활성화 가교제를 이용한 장기 보관 가능 양자점 포토레지스트 잉크 [1]**: 공액 테트라페닐에틸렌(TPE) 브릿지를 도입한 다중 광활성 가교제(LAs)를 개발하여 365 nm에서의 사전 활성화 선량을 18 mJ/cm2로 낮추고, 파장 선택적 활성화를 통해 12일 동안 패터닝 가능성을 유지하는 양자점 잉크를 구현했다.\n- **히알루론산 기반 지속 가능한 수계 현상 음성 포토레지스트 [7]**: 생물 유래 올리고머인 히알루론산 메타크릴레이트(HAMA)를 스핀코팅하고 365 nm UV 노광 후 순수 물로 현상하여, 375 mJ/cm2의 노광량으로 최소 선 폭 1 µm의 라인 패턴을 제작했다. 현상 중 팽윤비는 2% 미만으로 억제되었다.\n- **사이클로덱스트린 거대단량체를 이용한 수계 현상 포토레지스트 [17]**: 메틸-베타-사이클로덱스트린을 365 nm 아크릴레이트 그룹으로 기능화하여 PFAS와 TMAH 없이 30 J/cm2 노광량으로 약 7 µm 최소 선 폭 패턴을 구현했으며, 카르보디이미드 게스트 분자에 대한 포집 효과를 확인했다.\n- **고해상도 EUV 리소그래피용 음성 톤 분자 레지스트 [8]**: 가교제, 개시제, 조절제를 최적화하여 12.1 nm CD와 2.62 LWR의 선/공간 패턴, 19 nm CD의 콘택홀 패턴, 1.95 uLCDU의 필러 패턴을 제작했다. 큰 음이온 크기와 높은 pKa, 낮은 이동도의 반응성 작용기가 해상도와 거칠기 개선에 기여했다.\n\n### 하부막, 건식 현상 및 패터닝 공정\n- **주석산화물 금속산화물 레지스트의 증기상 건식 현상 [10]**: 세 가지 선형 카복실산(아세트산, 프로피온산, 뷰티르산)과 분기형 아이소뷰티르산(iBA)을 증기 현상제로 사용하여 미노출 부위의 선택적 제거와 20 nm 하프피치 라인/공간 패턴 형성을 달성했다.\n- **광산 발생제와 375 nm 감광제를 이용한 폴리프로필렌 카보네이트(PPC) 희생막 광패터닝 [38]**: 248 nm 감광성 FABA와 CPTX 센시타이저를 조합하여 375 nm에서 전자 이동 센시타يز이션을 통해 1 µm 두께 필름의 마스크less 건식 제거가 가능한 공정을 개발했다.\n- **단일 현상 이중층 네거티브 포토레지스트 희생막 시스템 [11]**: AZ nLOF 2020과 LOL 2000 이중층 시스템의 차등 용해 속도를 이용해 제어된 역테이퍼 언더컷 프로파일을 생성하고, InGaN/GaN 이종구조의 육각형 마이크로 광학 공진기 어레이 리프트오프를 구현했다.\n\n### 시뮬레이션, 분석 및 메트롤로지\n- **화학증폭형 레지스트 노광후 베이크를 위한 GPU 기반 병렬 시간 주도형 확률적 시뮬레이션 [6]**: 격자 셀을 병렬 샘플링 단위로 활용하여 대규모 영역에서 CD, LER, 탈보호 분율을 이벤트 주도형 기준과 근접하게 계산하는 시뮬레이션 방법을 개발했다.\n- **NP-SIMS 상관관계 분석 가이드 [15]**: Q 값과 피복률을 활용하여 10~15 nm 스케일에서 레지스트 내 화학종이 공국소화, 격리 또는 균일 분포되어 있는지를 판단하는 분석 기준을 제시했다.\n- **EUV 화학증폭형 레지스트의 C-파라미터 측정과 해리성 전자 부착 반응성 [3]**: 이온성 PAG 양이온과 음이온 구조가 C-파라미터로 정량화된 산 생성 효율에 미치는 영향을 분석했다.\n- **전자선과 EUV 레지스트 감도의 상관관계 분석 [14]**: 41개 레지스트 시스템에 대한 문헌 검토를 통해 로그-로그 스케일에서 전자선 감도와 EUV 감도 사이의 뚜렷한 상관관계를 정량적으로 평가했다.\n- **액체 포토레지스트의 큐벳 기반 테라헤르츠 시간 영역 분광법 [19]**: 0.5~1.3 테라헤르츠 대역에서 상용 레지스트 10종의 복소 굴절률과 흡수 계수를 비접촉 비파괴로 추출했다.\n\n## 기술 시사점\n금속-옥소 클러스터 레지스트 분야에서는 리간드 구조 조절과 실록산 혼성화 등을 통해 EUV 및 전자선 해상도와 LER의 한계를 돌파하려는 접근이 주를 이루고 있다 [4, 9, 13]. 또한 환경 규제에 대응하기 위한 수계 현상 친환경 레지스트 [7, 17]와 미세 공정의 결함 억제를 위한 선택적 증착·식각 공정의 결합이 가속화되고 있다 [33, 37]. 향후 연구에서는 고가의 EUV 장비 의존도를 낮추기 위한 e-beam과의 감도 상관관계를 활용한 스크리닝 효율화 [14]와 함께, 하이-NA EUV 노광 공정에 부합하는 패터닝 소재의 반응 동역학 시뮬레이션 정밀도 확보가 핵심 관전 포인트가 될 것이다 [6, 29, 66].",
@@ -19004,811 +19133,5 @@
     ],
     "auto_generated": true,
     "generated_at": "2026-11-04 00:58 UTC"
-  },
-  {
-    "date": "2026-11-03",
-    "report": "## 📌 핵심 요약 (Executive Brief)\n미국 중간선거 결과에 따른 AI 투자 및 반도체 수요 변동성 확대가 예상되며 [18][20][21], 한미 반도체 동맹 강화 및 일본과의 소부장 협력 확대가 AI 반도체 공급망 확보의 핵심 전략으로 부상하고 있다 [7][57][60]. 중국은 미국의 반도체 규제에도 불구하고 CXMT의 매출 급증 [9] 및 4F² 양산 추진 [30][31] 등 D램 기술 추격을 가속화하며, 한국 반도체 부품 산업 유치를 위한 대규모 투자 제안을 통해 공급망 재편을 시도하고 있다 [10]. HBM 생산은 기존 대비 3~4배 더 많은 웨이퍼를 소모하며 [33], 2028년까지 공급 부족이 지속될 것으로 전망되어 [33] 초정밀 온습도 제어 장치 [27] 및 하이NA EUV 부품 [23][24][25] 등 첨단 장비 및 소재 기술 확보가 더욱 중요해지고 있다.\n\n## 🚨 핵심 이슈 심층 분석\n\n### 1. 미·중 기술 패권 경쟁 심화 및 공급망 재편 가속화\n미국과 중국 간의 반도체 봉쇄전은 희토류 및 반도체 분야에서 지속되고 있으며 [1], 대만은 중국에 대한 첨단 반도체 수출 통제를 강화하고 우회 수출까지 처벌할 계획이다 [14]. 이러한 상황에서 중국 CXMT는 반도체 품귀 현상에 힘입어 3분기 매출이 전년 대비 613% 급증하며 23조 원을 기록했고 [9], 4F² D램 양산을 추진하며 한국의 삼성전자, SK하이닉스와의 기술 격차를 좁히려는 움직임을 보인다 [30][31]. 중국은 또한 한국 반도체 부품 산업의 투자를 유치하기 위해 10만 평 규모의 초대형 산업단지를 제안하며 공급망 재편을 시도하고 있다 [10]. SK는 미국의 반도체 투자 및 중국 규제 대응을 위해 삼성의 2배에 달하는 대관비를 지출하고 있어 [11], 미·중 갈등이 한국 기업의 대외 전략에 큰 영향을 미치고 있음을 시사한다.\n\n### 2. AI 반도체 수요 폭증과 HBM 공급망 불안정성 심화\nAI 호황으로 한국의 대중 반도체 수출이 331% 급증했으나 [13], HBM 생산은 일반 반도체 대비 3~4배 더 많은 웨이퍼를 소모하며 [33] 2028년까지 공급 부족이 지속될 것으로 전망된다 [33]. 이는 HBM 제조 과정이 더욱 깐깐해지고 공장을 지어도 양산까지 난관이 많기 때문이다 [29]. ASML CEO는 공급이 수요를 완전히 충족하지 못할 것이라고 언급하며 [34], 하이NA EUV 부품 양산에 성공한 영광YKMC [23][24][25]와 EUV용 초정밀 온습도 제어장치 평가를 완료한 워트 [27]와 같은 기업들의 역할이 중요해지고 있다. 마벨은 루멘텀을 1150억 달러에 인수하며 AI 반도체 시장에서 브로드컴에 도전장을 내밀었고 [67][73], 이는 AI 반도체 시장의 경쟁 심화와 기술 선점의 중요성을 보여준다.\n\n### 3. 한국의 반도체 소재·부품·장비(소부장) 자립 및 글로벌 협력 강화\n이재용 삼성전자 회장과 최태원 SK 회장은 일본을 찾아 소부장부터 R&D까지 협력을 모색하며 [7], 특히 삼성전자는 일본 요코하마에 400억 엔을 투자하여 첨단 패키징 연구 및 소부장 협력을 확대하고 있다 [57][58][59][60][61][62][63][64]. 이는 AI 반도체 시대의 핵심인 첨단 패키징 기술 경쟁력 강화와 공급망 확보를 위한 전략적 움직임이다 [63][64]. 국내에서는 OCI그룹이 반도체 소재 사업본부를 신설하며 반도체 소재 기업으로 체질을 전환하고 있고 [43][44][46][47][50], 여수국가산단은 석유화학 산업 기반을 활용하여 반도체용 고순도 화학소재 산업을 육성하고 호남권 클러스터와 연계하여 반도체 소부장 공급 거점으로 확장하려는 움직임을 보인다 [49][100][101][102][103][104][107][109][110][111][112][113][114]. 이수페타시스는 대구에 5000억 원을 투자하여 반도체 소부장 생산 거점을 확대하고 있으며 [36], 익산시와 광주 북구청도 반도체 소부장 특화단지 조성을 추진하는 등 [37][38][39][40][41][42] 국내 소부장 생태계 강화 노력이 활발하다.\n\n## 🕸️ 공급망 및 기술 동향\n\nUMC는 일반 반도체보다 7배 비싼 AI 광학칩을 중국 기업으로부터 최대 1만 장 수주하며 [51][89][91], 고부가가치 특수 반도체 수요가 증가하고 있음을 보여준다. 대만 웨이퍼 제조업체들은 3년 만에 처음으로 가격 인상을 추진하고 있으며 [87], 신에츠화학도 실리콘 웨이퍼 가격 인상을 시작했으나 장기 계약에는 2027년 후반까지 반영되지 않을 수 있다 [90]. 이는 원자재 가격 상승 압박이 웨이퍼 시장에 영향을 미치고 있음을 시사한다. 한편, 삼성전자는 8인치 파운드리 사업을 2030년까지 종료할 계획이며 [86], 평택시와 삼성전자는 반도체 방류수 내 PFAS 등 미량 오염물질 관리를 강화하기 위해 협력하고 있다 [92][93][94][95][96][97][98][99]. 이는 환경 규제 강화와 지속 가능한 생산에 대한 요구가 높아지고 있음을 반영한다. 하이브리드 본딩 장비에 자기부상 기술이 도입되는 등 [88] 첨단 패키징 기술 발전이 가속화되고 있으며, 한양대는 빛의 입력 순서까지 기억하는 2차원 반도체 광메모리를 개발하는 등 [84] 차세대 반도체 기술 연구도 활발하다.\n\n## 💡 Analyst's View (시사점)\n\n미국 중간선거 결과에 따라 AI 투자 및 반도체 수요의 불확실성이 커질 수 있으므로 [18][20][21], 주요 기업들은 시장 변동성에 대비한 유연한 생산 및 투자 전략을 수립해야 한다. 특히 HBM과 같은 고부가가치 AI 반도체의 공급 부족이 2028년까지 지속될 것으로 예상되는 만큼 [33], 관련 소재 및 장비 기업에 대한 선제적인 투자와 기술 협력 강화가 필수적이다. 한국은 미국의 대중국 반도체 규제 [1][14] 속에서 일본과의 소부장 및 첨단 패키징 기술 협력을 통해 [7][57][60] AI 반도체 공급망 안정화를 꾀하고, OCI그룹 [43][46] 및 여수국가산단 [100][107]과 같은 국내 소재 기업들의 역량 강화를 통해 자립도를 높여야 한다. 중국 CXMT의 D램 기술 추격 [30][31]과 한국 부품 산업 유치 시도 [10]는 한국 반도체 산업에 지속적인 위협이 되므로, 차세대 기술 격차 유지와 동시에 중국 시장의 기회를 활용하는 전략적 접근이 필요하다.",
-    "articles": [
-      {
-        "Title": "프리즘| 미·중 무역전쟁은 끝나지 않았다…관세 뒤에 숨은 희토류·반도체 봉쇄전 - OBC 뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBnVk1sMmVtZmw5YlhRZTNCNUw0aHcyaGUyc3ExbWlFTWZDTGpHeHl3THFGUlRERHRzXzh6SEIzb1JUbE1FbEtzUnpCLUdvbXFyV1Q3bVUzWVVweC0yOHpzUkRhWk05VjcyVGc?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:32:55 GMT",
-        "Source": "OBC 뉴스",
-        "ParsedDate": "2026-11-02 16:32:55"
-      },
-      {
-        "Title": "서울바이오시스(092190)눌릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBoaG9HcnZCdWYzLVdXRW1VQTh5OUNGYlJEa2lqYXlDa3E2anNkMm93T2Ezc3hucktzRkhSa21nWFl3LUM2VXlDTjJhSExHbFI1emk3cG91VG5fdkNp?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:00:00 GMT",
-        "Source": "ThinkPool",
-        "ParsedDate": "2026-11-02 18:00:00"
-      },
-      {
-        "Title": "한국형 녹색대전환 시대…'핵심광물' 공급망 리스크 관리 시급 - 한국경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GRGxOSVNjYUpBQlkzdWxfVXhORGNMazRXalk0UXdOMDNtY3lFOEtEa3RXa0hwNW00TUFQN0MzT3dSV1RURk1qWV94QjVvbEh0WTgyWkotY2VfZw?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:03:43 GMT",
-        "Source": "한국경제",
-        "ParsedDate": "2026-11-02 16:03:43"
-      },
-      {
-        "Title": "포스코인터, 3분기 만에 작년 영업익 돌파 “에너지·소재 경쟁력 강화” - 이투데이",
-        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBnLTZVZDl3eTkyWjhtWm94QjF5a3NISFFiTzVXbjVPUUowQTdqcFQzT3Z6UjdRWUdTejZVREdQMk95VTM1TWl0a2RCZnFaa1JQbjlyVA?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:32:00 GMT",
-        "Source": "이투데이",
-        "ParsedDate": "2026-11-02 15:32:00"
-      },
-      {
-        "Title": "코스피, 美 반도체 급락 딛고 2.24% 반등…5800선 회복 - 전자신문",
-        "Link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBVOFE4SW1ickRxWHFZbTMtVjlOOWNKUy13bEx6R2hKT0kxc0xSRWNsTExWN3g4c3lBVVJSZTBSYUY0MDlVbFR1N2FrWExOdw?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:33:48 GMT",
-        "Source": "전자신문",
-        "ParsedDate": "2026-11-02 16:33:48"
-      },
-      {
-        "Title": "스미토모화학, 2027회계연도 순익 48% 증가로 상향 - CNews",
-        "Link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9DNzBxdndXNG1GN3R5dDE3RDBJT3NoTDhMd0dSRFhZWlNFSFNXcGR0N0NmODE2UXpsME1weVpobUZMdFVuRW9NQVlnaDFEWmpXT1V6Ry1QVEVRRHZLNm41NjlJeGxQWUN5LW1MTlpMbVFjWlBPeTBR?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:31:17 GMT",
-        "Source": "CNews",
-        "ParsedDate": "2026-11-02 17:31:17"
-      },
-      {
-        "Title": "\"소부장부터 R&D까지 손잡는다\"…이재용·최태원, 일본 찾는 이유는? - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5xVEFSUjlQTU1PYUc0a2gxeWhyZGkxd0wxNnVvVmlqYWFraXVWTHRkOUU4ZzR1SGJ3UFBoM0tsTVRQbWxRM185bjNMSWxNYUZlSDZwUllZR2ZxXzZvU08tRW1HcUk4VGNyM1hDZURNSWtCVnlpYVJFatIBeEFVX3lxTE5xVEFSUjlQTU1PYUc0a2gxeWhyZGkxd0wxNnVvVmlqYWFraXVWTHRkOUU4ZzR1SGJ3UFBoM0tsTVRQbWxRM185bjNMSWxNYUZlSDZwUllZR2ZxXzZvU08tRW1HcUk4VGNyM1hDZURNSWtCVnlpYVJFag?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:30:00 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-03 05:30:00"
-      },
-      {
-        "Title": "이엔에프테크놀로지, 美카일 공장 삼성 인텔 이어 세 번째 고객 확보 - 디일렉",
-        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9zbzNNZUJBdWotZS11NkY5bDJsb01ZNkgzNDN1Wi0tYkQwZFZZbEMyd3VvTGk4Uld1ekdMNWg0Z0d4NVlHVXg3LUhmc0g1MTd2am1EbzNyeGdIVWVPWklXQUVzNGR6dw?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:01:47 GMT",
-        "Source": "디일렉",
-        "ParsedDate": "2026-11-02 17:01:47"
-      },
-      {
-        "Title": "중국 CXMT(창신메모리), 반도체 품귀에 3분기 매출 23조 원…1년 전보다 613%↑ - 사이렌스",
-        "Link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kaXI5UUcyVVBmMThNVVZmSERpRGw0TER3cS1ybEZGS3NnaTM5RmdrSUFNZlpSVHBxcF9TMk5MLUpIZjU3Z0NjTkRGeUV0STg?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:46:09 GMT",
-        "Source": "사이렌스",
-        "ParsedDate": "2026-11-02 22:46:09"
-      },
-      {
-        "Title": "\"韓반도체 부품 산업 오라\" 中 '10만평의 초대' - 디일렉",
-        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9OZ1BJZ3p1elBiM0RHZFVneVlYRmVOSmNxZGxKZ3gtM3BXR0NsWWFZdDNfVjl3eUgxLU1iYi1wVkxJOFhEeXdoWS11Q3FYcFBLVnl5Q2RIZDRFZjVDRHhYdnJyVnFqQQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:24:23 GMT",
-        "Source": "디일렉",
-        "ParsedDate": "2026-11-02 14:24:23"
-      },
-      {
-        "Title": "SK, ‘美 대관비’ 삼성 2배…반도체 투자·중국 규제 대응 영향 - 아시아투데이",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE90ekxGV2pOZF9xQWlKcTNVT0lHUUtwTThVZi1STTFJbkZ3aXhvcEljT0FpNVd2cWZHWnlnWXlJU0FRVmEzMnotZk5OWVQ3UEM1ZHM0cE9VUHNHa2g2TnVrVlNnZjViOEh5Mm13Rmd3?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:11:42 GMT",
-        "Source": "아시아투데이",
-        "ParsedDate": "2026-11-02 18:11:42"
-      },
-      {
-        "Title": "[삼전닉스 홀대론] D램은 미래 경쟁, 낸드 최대시장 점령…中 맹추격에 위기감 고조 - 아주경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5tbFMybWQycURWal8xNG5yODgtX291N2QtMFoxa2VlZVVFZTl1NE9MUFBzeTBac1oyQzlnRDFfUnl2MDlLS1EwMWlDVWR0cXl6aU40TTdSc2_SAVhBVV95cUxObWxTMm1kMnFEVmpfMTRucjg4LV9vdTdkLTBaMWtlZWVVRWU5dTRPTFBQc3kwWnNaMkM5Z0QxX1J5djA5S0tRMDFpQ1VkdHF5emlONE03UnNv?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:57:14 GMT",
-        "Source": "아주경제",
-        "ParsedDate": "2026-11-02 22:57:14"
-      },
-      {
-        "Title": "AI 호황에 韓 대중 수출 134% 급증…반도체 331% '껑충' - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Ia205Ty1ieUdLSVJSSm1YdThfM2tGQkN1MnBuOHhmOWJMVnZEZjVsdmUzMmNOejVlV2Y5YWlVQXZqbjZERTFDWGdNRVBBOVhnaEdpTFptWkhNeWtjOEhqLVU3ZFBwRnFqeWNXcVFnaVFzMkFZREVRa9IBeEFVX3lxTE1Ia205Ty1ieUdLSVJSSm1YdThfM2tGQkN1MnBuOHhmOWJMVnZEZjVsdmUzMmNOejVlV2Y5YWlVQXZqbjZERTFDWGdNRVBBOVhnaEdpTFptWkhNeWtjOEhqLVU3ZFBwRnFqeWNXcVFnaVFzMkFZREVRaw?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:37:22 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-02 15:37:22"
-      },
-      {
-        "Title": "대만, 대중국 첨단 반도체 수출통제 강화 추진…“우회 수출도 처벌” - 한겨레",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nMmR3aHB1R3VXVFVNb3N5Y1ZOeEpEeDh0aml3ZHhtUHIwb0g3YjdCV2VxWDJ5MkFCbl9KdHNocE41X1Q0Nk43Z3M4MDRlSzNmM3pCWHBMNkpxbHFCU09FNWItM0J3aEJwZUZYeg?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:27:00 GMT",
-        "Source": "한겨레",
-        "ParsedDate": "2026-11-02 17:27:00"
-      },
-      {
-        "Title": "달리고 공중제비 돌던 중국 휴머노이드 로봇, 이제는 '일하는 법' 배운다 : 제조·데이터 강점 앞세우지만 첨단 반도체 부족은 걸림돌 - 허프포스트코리아",
-        "Link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5WMzJxdU5kUFA4Y3BvQWVoV3pITFNpQXlVVHRuS09tWHpOMkhKS1pvX2oxNmxQNGlPenk3VV9lVjdHMExqemdIenk0VUxhMU9jNkNVbHFrRQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:33:30 GMT",
-        "Source": "허프포스트코리아",
-        "ParsedDate": "2026-11-02 17:33:30"
-      },
-      {
-        "Title": "한미반도체, “걱정말아요 중국” 美진출에도 생산거점은 한국..국내 공장에 2300억 투입 - 한국정경신문",
-        "Link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4yZTU2b0loTENzM3hHUk9Fajgyd0RzT01CNkZjQnB5RkVpRS1PemtPbHpIY1VlUFpUTDRuNzJicW1yNHdQS1FBODhsNXpuenJOZGc?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:18:25 GMT",
-        "Source": "한국정경신문",
-        "ParsedDate": "2026-11-02 13:18:25"
-      },
-      {
-        "Title": "[美 중간선거 D-day]①'반도체' 영향 제한적, 韓 압박 강화 '주목' - 뉴스1",
-        "Link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WUkhNdU9DV2lwR2FWbkgwYkFEZ3NqZ2VEaUUzdmdROFU2SU16WmkxQzk5M29KSXBLcjg1d3M0Sm5EWmo0RDRpS2pjTXBwemI3bnR0bUJUSzVqTnJYRm9FUmFoeVg?oc=5",
-        "Date": "Mon, 02 Nov 2026 21:00:00 GMT",
-        "Source": "뉴스1",
-        "ParsedDate": "2026-11-03 06:00:00"
-      },
-      {
-        "Title": "美 중간선거 결과 따라 AI 투자 갈림길… 반도체 수요 흔들릴까 - Hankookilbo",
-        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBFaWRPU0w2TTJPYWRFeE1sOGNvQ29zbVFHSUVwdncyNXZkeDJFLUNVbDR2Qkx2aVlsZi1NcV9ySHppRmlFOFJBdk01VEVEWHpCNVBjdTJWaFNqeE8tZGxaaTVmcndOV2ZjTHBObmh30gFzQVVfeXFMTTRhczRtTnhjblI2NS1JNWtZUldmM1JPbGt6TGZ3Z3BpSTNzd0RSU2dfY0lVVGxlYnExWVg2b2lFUlZ4MDJGdzlmV2ppcmhXUUY4SGFleWlsYVUyUUVDY0ltN1F5ODI3cFM0MDBmQnhLY1RvMA?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:25:00 GMT",
-        "Source": "Hankookilbo",
-        "ParsedDate": "2026-11-02 17:25:00"
-      },
-      {
-        "Title": "美 의회 누가 잡느냐…삼성·현대차, 투자 지원·규제 향방 촉각 [韓, 대미 투자 셈법] - 이투데이",
-        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4yenJMU0l4cjZpNG5hcWNVZlA3NnU3clMwNWJ6dlpIVWNlazR1TEV2QTdHUWRMSzMyQTVvVTdfREJQcGFnRC1hZU5mY1RsWW9MWWliUA?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:00:00 GMT",
-        "Source": "이투데이",
-        "ParsedDate": "2026-11-03 05:00:00"
-      },
-      {
-        "Title": "[이슈&논란] 미국 중간선거가 쏘아올린 3개의 청구서…반도체·유가·관세가 코스피 가른다 - 뉴스스페이스",
-        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1oMVBjVXJ5UXRKNkJuY0FJQzUwbXR1Q1VCUnNVU3VjanRLaDFTV1BjemVpLThjU0ZkamdCX1VSc01DYkNWVUhEc01xNDhGVFNxVmpTbmlmZ2drSFJlREk0cQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:22:02 GMT",
-        "Source": "뉴스스페이스",
-        "ParsedDate": "2026-11-02 13:22:02"
-      },
-      {
-        "Title": "美 중간선거 D-데이…AI·금리·관세 '3대 변수'에 韓경제 촉각 - 뉴스1",
-        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE11YkNjQy1YeDB2WWNBYjNhSVFNanRTbDFGczJCNHRCakxTV2tCaHJTcldhOVpmVlg1YnpLLVVCUFpxQ0pvQS1talBDZG5YWHE5NXpDOQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 21:00:00 GMT",
-        "Source": "뉴스1",
-        "ParsedDate": "2026-11-03 06:00:00"
-      },
-      {
-        "Title": "\"인텔, 저가 매수 신중\"…팔란티어, 월가 '긍정' vs 개인 '약세' [박신영의 개장전 요것만] - 한국경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoWTdnTkhBalFEdDdyclhLUEN1WHVSZGxzRENFSVlaTkY3V2NSU2VfRHY4bEozMVg1aGl2V3NILVh5YWYwb2FpQTNJeHAta0lYQzk5bFBpQ21UZw?oc=5",
-        "Date": "Mon, 02 Nov 2026 15:23:10 GMT",
-        "Source": "한국경제",
-        "ParsedDate": "2026-11-03 00:23:10"
-      },
-      {
-        "Title": "영광YKMC, 하이NA EUV 부품 양산···ASML 등 발판삼아 삼전·하닉 공략 - 시사저널e",
-        "Link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE55LXdrdHd5MnlORkJLemRodnZwNDR4UmhJLTZocTFZdHRjeDlVZGZ4TUxGUTdwS1lfaWNQamNCUWpDZ3FFU1JzbUE4VmdNY2VBNUpGczBrT1gxVUg0MXRJOENGTzVCa19ldEd0a21OSzJCbk51Y1HSAXZBVV95cUxOeS13a3R3eTJ5TkZCS3pkaHZ2cDQ0eFJoSS02aHExWXR0Y3g5VWRmeE1MRlE3cEtZX2ljUGpjQlFqQ2dxRVNSc21BOFZnTWNlQTVKRnMwa09YMVVINDF0SThDRk81QmtfZXRHdGttTksyQm5OdWNR?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:44:48 GMT",
-        "Source": "시사저널e",
-        "ParsedDate": "2026-11-02 15:44:48"
-      },
-      {
-        "Title": "[IPO] 영광YKMC, 차세대 EUV 등 영역 확장…\"올 매출 800억 달성\" - 지디넷코리아",
-        "Link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1GR1Q3Q2l3dWJVZFJHNEE0WjFBVWF2VGVyVE9wclJoQmtUeXNIeUxrdzlmbUxRTlRnTkpuSEVYd2JMcUpSUFlSdWtJV2FHU0tuU2lOdmV3?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:03:58 GMT",
-        "Source": "지디넷코리아",
-        "ParsedDate": "2026-11-02 15:03:58"
-      },
-      {
-        "Title": "영광YKMC \"상장 통해 설비 투자 확대···EUV 부품 매출 100억 목표\" - 뉴스웨이",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9jM2NsQ09jT3BFNlhVQmRMRlM3Y1BGQ21ZVlA3VFA1bm1TXzdITkx6RjZ4b2RYV3h0ZjViaTJ6UXdhS0ZVTklMbzUyeXlhZVZMdmVCNFEwYU9IV0puTF9TN0ppR3ZDM0pWN1E?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:29:33 GMT",
-        "Source": "뉴스웨이",
-        "ParsedDate": "2026-11-02 14:29:33"
-      },
-      {
-        "Title": "워트(396470)저점에선 매수 시점을 노려볼 수 있을듯 보이며 이후 전망 및 대응전략. - ThinkPool",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBnSjU2aUZRMm9zWTBYUlNZN0ktZVIzVUM4NEdrNmFOaFRHQUFyNWlkMkR5YVdFWVFXV3loSWZDOTVncGNTQUpuaXBQRUk4WlhpeFMzeHRiRTk3NDg4?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:19:00 GMT",
-        "Source": "ThinkPool",
-        "ParsedDate": "2026-11-02 16:19:00"
-      },
-      {
-        "Title": "워트, 삼성·SK하이닉스·대만 고객사 'EUV용 초정밀 온습도 제어장치' 평가 완료 - 데이터투자",
-        "Link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5uZ2loUC16YW5hS2k0RHlVRzA0V3NULV9GUVRiV3FPSTg3ZUlUZ3pEbGxpMEk1ck9SWE93RVVNR3FrQ0E4SW1id3UwVV94Y1R2Qml4TVZkSEtUVlR0NzNMei00QXUwOFNiQUE1SWg1QW9SOHc?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:21:09 GMT",
-        "Source": "데이터투자",
-        "ParsedDate": "2026-11-02 13:21:09"
-      },
-      {
-        "Title": "2026년 11/2(월) - 데일리포인트 - 네이버 프리미엄콘텐츠",
-        "Link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQncxRXNSUGhGM3Y0cVZwVzduNFBCMEhTZVc4OXZfWjAwdjlwQTR4WUYyTG4yVThpRXNUVW9PTTFveUxzM0xHQ2dCRlhWS2ExTUVSLTlfUzFfNVB0OW9EOHNmVTNEaGpiT2dXMkpNRTZGWFY0dzFMQjFmRlVtLUNHNmRCTjBDeDJFTWNV?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:24:00 GMT",
-        "Source": "네이버 프리미엄콘텐츠",
-        "ParsedDate": "2026-11-02 16:24:00"
-      },
-      {
-        "Title": "만들기 더 깐깐해진 HBM…공장 지어도 양산까지 '산 넘어 산' - 이데일리",
-        "Link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOTFo3SFA0MkFoNVlxVFFjMkZ5Xzdzb3c5OFRxaTVkLXJ5T1FlZjBzTExzSUJjRXNJTU80UGw2S0VjQWxsSjRhUVU2ZzVFZ3hSMHVkU0ZVWXJqUDdlMmVTcGthdEJYa2RJY3lSX1lleVpONEpxX1BSVmJ5NnFiTzAtWg?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:01:02 GMT",
-        "Source": "이데일리",
-        "ParsedDate": "2026-11-03 05:01:02"
-      },
-      {
-        "Title": "中창신메모리, 4F² 양산 추진…\"K반도체 삼전·닉스와 차세대 기술격차는 여전\" - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBsY2xiTGFmM2drcFI0R0hGSG5IN216Zk9OTnp2WHZrMmY4SktCTjJsWk9fRFBkbWFqemdnb2VVdlNXM2c1dkdRTEJjOFNwRUpMWFlBeVRrNjNsR0RmQkFzbUNXUXhkcS1lMndRVmxHV0hud3V3dXpQTtIBeEFVX3lxTFBsY2xiTGFmM2drcFI0R0hGSG5IN216Zk9OTnp2WHZrMmY4SktCTjJsWk9fRFBkbWFqemdnb2VVdlNXM2c1dkdRTEJjOFNwRUpMWFlBeVRrNjNsR0RmQkFzbUNXUXhkcS1lMndRVmxHV0hud3V3dXpQTg?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:53:11 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-02 15:53:11"
-      },
-      {
-        "Title": "China’s CXMT defends push into new DRAM architecture as US chip curbs bite - South China Morning Post",
-        "Link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNb1lXREp3Z1lqNVNmcFdmVXJuQll5c25RZnVvZm83aU4zODRqZzIxMUl6eEhQcGlFQk4xVHd4SVlmSVdLSW1kRlBSYzRURnczMWkyS2k2bjdLQmRkLWxmMHN6Uml1NjhzdF8xb3hEZGRBTXpZdG5MOE9jcVNXX2ZKX2lya2V5OWFoSzlpWkh1STVUcVUtZlpYc2xfS3ZGOVVDT3ZmVExzMjg1ck5zUE1YVE43dkxtNl90QXNrdHF1N1MzR1R1dlHSAcYBQVVfeXFMTi1FMUJ6MG1iNlBneVhoQ0dPZVlDdXpiT3pTOXRzVUxCRlBPbDVLM1lwdnJIaHRmV25CT2VEUGZSWXE5MllZUFhzV0hUOXRMR3Nwbm9MekFhTUVLNjNnLW91NlpRazFlMkVoQktQV2FtV29CaWhDaURiMW5IYjQ1d3FoQVAtREFmdG81a21mdGlxS2UzcUxjVUtwbWRpNXhOY1dhZFE2aTNfdWdJLWJDTGJ3MkY0TGFCR0hPR0h5NThpczN6UEtR?oc=5",
-        "Date": "Mon, 02 Nov 2026 11:30:09 GMT",
-        "Source": "South China Morning Post",
-        "ParsedDate": "2026-11-02 20:30:09"
-      },
-      {
-        "Title": "South Korea's Youngkwang YKMC Begins Mass Production of High-NA EUV Parts, Targets 800 Billion Won in 2026 Revenue - BigGo Finance",
-        "Link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9aUG9TdlJUbU5rZVYwczQ1Y0huUm5TV1FjRkZWU2luZ2VmLTlkZERmNjdhVm0xdTZzRExoQ1NoUWFlR21FckpOall6b2l4MWk0SHMzdTRSWDgwTENFTTYtQlJTWnk5eWp5VURyekVjblpjNkRoY3c?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:05:00 GMT",
-        "Source": "BigGo Finance",
-        "ParsedDate": "2026-11-02 17:05:00"
-      },
-      {
-        "Title": "HBM Advancements Consume 3-4x More Wafers; Supply Crunch to Persist Through 2028 Despite Capacity Buildouts - BigGo Finance",
-        "Link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE53X1lPb0JWR2ltMUkyRzBhTDRTSVZ3LTU5Ui0wTEd5ancxVkRlR3FESUxKYkYtWnBIYlJkVktrbUxqSEN6T0hjMXVmNG5kVFBPLTZQSnJ4cjg3ckx2UGhWdWt5b1dOLUhyVmRZMEtVVjlSQ1h3VlE?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:35:00 GMT",
-        "Source": "BigGo Finance",
-        "ParsedDate": "2026-11-03 05:35:00"
-      },
-      {
-        "Title": "ASML Fell 6% in Intel’s Chip Rout. Its CEO Says Supply “Will Not Fully Meet the Demand” - TIKR.com",
-        "Link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVGZZRVN0WEduVXE2UHUxYm1EMEh0dmhxbWZYRXhMWVludnlqWE11anB3cVBtMWQtbkhFdDBVTkxnNnZzVS1la0FabGhSUmZvVzRJTVMyUF9qZVpMQmVvUjhqZWU2OXAtWVowSkt0cG1LOUkzdW9la3hLWlBwcE9DUmpnSUtiOGtpLU5sMzY4OEFMSW1VeTJCeXRzYTdyeVNHOW9DdldHNUpiX1J3bmc?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:30:00 GMT",
-        "Source": "TIKR.com",
-        "ParsedDate": "2026-11-02 22:30:00"
-      },
-      {
-        "Title": "Semiconductor Mask Inspection System Market to Reach US$ 3.92 - openPR.com",
-        "Link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPLThnczhzNlcxYTBDV0FfZHBtSm9WM0hNUnBKWXh1aC1GcC1HcEwtUmR4S1hFamx2S2tsSGo4eFFrcWhzVVNJOG84ZDBYSlZXX2tvSzdiNVJEV3lTendCNzhBVU9IQWRlUWhjUnR4Ykt4eU0wakxXN0pPMzdPNVRWQ1IwSTBaOUh1aktvWjNEelBiOVM3dUxtVFpHN2E?oc=5",
-        "Date": "Mon, 02 Nov 2026 11:01:43 GMT",
-        "Source": "openPR.com",
-        "ParsedDate": "2026-11-02 20:01:43"
-      },
-      {
-        "Title": "‘반도체 소부장’ 이수페타시스, 대구에 5000억 투자 - 국민일보",
-        "Link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBiZkxsYXY4ZzY4VHNTQ0FBNE81ei1xU0V4ckJOUXppN1hkbnRjRXFWcWtJZGRtY3ZESFFXTmVHWXp1X0Q5WnMwekZqb0xOTmVBUUJfcWhqTVg?oc=5",
-        "Date": "Mon, 02 Nov 2026 15:22:00 GMT",
-        "Source": "국민일보",
-        "ParsedDate": "2026-11-03 00:22:00"
-      },
-      {
-        "Title": "익산시, 반도체 소부장 특화단지 청사진 그린다 - 신아일보",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBIU2hMRERjUThWZ2JJU29TZjZWdmNteENhR1ZhRzVVTkF0UDVOMzhjTnQ1UWJwOXBDdnNXUklFNlIyY2VqQVd4d3hXbm1YWmUwWUg3WDVEcFozeHVVUmotOVhjd3g0N2twUTNWd2Z6VXM?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:09:13 GMT",
-        "Source": "신아일보",
-        "ParsedDate": "2026-11-02 15:09:13"
-      },
-      {
-        "Title": "신수정 광주 북구청장 \"반도체 소부장산단, 북구에 조성해야\" - 연합뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAydGNQYWJzbG5ib2JUYzloR3lXS0ZDSU8xa1BrZkJfbF9SM3lwQVBXWDU1djlDd013Z1IxYTViYVN1NWZoRXlFc1hOdlZZUnpibzgzNzhpV015ZmPSAWBBVV95cUxQZ0x1ZHVTelRmMV9sdWJIQ083LUgtcUV2R0RiVFdRX1pNUldISjhXMWJjeUFocTMzdGtlYjk5bUozZC1IemtpZlpvZlNKT0h1OThHbm1qNlpjY1BVMW1rTUo?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:25:35 GMT",
-        "Source": "연합뉴스",
-        "ParsedDate": "2026-11-02 12:25:35"
-      },
-      {
-        "Title": "익산시, 11일 타운홀미팅 개최…'반도체 소부장 특화단지' 주제 - 매일경제 마켓",
-        "Link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1zUk03blluRmV3aFZmck55OWdNdEtsZEJtS2dJbzhFNVdsZmpwbmg3NG5PYzBsX0FULVB0OXgyWlJicG9nS1dBbXdubERXNGVndXc?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:48:20 GMT",
-        "Source": "매일경제 마켓",
-        "ParsedDate": "2026-11-02 13:48:20"
-      },
-      {
-        "Title": "익산시, 반도체 소부장 특화단지 시민 타운홀미팅…9일까지 참여자 모집 - 더팩트",
-        "Link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFByYzlZYnZzU241bjlYRm5QT2RDNlNRTnl4U1ZyYlY4ZXdETmpRWEtfSk9uYk9fQ2tqWkpZV2tGeHp2S2g5UUdFSEF1QWZDSEcxWmVTaHNB0gFWQVVfeXFMUHJjOVlidnNTbjVuOVhGblBPZEM2U1FOeXhTVnJiVjhld0ROalFYS19KT25iT19Da2paSllXa0Z4enZLaDlRR0VIQXVBZkNIRzFaZVNoc0E?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:06:00 GMT",
-        "Source": "더팩트",
-        "ParsedDate": "2026-11-02 17:06:00"
-      },
-      {
-        "Title": "최정호 시장, 타운홀 미팅 통해 소부장 산업의 미래 그린다 - 전북금강일보",
-        "Link": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE9pMVBSSHVlTFJqaENsVmtYN2RPNmY3QjFSUTR5UG9mLUE1TXFRbWdGMHRWeWlYakJncXVkR3RsajE?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:28:00 GMT",
-        "Source": "전북금강일보",
-        "ParsedDate": "2026-11-02 16:28:00"
-      },
-      {
-        "Title": "익산시, 반도체 소부장 특화단지 미래 시민과 논의…11일 타운홀미팅 - 더펜뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB2SHdhX2kxZW1uTGE4dXJKcVRSbWVrU0VPU2xjd1hUb2M1NERhbHl5S211RGVLclFiQmtjTWJRSmdGOGNNNFdrMk9qbS0zOU9VZ1BKRVVkUWN6a0FwNUREQngxOA?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:07:15 GMT",
-        "Source": "더펜뉴스",
-        "ParsedDate": "2026-11-02 15:07:15"
-      },
-      {
-        "Title": "OCI그룹, 반도체소재사업본부 신설…임원 10명 승진 - 비즈워치",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE82cjFDZW1iemZRWDBSQ3BnR3JEWFdocWhhTjA3VHBuWHFIR0pOZ1pfT2JWaXMyaFdDNktud3hFaFdSaWJ3TUtrRUw3OEJXaU91cjN6TlFmdjRQT0VILU5SdmpzMmFCckxaS2tTNQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:24:02 GMT",
-        "Source": "비즈워치",
-        "ParsedDate": "2026-11-02 15:24:02"
-      },
-      {
-        "Title": "OCI그룹, 임원 10명 승진…반도체 소재·AX 조직 신설 - 글로벌이코노믹",
-        "Link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeW90SHh2NlMyeVJsREhIdm1pbUhqUmhLc2pTalIxY241dG5BNkZWcms2ZGZoa0dtVmNyVml6TjZCZHhWSThxb3VVVE1EeGJFWXRRcS1ldzNLWE16VjQ5WDR6MHFuMXJydWY2UDg0U3VyczJiWDZsbk5Vb3U1WkpTVmZCNWN0UQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:51:48 GMT",
-        "Source": "글로벌이코노믹",
-        "ParsedDate": "2026-11-02 17:51:48"
-      },
-      {
-        "Title": "부산 2조 원 벤처펀드, 해양 AI와 반도체 소재 기업을 글로벌 무대로 밀어 올릴 수 있나 - 얼리어답터뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBBZHFJSXNaU183d2Z6YTY0UmJNQ2tSaWV3LTZzTHhtcjYtVklsRnc1ZE1waDZjVk9qbVJJQThlLUpINVg0bnJLUnZn?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:11:32 GMT",
-        "Source": "얼리어답터뉴스",
-        "ParsedDate": "2026-11-03 05:11:32"
-      },
-      {
-        "Title": "[OCI] OCI, 30년 TDI 접었다…반도체 소재 기업으로 체질 바꾼다(2026년_3Q) - 네이버 프리미엄콘텐츠",
-        "Link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdlktdVRDVGtmZUI4NWhWbDAyRF9ySXRkc0twQlY1bDlVWHhBVUYyMnhFeFE4eDBZTnRWSTN4bmd4aUk4OGFEaURxZFNkaXlBLV94VjMzNzlzdktLcXN2QjFfOWEzSkJwa1I3T3ZRb24zRzlFSERQLVVlZFpVc3RJY1d2RGF3bllJ?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:47:00 GMT",
-        "Source": "네이버 프리미엄콘텐츠",
-        "ParsedDate": "2026-11-02 15:47:00"
-      },
-      {
-        "Title": "OCI그룹, 전략·사업 조직 재정비…반도체소재 전담본부 신설 - FETV",
-        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tQ2ZpajhmUUVhd0dsalVydjR3X2pOLUpTaGtYcWNXbTdZS3lSNWJENGdmT0NMamkyTXZJYmxJR213djdqMkpmVlFFN0pPYklXeTMwb2szWnpwWXl5Y2ktWlVpNEJFbzBf?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:25:57 GMT",
-        "Source": "FETV",
-        "ParsedDate": "2026-11-02 16:25:57"
-      },
-      {
-        "Title": "부산 딥테크, 글로벌 VC와 맞닿다…해양AI·반도체 소재 기업 실리콘밸리 준결승 무대에 서다 - 뉴스N연합",
-        "Link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE52TGJSZW15cWxTOHh6aENycUczZzNLVjBOY0RNVjIwR085M1JoNExKdFFPUVFjUG9sbmdpS0k1OXBBVnZXRDlmczR3?oc=5",
-        "Date": "Mon, 02 Nov 2026 20:12:56 GMT",
-        "Source": "뉴스N연합",
-        "ParsedDate": "2026-11-03 05:12:56"
-      },
-      {
-        "Title": "석유화학 위기 돌파구 찾는다…여수국가산단, 반도체 소재산업 정조준 - 브릿지경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1sclpNVWI5VTdzS2x2cnF3SFBjR1RieHFuUVJ3NFdLWnBMaVJQWmpRSndZcHRiZjBPb1hlX3ZHbGlUUUxkVE1MYXp3d3ZMbHBHQXRSYjJlcjN6dw?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:53:00 GMT",
-        "Source": "브릿지경제",
-        "ParsedDate": "2026-11-02 15:53:00"
-      },
-      {
-        "Title": "핵심사업 키우는 OCI그룹…반도체소재사업본부 신설 - 서울경제",
-        "Link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1HZG91RTM4aHVvTlZQaDNoS2J4eFc4QkduaUVvVkRmZXhxeTVNVXpJTGcxSzhfM1JjalBwTU9zdHN2aVNyYWZJcWtucFNlVXVqRnfSAVNBVV95cUxNMlpTSU11RjR5U21PS3YwNlMxLThid3JTVnRVM0FGRDgtRkt2SVlVRWZzemdKenhxVE5Ld0VXYmJvSklqelZFN3ZkMWZIZE94X01SNA?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:06:58 GMT",
-        "Source": "서울경제",
-        "ParsedDate": "2026-11-02 18:06:58"
-      },
-      {
-        "Title": "일반 반도체보다 7배 비싸도 산다…UMC, 최대 1만장 수주 - 조세일보",
-        "Link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5KVDB5bHBpZFZsQ2Z1ejZJSUtxX1hYRzN6VjRwbjU3bndVbkhUaWZEb0hmcjdlZlFpME1sT2hRMkhLeWh6T1lBZ0VTS1RmMGVQYTVZdVM5NG5wUGFQQlJ3?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:21:39 GMT",
-        "Source": "조세일보",
-        "ParsedDate": "2026-11-02 17:21:39"
-      },
-      {
-        "Title": "[올댓차이나] 대만 증시, 美 반도체 약세에 사흘째 속락 마감…0.65%↓ - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE10MUZpYnQtOEpNNDk3UWNNbm5BbkhjZzROYnVxLTIwSmVKMHRxRUdjYXdmRmJwdnI2dkFjNlg3TVhvbF9DV0o0NFdfRjhiODVkYy1nOFMtNkFBLVcycTBWetIBeEFVX3lxTE1DRjdDcmNsNHdQVGRhVDA3blpUZTFRTmJpcTF2RzJzNXdWbm9JYmJkLUYxbTl1QU1JdHotcjlpYi1Hd2k2VFh5dlNGSm5iWTFsNDRzTGVzN0tBaEEwcWdIZnBZYzI3NmhfT296T04xZV9GZEdiSGZBRw?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:20:35 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-02 18:20:35"
-      },
-      {
-        "Title": "대만 TSMC가 미국 애리조나에 짓는 반도체 공장 모습. 출처=TSMC - 전자신문",
-        "Link": "https://news.google.com/rss/articles/CBMihwZBVV95cUxOdmx2dWpQTUlwakVjbW9yMjZfMDRQQ2dVbC1nQlBIbFp6Rnk0T3FBbU1Cd1NjUjVGWGdObmNnQkpyWDZfLXNkdm5wT1RSWUxacVM5a1c3VTRpaklnVUE2UzI0T0Mtek15V2tpNGhGdlZnR1VkMmQ2VlJjeTJHbUl5RDFWZjdXbUlQTzlGaVY0R0JzMXU4Q2FSOVZBalZ1X1UyTm13T2s5RklGRVp4QjF4M2xEYk56WHVRbGtNekNocEZvdm8yZ3R6MFUwRWhITkF5Yk4xd095aThqQlZMcUNEV2FpZG5VTnRKSXg0ZFdaQm4wTG1jZXdKb0h2dzRLRjM2dDA5a1Ffc3pMN1VjaXhGdFpfVnhJU0pjempxa0x0VW9LaDREV1pRMVZQUWRtWWVMSk9VRUhmVFhHN0RJNl94YkJTNVVjaGxpNzl1Q0pSWVcwYnZGMHZtc0tXaDRSWl9XcEdTS1RwT3NuTVBVOUI3NXktaTZLZ0tvczhzU2RUd3pnc2hQS2N1NzBIdEpiOWtMOTFmdUFabTNwNFBXMThjSVA2WDl0UUtOOE5JbW9WY1lfUTdYOEdkbnkwNXNJa1BaVUk4ZmdPY3Z0X3dCWG1XRDRMR1ZLV0dpaVNkbnhYYmxsQ1Z5VW16ZU9adEE2VXJ0ekx0WHNRV2o4a2NTVXRnV2txd0Z0V2NkRHJEdG9NRnJTb3BKemxKZ19mOG1nNHFUZmhlbDF0UDBYYWMtRmVfQld6SmpHTEdpd2tNQndHRTh6ZGdVdmkxUlVKOW9JWWNWeXJmMHJwLVJGank2SWZSaEVKRjRrTnRsXzh0am1fekxQRGdWdnlNVU5hSExka0cyeWxkMXJWcTViMlVTaXMxS1hTblBaYktPNmxvMTZBbFBGY0M1d01VZUhGRk12Slo1TndNQmExOGhXYmVMSzVfcmFJeF8ydWQ4NGRLSVp2WXRRV19aQzR3c1ROSHZKRmFDRGxTYXc4LTJ6MFNJVTVHNTc4WHZuWURHQThVTHhXSXJHOERXRHpV?oc=5",
-        "Date": "Mon, 02 Nov 2026 14:04:49 GMT",
-        "Source": "전자신문",
-        "ParsedDate": "2026-11-02 23:04:49"
-      },
-      {
-        "Title": "겉으로는 '충북 수출' 사상 최대...속으로는 '반도체 쏠림' 고착화 - 충청매일",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5yU2luaUI5bWpWLXJNN2VNM0J5OVh5bmM0OVRyakdILXAyZlFtZ1RwMWlhZl9NdUdiVzlHT1g1S0JWRm1SZkJzRHhQZlBzenlBQnJtcG1UMUxkcS1HUXdRbUk3aC1RYkZTMEE?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:40:14 GMT",
-        "Source": "충청매일",
-        "ParsedDate": "2026-11-02 18:40:14"
-      },
-      {
-        "Title": "TSMC, 美텍사스 투자…삼성 안방서 격돌 - 전자신문",
-        "Link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE96VDgxNTFJUkRSSnJ3bnNjX3k1b0oxcS1YY3pXUDMtMVV2ekJiTl9KZmt1QUE5Sk5LdHp1M3VZMzgzR2E0LV9iZjJWSGJwUQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:00:00 GMT",
-        "Source": "전자신문",
-        "ParsedDate": "2026-11-02 16:00:00"
-      },
-      {
-        "Title": "충북도의회 하정애 의원“사상 최대 수출 그늘… 반도체 꺾이면 충북 경제 위기” - 경기뉴스원",
-        "Link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5UZmxhQ2RPbVJndXJLZmVDbHJwTHpEQXhDVE0yQjVnd24taGdtUy1IQWpXZWVwQXRVM3hTblZMRDFnT242cXltV2wxU1ZOR1NyS0FxdGFfTm05aW1QR0ZnQmZ2WQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:50:18 GMT",
-        "Source": "경기뉴스원",
-        "ParsedDate": "2026-11-02 17:50:18"
-      },
-      {
-        "Title": "AI칩 패키징·소재 잡으러… 삼성 요코하마·SK 지바행 - 동행미디어 시대",
-        "Link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5VdEV0RjA2MXh2czNDZkpfZWVudVBOZFJDUk5kTlJobmNmSTlFWFVIdkt3QVNIVWVFRTF6b2c3ZzFwNGNNN1VJOWNZZ3BUWmVGZ3BScXdsTmxKVlZUMXc?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:26:02 GMT",
-        "Source": "동행미디어 시대",
-        "ParsedDate": "2026-11-02 14:26:02"
-      },
-      {
-        "Title": "삼성전자, 일본 요코하마에 400억 엔 투자…첨단 패키징 연구·소부장 협력 확대 - 광교신문",
-        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11N3RpUWpTeUtOOXB6cFQyV3pLdWtVclE0UmpldG5Mb1ZWS3ZPLTBWenlHNkpiQ1ZrUFh0aGI3VUE5cDR4ZjI2U0NTTFdVR1ZkNC1LNHVyT0ZiVm0wUUU3aU8xMGpmemVI?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:49:43 GMT",
-        "Source": "광교신문",
-        "ParsedDate": "2026-11-02 18:49:43"
-      },
-      {
-        "Title": "이재용 삼성전자 회장, 일본 요코하마 APL 방문…차세대 패키징 기술 점검 - 시사캐스트",
-        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE85OEVNSGlSU3Itd2VveWpMeXVIby1QeEdOdEJRYV9MVkp6VS1aZjNiNzZfcGc0N19yaXgxaktLQjRGR3RlX1FraVJyeUFhZVU1X29leTBOYTNzSzgtQlNBUGoyN3FGc1py?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:18:04 GMT",
-        "Source": "시사캐스트",
-        "ParsedDate": "2026-11-02 16:18:04"
-      },
-      {
-        "Title": "日소부장 협력 속도내는 삼성전자·SK하이닉스…AI 반도체 공급망 확보전 - 뉴시스",
-        "Link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE00eVZCSmNTaHhtLS15bGtueVBKY2doMmJLRkFoMHdyRlI3dzBUV24weE1DUEpBTXEwV3Q5bTZWWDNqaWtIVzFiNkd1SU1VMUNJYTRUd2NpaF9Hb1ZGcUR3Umd0U195QkZJSndyTUVPYkN1M21BbHNwVdIBeEFVX3lxTE00eVZCSmNTaHhtLS15bGtueVBKY2doMmJLRkFoMHdyRlI3dzBUV24weE1DUEpBTXEwV3Q5bTZWWDNqaWtIVzFiNkd1SU1VMUNJYTRUd2NpaF9Hb1ZGcUR3Umd0U195QkZJSndyTUVPYkN1M21BbHNwVQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:01:40 GMT",
-        "Source": "뉴시스",
-        "ParsedDate": "2026-11-02 16:01:40"
-      },
-      {
-        "Title": "이재용, 일본 반도체 패키징 연구거점 방문...AI 반도체 기술 경쟁력 강화 - M이코노미뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4yamhOVDNSWE1XQUlHNmsyMl9SLU5HZWZ2dUFIcUFKYVJDb1c3S1RpcGFZcDNSVnBnWTNEckxNa05fclpzblN0MG9tZlhDU2lXZTdSRnpFb1NDY2Z2d01qZGQyQlAycEU?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:08:50 GMT",
-        "Source": "M이코노미뉴스",
-        "ParsedDate": "2026-11-02 15:08:50"
-      },
-      {
-        "Title": "이재용 회장, 일본 반도체 연구 현장 방문···패키징 기술 점검 - 데이터솜",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBGS1JGTmxEZDhxXzc3bzA1MnVGQkNDVTZfQ0ZGOURVNWRtQ0tUTDRpRlNvaXdOand4U0J3eFdNbV9iaG5IcHQ0Zl9lcTYtb2Uxc0JTMk5Zcm9kOVFaSzNlT2xfRG5ZeHNWNm5fa0oyNVnSAXBBVV95cUxQRktSRk5sRGQ4cV83N28wNTJ1RkJDQ1U2X0NGRjlEVTVkbUNLVEw0aUZTb2l3Tmp3eFNCd3hXTW1fYmhuSHB0NGZfZXE2LW9lMXNCUzJOWXJvZDlRWkszZU9sX0RuWXhzVjZuX2tKMjVZ?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:27:23 GMT",
-        "Source": "데이터솜",
-        "ParsedDate": "2026-11-02 16:27:23"
-      },
-      {
-        "Title": "이재용 삼성전자 회장, 일본 반도체 연구거점 첫 방문…AI 시대 핵심 '첨단 패키징' 경쟁력 점검 - Queen 이코노미퀸",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XUzRBdzc4amx1ZFFoeHpGRmVTLUF2UDZQd3hYbldHQ0dXY1RjeXp4aUJyd2Nzem5vYU9YWHUzQ2twQnFyaEM4VWM3WUtQS3RkN2pxSEg4SUxrQVZVVDlHTC01TVFzX3ZMWmc?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:40:00 GMT",
-        "Source": "Queen 이코노미퀸",
-        "ParsedDate": "2026-11-02 17:40:00"
-      },
-      {
-        "Title": "한 달 만에 일본 찾은 이재용…AI 반도체 초격차 승부수 - 대한데일리",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1NdVhjMVpvY1N4QjJTWGVIaHhTalhkZzVSb01PWTRFMHZBX3hRMmRIUjBienU1Wi1VODZUaFZPaE8yODkxRzhKYTlhU3JEeUZ4WW1PRVNGeHV3eENmdjhtMEYzQlBfMEIzcEE?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:23:42 GMT",
-        "Source": "대한데일리",
-        "ParsedDate": "2026-11-02 16:23:42"
-      },
-      {
-        "Title": "일본에 손 내미는 이재용·최태원… 양국 ‘반도체 연합전선’ 가속화 - 문화일보",
-        "Link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ua05UQ2JiQUdYVklyYXRSQWVWMFBwa1Y2bm5SVVE2R0xNb1h4QklkLTNuNFJqTjFJSGhySUVGb0NsX0ZlZ1YzVDI2TnVlYnVF?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:15:05 GMT",
-        "Source": "문화일보",
-        "ParsedDate": "2026-11-02 12:15:05"
-      },
-      {
-        "Title": "[일본 특징주] 도쿄일렉트론, 영업익 첫 1조엔 전망...주가 6.5%↑ - 뉴스핌",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBTZzhMNlNILVFVZ0FXRXl3VmpPZjBCelpYYjlWN01hbThTOHBkdGx6VktoTW1EbF9DakdoMndMNmxuTjUzZWpJT2gtbkdYdzk5dHVfN1I1UW9xUi1K?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:58:00 GMT",
-        "Source": "뉴스핌",
-        "ParsedDate": "2026-11-02 14:58:00"
-      },
-      {
-        "Title": "[미국 특징주] 마벨, 루멘텀 1150억달러에 인수…AI 반도체 시장서 브로드컴에 도전 - 뉴스핌",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Tdkp3aWg3RGhaeUkwRUU2UWJNM0Frc2UtMmt1X3lzNnU4cll5Z2NIdnVtX2RmVHFHMGxwRDNfQzRaMjNyVTJZUjJFdkhoaTZVRV83Q0EtSFNvQVp5?oc=5",
-        "Date": "Mon, 02 Nov 2026 12:29:00 GMT",
-        "Source": "뉴스핌",
-        "ParsedDate": "2026-11-02 21:29:00"
-      },
-      {
-        "Title": "美나스닥 반등·유가 6% 급락…코스피 2.24% 상승에도 외국인 '삼전닉스' 수급 엇갈려 - 녹색경제신문",
-        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE04QnNvRGhiczQwM0NYLVpHVXJJaHA3clVnNG9qWVhhXzJ3UWp5dFZ0Z1pEOUc4VzRXR1VTWlpVZ1BTZGI4MUZFbmRTby1qUTY1akw1OUxiS2VaUlhYU3ZiQmpUY2pqaEhz?oc=5",
-        "Date": "Mon, 02 Nov 2026 15:03:35 GMT",
-        "Source": "녹색경제신문",
-        "ParsedDate": "2026-11-03 00:03:35"
-      },
-      {
-        "Title": "\"반도체 끝났나\" 했는데…'삼전닉스' 급반등하자 나온 전망 [종목+] - 한국경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9JRUZsbzlOajZRYy1UOXpoRHR0RUlrb3M0Nld3ZlZETWcxV18wSFdGZ2FHNmFUZmtlTUVwRzQ1Z2EyZnVLNlNnSURFeHdQWmthN0xqQm1UV2FWQQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:00:02 GMT",
-        "Source": "한국경제",
-        "ParsedDate": "2026-11-02 22:00:02"
-      },
-      {
-        "Title": "'삼성전자에 갑질' 美브로드컴 186억원 과징금, 대법서 확정 - 연합뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5xZlZGQjVEM2d6T1FYeHRaQXpWZi1tRV92OVFLSTdMb2E2dzJ3TEZWUkFsVHRaUVlxYnB0TDc0Um5mU1k1Z3JYMVpMb3pIQWhPSWUtSHVDc1JiRUVoTXEtcNIBYEFVX3lxTE5xZlZGQjVEM2d6T1FYeHRaQXpWZi1tRV92OVFLSTdMb2E2dzJ3TEZWUkFsVHRaUVlxYnB0TDc0Um5mU1k1Z3JYMVpMb3pIQWhPSWUtSHVDc1JiRUVoTXEtcA?oc=5",
-        "Date": "Mon, 02 Nov 2026 10:07:44 GMT",
-        "Source": "연합뉴스",
-        "ParsedDate": "2026-11-02 19:07:44"
-      },
-      {
-        "Title": "미국 AI·반도체 기업 ‘악몽의 10월’… 시총 5조달러 증발 - 문화일보",
-        "Link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1STmN4MmV1U0tQZVcxd3hZWU5MbmNpWmQxNDhGR1NQVEZ0RTd6SE9ESTRiWm5TbDFUUE9EM1NiYVA3QWk4ZGZla3QwSDVWSk9Q?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:14:51 GMT",
-        "Source": "문화일보",
-        "ParsedDate": "2026-11-02 12:14:51"
-      },
-      {
-        "Title": "미국 반도체 쇼크에도 코스피 반등…증시 변동성 확대 - 시사매거진",
-        "Link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4xXzlYQURTaUV2bHZHWmpwdDhKbmt3MWpRd2MxSkp1aVdONUxsMDRKWkl2dlczOWdMWnNWOWNyWmE4S0RkVmxSdHVrSkpWc0NWWEFMRG0wbDl3aFBjRWtrR253?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:32:17 GMT",
-        "Source": "시사매거진",
-        "ParsedDate": "2026-11-02 13:32:17"
-      },
-      {
-        "Title": "마벨, 154조원 통큰 베팅…AI 반도체 판 흔든다 - 파이낸셜뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9iQjZUanNhLV9NVGlEWm9mc1NtWGVCdVVDUi1KTHVzZmlKMXZvVWxrSDh6aWs2Q2ZXSjQyU3Y1c3h0WUQtWHV1UGR6YmtZZkRkUjljMEpPOGpJZw?oc=5",
-        "Date": "Mon, 02 Nov 2026 14:05:25 GMT",
-        "Source": "파이낸셜뉴스",
-        "ParsedDate": "2026-11-02 23:05:25"
-      },
-      {
-        "Title": "코스피, 미국發 반도체 충격 딛고 2.24% '반등'…원·달러 환율은 1천343.8원 - 청년일보",
-        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCTEY4d3otVHlSaVFtT0tjQUwwUk9xZXVaTHNyaEFlcERVYi03bEdwbHl4WlRXallrQVFxWjVEa0tQTFhUQUxYemVscHFCMUZaWkZUMmxGSWlJOGwzMzJyWWdmOWFJMEU?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:04:45 GMT",
-        "Source": "청년일보",
-        "ParsedDate": "2026-11-02 17:04:45"
-      },
-      {
-        "Title": "Kefah Mokbel: Does the Conventional Precursor Model Fully Explain DCIS? - Oncodaily",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9qZWRheURvWTJFbHJsemNYU1VjbnprbUtjUWs5Y094V3kySmxOY2xoZ01QcWI4WldkQ0E3Q2wtMVBWcHZDWWh3a2MxOVVsSnFKTFBWSTlDdWZqcnRO?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:11:59 GMT",
-        "Source": "Oncodaily",
-        "ParsedDate": "2026-11-02 17:11:59"
-      },
-      {
-        "Title": "Every player from Alabama to play for the Boston Celtics - Marcus Webb - Yahoo Sports",
-        "Link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQclNFSXBTaVdKN3ZjS2hZMG16V1M2V1VuQzI0R21MNzh5WTk5QW5EZHNQdWJ0OE0zMk42TEVUMFRYWjZYTjRXWTZKemFkOVF0VnR4VFJ0aFJmY0FiRjE1SVhMamZvS0JyWnFKOEp2OUlOd2VzUGxuWWwzN1h6cWx1bWVtbU1LQWFN?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:00:17 GMT",
-        "Source": "Yahoo Sports",
-        "ParsedDate": "2026-11-02 22:00:17"
-      },
-      {
-        "Title": "Citigroup Slashes Lithium Price Forecasts Up to 40% as Battery Demand Growth Slows - News and Statistics - IndexBox",
-        "Link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNX3lWX1NiRWR5X0l6QzdhTXViRnlyU3djRVVzTXdzcnhLdVlIcDFuR0F3S3lxaG9XeVpwb05pcGN0M1hZdmFySmpySUNKTGVLSENNX2xYWldwLXhSVE1tMXRNUndjYXktX1VGYnNfcHdHby12NTN2VjdFcXpPTTZHbjhDUXlmbFpxRjBRWEVuX092WjdVM3NhMkY2TTdSVGtpNmZ4VFdvNHM?oc=5",
-        "Date": "Mon, 02 Nov 2026 17:50:33 GMT",
-        "Source": "IndexBox",
-        "ParsedDate": "2026-11-03 02:50:33"
-      },
-      {
-        "Title": "Kovler Diabetes Center celebrates 20 years of research and care - UChicago Medicine",
-        "Link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbXhQb19FX0RZYXJZb2JaclZ1YUwta1hHS0hrVTBQdWdnVHh3cHdub2dneG5adTBXUTlRVWMxSzZ3SzBwZndoWUE5SFV0OVRIS1ctdHp0Zl9DNUZ4ZWE1VnJZclg3cmdBOFJsT0kyRC1ObkdfM0pZbUpTWDIxRWUwVDBfZy15QjdrMXQyVnFEWFRwUXFzb3djYlIzeDNuSEppRHNVblRiM2NINjVSTjc1SmFYc0U0ZUIxM3BCUDdfWGFLWkFQZE5J?oc=5",
-        "Date": "Mon, 02 Nov 2026 18:39:48 GMT",
-        "Source": "UChicago Medicine",
-        "ParsedDate": "2026-11-03 03:39:48"
-      },
-      {
-        "Title": "Synthesis of atomically thin amorphous materials - Nature",
-        "Link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBQSUVQR3J5WnZQckFGYUsyNUFYZElhUUV2TkdFY2VSVExCWDE2dnMzQ3dqUVN5TmpSVm1USXBmY2VneGxHbG85V1hTQTBWZUJxUGxHNG8xeEVOd1JuVW9B?oc=5",
-        "Date": "Mon, 02 Nov 2026 11:20:24 GMT",
-        "Source": "Nature",
-        "ParsedDate": "2026-11-02 20:20:24"
-      },
-      {
-        "Title": "Creative 360 welcomes the Harmony Diversity Choir to its programs - Midland Daily News",
-        "Link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSzNNT2pYeTNhalF3YkJGTUxwVjNXTFl0d1hXWFJTSHMyRXZ2MlFBVUJETVVMQ2dkRjdqMkp0QlhkbXVBVGtkNDR4NUE0alNTbVVGSFByZ3B3UFBOYldrQnBJTy1YRks3aTRtalJyRHhiYXBVVDBZdi1nTmQ3cUpxMTU1SW8wb1d5amVpNmtVVEM3U1lqVElNeGROcmlBRmc?oc=5",
-        "Date": "Mon, 02 Nov 2026 12:10:47 GMT",
-        "Source": "Midland Daily News",
-        "ParsedDate": "2026-11-02 21:10:47"
-      },
-      {
-        "Title": "Chargers' Jalyn Armour-Davis signing may signal their true trade deadline intentions - Bolt Beat",
-        "Link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPZ182d3RIYVV2dFZuWXN4aTZsTUV1R1JPbVBDY3YtV1BHWFhoRld1blBYWHhJTW84M1FZYWNFMEFVV2dyUkVQYTI5VDFhR1JxNVJUQUVDaFhnUEczZUFXUUdqRUNGaVItbnZnTlk4UzNScGs1VjFrTXB4VVZHUXMzZ0V1d2hqZkFzczZtN0YxNS1CZDZ6U0Q2cXhBQ05YSGVxZDFyRlFUWQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 17:00:02 GMT",
-        "Source": "Bolt Beat",
-        "ParsedDate": "2026-11-03 02:00:02"
-      },
-      {
-        "Title": "BRICS nations plan platform to assess startup funding, industry needs - The New Indian Express",
-        "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObC1ORnNxRzlDb0FjNmN1OGE4VVg0dFRUYTZLSXZhYlpRVlVhU0ZoTHdVT2pLN0I2REtLSlY3ejR5bVNSbnU5VGpnNWQxZG1iQjA4d0JyZUpwSENjTzlwcnRRaXFQOXFKNFp6U3ZYdGF0Yl9JOWRjZkwxaDZGZFdtdng1S0ZucmItdXA3LTByeTNMa0kzdXVRYXJHVmh6dkFQNjU1NFFPdFctMk51dlBkemFXWm1tVjVGRV8tc2Nvb9IBzAFBVV95cUxQQWlELVNTZndqVlVCS3U4aUVsaFk3ZTIyeEN5aFNpR3k1NWM3ZG92eVpaNHlpQWxIUllzcnFjN1Qybm45SVgxcy01WndiTDVBWjdMaloxQk5ETU5HS0lrMWVaS3pKLUdxXzBxSzFGaXRtOEpDbl85RHZtX09wcE8tYk8yTFBjazVLc3VVOWtXZU5vNHVZdFltM3k5NFg5RkcyZ1FKS1hZdXVkSGNfUWZ6MzdVaVZzVnN5YXlXbk9acHBTblJCclZDWjZBRDE?oc=5",
-        "Date": "Mon, 02 Nov 2026 18:24:00 GMT",
-        "Source": "The New Indian Express",
-        "ParsedDate": "2026-11-03 03:24:00"
-      },
-      {
-        "Title": "[FILM & TAPE EXPO SHENZHEN 2026] PILLAR Shanghai Introduces Components for Chemical Transfer and Equipment Sealing - 산업일보",
-        "Link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5TM3VRd1NlWFFWcHIzSzZlc0Zhbm54ekFjMDE1M2N4SzgzQ2x0VGFycUxPeG9idmpGcTRoLWZlb2NYUXdqZlVDTQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:52:18 GMT",
-        "Source": "산업일보",
-        "ParsedDate": "2026-11-02 12:52:18"
-      },
-      {
-        "Title": "한양대, 빛의 입력 순서까지 기억하는 ‘2차원 반도체 광메모리’ 개발 - 뉴스프리존",
-        "Link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5QWExZSlpGbE5mNHdIZEZRdXdIVGE4TXFZa2U3U3BwS2Z5VEZiZFl5Q2ppLUFvQmY4bFpMLXZYeEVSZTFuVnZLUGxxV2RIeXpqUkhBaEhkSG1uamN0OUxseDNPbmpYM2lWbDlldUpTTjVfZ0p2YUhn0gF3QVVfeXFMTlBYTFlKWkZsTmY0d0hkRlF1d0hUYThNcVlrZTdTcHBLZnlURmJkWXlDamktQW9CZjhsWkwtdlh4RVJlMW5WdktQbHFXZEh5empSSEFoSGRIbW5qY3Q5TGx4M09ualgzaVZsOWV1SlNONV9nSnZhSGc?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:35:45 GMT",
-        "Source": "뉴스프리존",
-        "ParsedDate": "2026-11-02 16:35:45"
-      },
-      {
-        "Title": "Low-voltage, ultra-broadband wearable MEMS ultrasound: a frequency-merged, wafer-scale framework for continuous in vivo cardiovascular imaging and monitoring | Microsystems & Nanoengineering - Nature",
-        "Link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1rMkVxdXNzZVl4MjhBbTZVLU5kUXpLUU9ORHU3Tm5sLWZJQm9Kem5TYzFXSDZ3Yjlnd0tQZzNwWHQwVWl5QVBxQ1NuVnBiZkxwMkRQUHVkVHluZDBiaENz?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:01:39 GMT",
-        "Source": "Nature",
-        "ParsedDate": "2026-11-02 13:01:39"
-      },
-      {
-        "Title": "Samsung to exit 8-inch semiconductor foundry business by 2030 - Digital Watch Observatory",
-        "Link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5oVDJsOVBFSFYzRkdyTi12OGFiMWFuZWE0LWpCeng4SVNvQ2JTWWVyUHFMMklEbmUxV3JJc3lLall6X2s2VXZGTEZtVE9KbENnem5kZWtJck0tdU5PbEFEVFB4ZGFTUkFlcWdOY1BkZ1JDZmFoSVl5bnNxS040ZFk?oc=5",
-        "Date": "Mon, 02 Nov 2026 13:35:14 GMT",
-        "Source": "Digital Watch Observatory",
-        "ParsedDate": "2026-11-02 22:35:14"
-      },
-      {
-        "Title": "Taiwan Wafer Makers Move Toward First Price Increases in Three Years - TOKENPOST",
-        "Link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9HQURoM28yZFNic29WTGQ1aVVkYndlZnFxcGl1S1MwVkMtcDV2YS1Ecmk0bmQ2cDhCZWJfakRPbkpMRjRHcnA5ejVNWWQ1aXFvcmNRZkRTakw?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:42:00 GMT",
-        "Source": "TOKENPOST",
-        "ParsedDate": "2026-11-02 12:42:00"
-      },
-      {
-        "Title": "Maglev Technology Gains Ground in Hybrid Bonding Equipment - THE ELEC, Korea Electronics Industry Media",
-        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85UjZlSmM4amxWeXcySmNvZWpiVHFseXFlRWZIbW9YVTI1VnJzYUk0VEJkWWhHLTNTc2hoZjJMdDJCX0duNUVwMTRIak1jOHZjOXhlZnhrcmZCS0NYbklkamJhZWE2TFE?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:56:41 GMT",
-        "Source": "THE ELEC, Korea Electronics Industry Media",
-        "ParsedDate": "2026-11-02 18:56:41"
-      },
-      {
-        "Title": "Taiwanese UMC Secures Major Orders from Chinese Firms for AI Optical Chips - Businesskorea",
-        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBSenlyYlNkVVJrSHotSjVwMTZOcVFUVUlpSXBiaFpVclhWek1FN1pkMzRtU3JBZDdtclg3R1FMOWh5LUt4WU1DaHRKTzExOVh4a1JkZHRVbkhjRm1mdEpqdUxVYkR4R0NmRkZPdEdoaVRIMl9n?oc=5",
-        "Date": "Mon, 02 Nov 2026 11:06:07 GMT",
-        "Source": "Businesskorea",
-        "ParsedDate": "2026-11-02 20:06:07"
-      },
-      {
-        "Title": "Shin-Etsu Chemical Begins Raising Silicon Wafer Prices, but Long-Term Contracts May Not Follow Until Late 2027 - XenoSpectrum",
-        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1VcTdsUExQaEFGQXFMZHBGTmRrZTVoQjNjNk5xMnozMVplQXBReXFDYU85ZTlkdS1zQWpNN3NSOURWbDh5UWFiX181T1NTNXJhdW1yaHk4T1hrVTh1dXdlaWhGNW4zcDI2VVBvU1VOaVJYOThw?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:49:30 GMT",
-        "Source": "XenoSpectrum",
-        "ParsedDate": "2026-11-02 15:49:30"
-      },
-      {
-        "Title": "[News] UMC Reportedly Wins Photonic Integrated Circuit Orders; Initial Orders Up to 10K Wafers at 7× CMOS Pricing - TrendForce",
-        "Link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNZVAyMlYydWhMWmpSbklwV3hlSko2QUIyeU5RbGhTNXFIZUVLN0QyT3FSYzktbjhXY0Y2WnFlOGdvWGdKcmgzdU5vb2t1RENIVlBMS2otaVVJM21mcHVSVlZROTFlQmRSOEhpSjZpTVlvandXcDJIQ1JYaXR3dERtd2E3OFJuZ3hfcGN5ZGZXQU5fUDQ3RmZPOV92NnYzYTZWWTVXSDE3Skg4TE5FRG96cTBIOGNqS29RakFaVENURlo5QWF4VWdEVUJjSHV1YUxSb3JCdlFsa2o4QkZkOU5LSkh3X2VOZDJHeWxycGVrX3JnbFhaTDV3?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:02:00 GMT",
-        "Source": "TrendForce",
-        "ParsedDate": "2026-11-02 14:02:00"
-      },
-      {
-        "Title": "삼성전자, 규제 없는 화학물질도 관리한다…내년 평택 적용 - ESG경제",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1NY2w1ZjJXWXdDaEd3dHNCbHh1RUl5NGMyaTNNS09yS2RrcjJWV0dPRUxIQnJZX19ub216cEZkVDRxbzlLd2F5SmVuZnBrejNwOHJDZmZ3V2ZNM0tiUmt5WTZ2T3hRS2ROZTcxcA?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:11:08 GMT",
-        "Source": "ESG경제",
-        "ParsedDate": "2026-11-02 14:11:08"
-      },
-      {
-        "Title": "평택시, '반도체 방류수 PFAS 우려' 삼성전자와 머리 맞댔다…선제 관리 체계 구축 - 경기타임스 e",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fQUUwc1V3VXN0RTJkaHpWYzZ4RWlfaTc3Rmw1UnBWZGpKOWFLeVZwbFBYa25GYWJTQjJWa2d2T2RBb3doeUYwdTlNdWIybXBEWUhhSmV1QVFqdUFHR1JLSUVVWi1uMFBVTGltVw?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:17:26 GMT",
-        "Source": "경기타임스 e",
-        "ParsedDate": "2026-11-02 14:17:26"
-      },
-      {
-        "Title": "최원용 평택시장, 삼성전자 방류수 PFAS 대응…법정 기준 밖 오염물질까지 관리 확대 - 필드뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8wd0JQQl9JRTZIOHpmWGZJX2lfeWQ0RG9hZnRzSUhyUjdERDV3YXQ2VXZwS1RvZWNNN1JpY0NZWjVZSGp0eEM0dlcweVNGN2R4ZC1BUXZmWTg2X0RTaDVpc3RNei1xclJKUVdRbNIBbEFVX3lxTE8wd0JQQl9JRTZIOHpmWGZJX2lfeWQ0RG9hZnRzSUhyUjdERDV3YXQ2VXZwS1RvZWNNN1JpY0NZWjVZSGp0eEM0dlcweVNGN2R4ZC1BUXZmWTg2X0RTaDVpc3RNei1xclJKUVdRbA?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:10:29 GMT",
-        "Source": "필드뉴스",
-        "ParsedDate": "2026-11-02 18:10:29"
-      },
-      {
-        "Title": "방류수 협의 이어온 평택시·삼성전자…이번엔 PFAS 관리 논의 - 뉴스프리존",
-        "Link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5TcXRVa2JJZ0daUkxWWWpQd1VxVzZEcXluNHZ5OWdrbXRsem5iVWVxWXNNcnEyNmZ5SzVCNFZ1VG9QTndINXNPZFhiUVFzV1ZyZ2VXdGU4ZjNnYWFfdUNQNzlCa0cyLWJyNHVmM0JJYWk5NXV2NWo00gF3QVVfeXFMTlNxdFVrYklnR1pSTFZZalB3VXFXNkRxeW40dnk5Z2ttdGx6bmJVZXFZc01ycTI2ZnlLNUI0VnVUb1BOd0g1c09kWGJRUXNXVnJnZVd0ZThmM2dhYV91Q1A3OUJrRzItYnI0dWYzQklhaTk1dXY1ajQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 08:54:33 GMT",
-        "Source": "뉴스프리존",
-        "ParsedDate": "2026-11-02 17:54:33"
-      },
-      {
-        "Title": "평택시-삼성전자, 반도체 방류수 미량오염물질 선제 대응 위해 손잡아 - 더퍼블릭",
-        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1PdHVXbFJwR25OaUR4WUFEejhGZW9XYUh4RncxWUxuMVkwaDBYMnQ0RnRVaXRobnBhZ2pKRzd2a2pMVGhfdmF1WlBfUWx3Mkl0dEg1LVZqTEt2QS1DUUxYTkxQeXdkWnFWdzNlTWNmSdIBb0FVX3lxTE1PdHVXbFJwR25OaUR4WUFEejhGZW9XYUh4RncxWUxuMVkwaDBYMnQ0RnRVaXRobnBhZ2pKRzd2a2pMVGhfdmF1WlBfUWx3Mkl0dEg1LVZqTEt2QS1DUUxYTkxQeXdkWnFWdzNlTWNmSQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:45:38 GMT",
-        "Source": "더퍼블릭",
-        "ParsedDate": "2026-11-02 18:45:38"
-      },
-      {
-        "Title": "평택시, 반도체 방류수 안전관리 강화…삼성전자에 선제 대응 주문 - 메트로신문",
-        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00WG80M1BaWTczWmg1Q2Z4MTVuN1FFbnF4bm5UbEdQWkVPSlA5ZWRsUmhkVm5FTkkzVk1jVm8tTzVER3hwUV92bXRDcmVuYnJ4eE1KdWFyd1BVWWRQTHZWeA?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:15:33 GMT",
-        "Source": "메트로신문",
-        "ParsedDate": "2026-11-02 14:15:33"
-      },
-      {
-        "Title": "최원용 평택시장, 삼성전자와 반도체 방류수 미량오염물질 선제 대응 나서 - 아주경제",
-        "Link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLQ00yQnNJd1hkZ2RmeDM1UE1hMmF0WDNvbGJyeGxJUEc2a3IzRXZQVUVFaWtvMmljeXl4bE5iRXdzU3R2bG9wOS0zYkpRN1U1RFhRYTJxX1LSAVhBVV95cUxQS0NNMkJzSXdYZGdkZngzNVBNYTJhdFgzb2xicnhsSVBHNmtyM0V2UFVFRWlrbzJpY3l5eGxOYkV3c1N0dmxvcDktM2JKUTdVNURYUWEycV9S?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:32:13 GMT",
-        "Source": "아주경제",
-        "ParsedDate": "2026-11-02 14:32:13"
-      },
-      {
-        "Title": "평택시·삼성전자, 반도체 방류수 미량오염물질 관리 강화 - 경기뉴스광장",
-        "Link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE96dmVVUDVtWlZSZEs0aERKWG9BRUFPaGNJLVR4dGh2M2thUm1ZUkliV2EzMURUQVdLQzZnaEpCcGd0QThmcGZYYjJIbkgzMnNiZHJnZlNsUkh2b1VZVXVtQnhn?oc=5",
-        "Date": "Mon, 02 Nov 2026 04:04:59 GMT",
-        "Source": "경기뉴스광장",
-        "ParsedDate": "2026-11-02 13:04:59"
-      },
-      {
-        "Title": "여수시, 반도체용 고순도 화학소재 산업 육성···호남권 클러스터 연계 추진 - 서울파이낸스",
-        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0xcEk4dUR5LWszeHAxY1hlVC0zcTJsYndSdy1VSTNwYm5TR3lIY3V5eWI5V083a3QyVjNodzR1UEJYZGswTE92NGlmaThwUHBIQTh0Y1BRcEU4NUk2NWozdmtTS3hQNlBzMHc?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:23:52 GMT",
-        "Source": "서울파이낸스",
-        "ParsedDate": "2026-11-02 15:23:52"
-      },
-      {
-        "Title": "여수국가산단, 반도체 화학소재 공급망 확대 추진 - 전남인터넷신문",
-        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBBU2wxd0xVZGl1Wk9CbG9RMUR2aXE4Z1JYeDViWm5zQzhZbUkxMmNNVlZZM2IxY3RybFBLYU9ZMHFJbF9TZEVDeWtXVERDbW1teHpFdw?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:00:00 GMT",
-        "Source": "전남인터넷신문",
-        "ParsedDate": "2026-11-02 18:00:00"
-      },
-      {
-        "Title": "여수국가산단, 화학산업 기반 반도체 소부장 공급거점 추진 - 더페어",
-        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16RjZZeUVzdmdKcEFjUlVJMkJrNW9wV2dxQ2daYUNFTktwdXlvaktmVzNTZWxlV19ZeVl0R3RtczdoaWdfYlEyRUtpV290aGt1VDJXVmdhSVhiZ3llRlZhZExFanJHT0ZYSWdwMXd1NXcwZHlE0gF0QVVfeXFMTXpGNll5RXN2Z0pwQWNSVUkyQms1b3BXZ3FDZ1phQ0VOS3B1eW9qS2ZXM1NlbGVXX1l5WXRHdG1zN2hpZ19iUTJFS2lXb3Roa3VUMldWZ2FJWGJneWVGVmFkTEVqckdPRlhJZ3Axd3U1dzBkeUQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:04:29 GMT",
-        "Source": "더페어",
-        "ParsedDate": "2026-11-02 14:04:29"
-      },
-      {
-        "Title": "여수시, 석유화학산업 영역 첨단소재 분야로 넓힌다 - 신아일보",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kUTRkUVpBQkROaUxFODBsTUJ6dTRNd3IyM0tFaTJtVUhMckQ4T0J1dlhrREotb3NMbHpNQVdmVXFqRzhKdUh6Z1hPUmREa0Q4LV9BWG44alJUbnMzNFRhcnlJNFpSQTN1ckJHS1llM3I?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:32:00 GMT",
-        "Source": "신아일보",
-        "ParsedDate": "2026-11-02 15:32:00"
-      },
-      {
-        "Title": "여수국가산단, 화학산업 기반 반도체 소부장 공급거점화 '총력' - 프레시안",
-        "Link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBjTjgxM0otOWFIQWZzbU9PdEZzQ0tjb2NmZEdOb0VTTmUzZFM3ZDdIS0dpQjFOTXBCQVJuaGJIdWhGX19UOVNWenoyQk1zWmdSZ1ZyMG9ha2E0WXRIVzF4MkRFb0NIWG9rRkVV?oc=5",
-        "Date": "Mon, 02 Nov 2026 05:54:16 GMT",
-        "Source": "프레시안",
-        "ParsedDate": "2026-11-02 14:54:16"
-      },
-      {
-        "Title": "전기차 캐즘 넘고 ESS로 확장…2차전지 소재 부품 밸류체인 살아나나 - 핀포인트뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB2dGFFSENtSVJ5OE5nVnMydmNIN1pJSXNUYzh3LURub01IcG9JRC1TY3NxNVpVQlk2T3NXRjE5UWdTbzF0OFp6al9KS3JLY1p4ZFowLXczQTF0Tjl5Rkt6ZTNtUXYxZWttX0RFd2dZUUNRS2xVaF9F0gF3QVVfeXFMUHZ0YUVIQ21JUnk4TmdWczJ2Y0g3WklJc1RjOHctRG5vTUhwb0lELVNjc3E1WlVCWTZPc1dGMTlRZ1NvMXQ4WnpqX0pLcktjWnhkWjAtdzNBMXROOXlGS3plM21RdjFla21fREV3Z1lRQ1FLbFVoX0U?oc=5",
-        "Date": "Mon, 02 Nov 2026 06:44:06 GMT",
-        "Source": "핀포인트뉴스",
-        "ParsedDate": "2026-11-02 15:44:06"
-      },
-      {
-        "Title": "엘앤에프플러스, LFP 원료 공급망 강화... 고려아연, 멸종위기 곤충 복원 외 [시경Today-배터리·소재·정유] - 시장경제신문",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6LTZlbjFQay1SNUxOR0N5dmxWVjIxV2hGZVA2UnN3dmhiTFpIMXBacy1CSDZIVHkxMGtwTFgwb1N1dmNaN3QzS1kzV1BRNzhKYlJoSmZoRXlQSkh0d2p3eHBjdG9UenB2ZHZBODVWUlA?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:35:41 GMT",
-        "Source": "시장경제신문",
-        "ParsedDate": "2026-11-02 16:35:41"
-      },
-      {
-        "Title": "여수산단, 석화 넘어 반도체 소재 공급기지로 영역 확대한다 - 남도일보",
-        "Link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB0YWx1dXljRHB3aE1NSklBZ1ZQVng1M0VPdmNHRVB2YXliRl81U01RU19uZXdnSGZuTGhYOVNnUjBncWpsakJ4Y0RrTHM2bThKZm1JX3ZHVHk3UDY2VElLRzNPQXRzTmRRWElDUVVUVE7SAXBBVV95cUxQdGFsdXV5Y0Rwd2hNTUpJQWdWUFZ4NTNFT3ZjR0VQdmF5YkZfNVNNUVNfbmV3Z0hmbkxoWDlTZ1IwZ3FqbGpCeGNEa0xzNm04SmZtSV92R1R5N1A2NlRJS0czT0F0c05kUVhJQ1FVVFRO?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:28:00 GMT",
-        "Source": "남도일보",
-        "ParsedDate": "2026-11-02 12:28:00"
-      },
-      {
-        "Title": "티이엠씨(425040)눌릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략. - ThinkPool",
-        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5OHBJOWlMYmdVcTlFYVBBTlNvYTRxR0dLQlJERmtfWmQ4TkkwXzhCa3dFS21EZWt6N3RhM1F2UnR6RGJyLThVNm50OWotcjdQUThyVFMxUHU4a19R?oc=5",
-        "Date": "Mon, 02 Nov 2026 12:13:00 GMT",
-        "Source": "ThinkPool",
-        "ParsedDate": "2026-11-02 21:13:00"
-      },
-      {
-        "Title": "여수국가산단 정말화학 기반 반도체 클러스터와 적극 연계한다 - 진일보 | 전남일보",
-        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBqTXFWM3pFWEVDck9DZG9ZTlVxa29Db0M0MjJJcjNmUG9uUERGM2k4eWFZYmd6U2F6WmdLcmZuWXJUWGt0bk1CMTFCRHdleW1EVGVfR2hBdzFOQkpaZExVYXJKc016Y1Y1MThYbS10aw?oc=5",
-        "Date": "Mon, 02 Nov 2026 19:00:00 GMT",
-        "Source": "진일보 | 전남일보",
-        "ParsedDate": "2026-11-03 04:00:00"
-      },
-      {
-        "Title": "여수국가산단, 화학산업 넘어 반도체 소재 공급거점으로 확장 - https://www.didimkorea.net/",
-        "Link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5Fc2VzeEtFOFUzb0xua3ZjRmVYTUlmcC03MFZiSWdZNERpVE0wVE5acG41Q0toNjJRXzllbGhIWFNfY05sYjVIODBiaHlOWFU?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:22:24 GMT",
-        "Source": "https://www.didimkorea.net/",
-        "ParsedDate": "2026-11-02 16:22:24"
-      },
-      {
-        "Title": "여수국가산단, 반도체 소재 공급거점 육성 추진…호남권 클러스터 연계 - 작은뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE44YjRMV2Vhbi1jazZZNU5FWGJpdFBjRGxRVTY3ajlxTEpKLVNsdUhleEFWQW1nUVMxQ0g5VTFoNzN4SEtISVhvNUl2LU5iOUgzRC1RRFZTUU9ZMXhiWHJMa1I4NE9fV1JWeDNMSQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:12:06 GMT",
-        "Source": "작은뉴스",
-        "ParsedDate": "2026-11-02 16:12:06"
-      },
-      {
-        "Title": "여수시, 국가산단 화학산업 반도체 소부장 공급거점 사업영역 확대 - 브레이크뉴스",
-        "Link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE5FMkYxbWFKYWQwXzdFandCVzBaY1NSTmp5QmpOTkI2MU9rSV9TLTJPWW9RaTN3Q1VOS1k3alVUOHVGZw?oc=5",
-        "Date": "Mon, 02 Nov 2026 03:01:00 GMT",
-        "Source": "브레이크뉴스",
-        "ParsedDate": "2026-11-02 12:01:00"
-      },
-      {
-        "Title": "광주 반도체 산업 육성, 여수산단 미래 성장동력으로 연결해야 - 아이뉴스24",
-        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5USERHOW1keDYzY01Kbi1OZzZMQzk3RkF4ZEVHRVpoRkV0MjJDZHRNdFJaUHZrS08yUmViMFlWTkJMUUctSjJLY3JPWQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 09:52:12 GMT",
-        "Source": "아이뉴스24",
-        "ParsedDate": "2026-11-02 18:52:12"
-      },
-      {
-        "Title": "고사 위기 몰린 여수산단, 반도체 소재산업으로 돌파구 찾기 골몰 - 남도방송",
-        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBLbnJ3aS16MW1lMWMydUNUN0s3UnNYc3VqNHdQSjF5NFlLSHo2TVBUb0h2djd5WjV2MU03ZkJYUmZQY01NbEcxTkZFTUdsRUJzUGpkV3hMLUNFVXhJY1kwV3ZJVmpBN1VUWDRDN3BBVdIBb0FVX3lxTFBLbnJ3aS16MW1lMWMydUNUN0s3UnNYc3VqNHdQSjF5NFlLSHo2TVBUb0h2djd5WjV2MU03ZkJYUmZQY01NbEcxTkZFTUdsRUJzUGpkV3hMLUNFVXhJY1kwV3ZJVmpBN1VUWDRDN3BBVQ?oc=5",
-        "Date": "Mon, 02 Nov 2026 07:50:41 GMT",
-        "Source": "남도방송",
-        "ParsedDate": "2026-11-02 16:50:41"
-      }
-    ],
-    "auto_generated": true,
-    "generated_at": "2026-11-03 02:42 UTC"
   }
 ]
