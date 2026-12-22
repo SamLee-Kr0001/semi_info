@@ -217,6 +217,11 @@ div.stButton > button p, button[data-testid="stPopoverButton"] p { color: inheri
 }
 .si-cite:hover { background: var(--accent); color: var(--accent-ink) !important; transform: translateY(-1px); }
 
+/* ── 본문 비교표: 좁은 화면에서는 표만 가로로 스크롤 ── */
+.si-table { overflow-x: auto; margin: 20px 0; }
+.si-table table { border-collapse: collapse; min-width: 720px; width: 100%; font-size: 14px; line-height: 1.5; }
+.si-table th, .si-table td { border: 0; border-bottom: 1px solid {line}; padding: 10px 12px 10px 0; text-align: left; vertical-align: top; }
+.si-table th { color: {text}; font-weight: 600; white-space: nowrap; }
 /* ── 참고 기사 ─────────────────────────────────────────── */
 .si-refs { border-top: 1px solid var(--line); padding-top: 8px; }
 .si-refs summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 17px; font-weight: 600; color: var(--ink); }
@@ -473,7 +478,8 @@ def _with_citations(html, articles):
     return re.sub(r'\s?((?:\[\d+\])+)([.,]?)', repl, html)
 
 def _sections_of(entry):
-    report_html = md.markdown(entry['report'])
+    report_html = md.markdown(entry['report'], extensions=['tables'])
+    report_html = report_html.replace('<table>', "<div class='si-table'><table>").replace('</table>', '</table></div>')
     return split_report_sections(report_html), report_html
 
 # ── 날짜 계산 ──────────────────────────────────────────
