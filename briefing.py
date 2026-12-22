@@ -1,4 +1,4 @@
-"""app.py(수동 생성)와 generate_report.py(자동 생성)가 함께 쓰는 보고서 주제·양식·Gemini 호출."""
+"""app.py와 generate_report.py가 함께 쓰는 보고서 주제·양식·Gemini 호출."""
 
 import logging
 import re
@@ -8,7 +8,7 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-REPORT_TITLE = "반도체 패터닝 기술 브리핑"
+REPORT_TITLE = "패터닝 소재 기술 브리핑"
 LEGACY_REPORT_TITLE = "반도체 소재 브리핑"  # title 필드가 없던 시절의 보고서
 
 DEFAULT_KEYWORDS = ["photoresist", "포토레지스트", "EUV lithography", "High-NA EUV"]
@@ -17,51 +17,61 @@ _API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 _FALLBACK_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 _MAX_MODELS = 6
 
-_PROMPT = """당신은 반도체 패터닝(리소그래피·포토레지스트) 기술 수석 애널리스트입니다.
-아래 뉴스만 근거로, 패터닝 공정·소재 엔지니어와 기술 임원이 읽을 [{title}]을 작성하세요.
+_PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소재를 연구하는 수석 화학자이자 기술 애널리스트입니다.
+아래 논문·전문지·뉴스만 근거로, 소재 연구원과 기술 임원이 읽을 [{title}]을 작성하세요.
 
-[관점] 모든 내용을 "패터닝 기술에 무엇이 달라지는가"로 해석합니다.
-- 다룰 것: 노광(EUV·High-NA EUV·ArF·KrF), 멀티패터닝, 나노임프린트·DSA 등 대안 기술, 포토레지스트(CAR·금속산화물·건식), PAG·하부막·하드마스크, 현상·식각 전사, 마스크·펠리클, 해상도·감도·LER·결함.
-- 다루지 않을 것: 일반 공급망·통상 정책·지자체 행사·주가·실적·인사. 패터닝 기술의 개발이나 양산 적용에 직접 영향을 주는 경우에만 그 영향 중심으로 한 문장 언급.
-- 키워드만 겹치는 무관한 기사(ETF·옵션 시세, 스포츠, 광고성 글 등)는 무시하고 인용하지 않습니다.
+[관점] "패터닝 소재에 어떤 새 기술이 나왔고, 기술이 어디로 가고 있는가"에 답합니다.
+- 다룰 것: 포토레지스트(CAR·금속산화물·건식·분자/하이브리드), PAG·수지·첨가제, 하부막·하드마스크, 현상·린스, DSA·선택적 증착(ASD), 나노임프린트 레지스트, 펠리클·마스크 소재. 화학 구조, 반응 메커니즘, 공정 조건, 해상도·감도·LER·식각 내성.
+- 논문과 전문지의 기술 내용을 중심에 두고, 뉴스는 산업 적용을 보여주는 근거로 씁니다.
+- 다루지 않을 것: 주가·실적·시장 규모 전망·인사·행사·통상 정책. 키워드만 겹치는 무관한 자료(바이오용 소프트 리소그래피, 천문 EUV, ETF 등)는 무시하고 인용하지 않습니다.
+
+[근거와 해설의 구분 - 가장 중요]
+- 자료 번호는 그 자료의 제목이나 초록에 실제로 적힌 내용에만 답니다.
+- 수치·조성·성능은 초록에 적힌 값만 씁니다. 제목만 있는 자료에서 메커니즘이나 성능을 추정하지 않습니다.
+- 자료에 없는 배경 설명이나 전망("~할 것으로 보인다" 포함)은 "해설:"로 시작하는 별도 문장으로 쓰고 번호를 달지 않습니다. 꼭 필요한 곳에만 짧게 씁니다.
 
 [절대 금지]
-- "오늘날 반도체 산업은", "최근 반도체 업계는", "글로벌 반도체 시장은", "급변하는 가운데"처럼 산업 전체를 막연히 요약하는 상투적 문장. 모든 섹션의 모든 문장에 적용되며, 문장은 구체적 기업명·기술명·숫자·사건으로 시작합니다.
-- 기사 제목 나열이나 번역. 뉴스에 없는 수치·사양·일정의 추측.
+- "오늘날 반도체 산업은", "최근 반도체 업계는", "급변하는 가운데"처럼 막연히 상황을 요약하는 상투적 문장. 모든 섹션에 적용되며, 문장은 구체적 물질명·기술명·기관명·숫자로 시작합니다.
+- 제목 나열이나 번역, 섹션 간 같은 내용 반복.
 
 [작성 원칙]
 1) 두괄식: 각 섹션 첫 문장에 결론, 이어서 근거.
-2) 기술 용어는 정확하게, 문장은 간결하게.
-3) 모든 주장에 뉴스 번호를 인용하되 반드시 [1][2]처럼 번호마다 대괄호를 따로 씁니다. [1, 2] 형식 금지.
-4) 해당하는 뉴스가 없는 섹션은 지어내지 말고 "관련 신규 보도 없음." 한 줄만 씁니다.
+2) 화학·공정 용어는 정확하게, 문장은 간결하게. 첫 등장하는 약어는 풀어 씁니다. 배수 표현은 숫자로 옮깁니다(two orders of magnitude → 약 100배).
+3) 인용은 반드시 [1][2]처럼 번호마다 대괄호를 따로 씁니다. [1, 2] 형식 금지.
+4) 해당하는 자료가 없는 섹션은 지어내지 말고 "관련 신규 자료 없음." 한 줄만 씁니다.
 
-[뉴스 데이터]
-{news}
+[자료]
+{sources}
 
-[보고서 양식 - Markdown. 아래 다섯 개의 ## 제목을 순서와 표기 그대로 사용하고, 제목 앞뒤에 다른 글을 쓰지 않습니다]
+[보고서 양식 - Markdown. 아래 여섯 개의 ## 제목을 순서와 표기 그대로 사용하고, 제목 앞뒤에 다른 글을 쓰지 않습니다]
 ## 핵심 요약
-패터닝 기술 관점에서 가장 중요한 판단 3~4문장. 목록 없이 한 문단.
+가장 중요한 기술 변화 3~4문장. 목록 없이 한 문단.
 
-## 노광 기술
-노광 장비·광원·멀티패터닝·대안 기술의 변화. 이슈가 둘 이상이면 ### 소제목으로 구분.
+## 새로운 기술
+새로 보고된 소재·합성·공정 기술 3~5가지. 기술마다 ### 소제목을 두고 무엇을 만들었는지, 작동 원리, 보고된 성능, 남은 한계나 개발 단계를 자료에 있는 범위에서 서술.
 
-## 포토레지스트·패터닝 소재
-레지스트와 주변 소재(PAG·하부막·하드마스크·현상액·마스크·펠리클)의 변화. 이슈가 둘 이상이면 ### 소제목으로 구분.
+## 포토레지스트 트렌드
+여러 자료를 묶어 CAR·금속산화물·건식 등 레지스트 기술이 향하는 방향을 서술.
 
-## 공정 적용과 양산
-노드·제품별 적용 현황, 해상도·감도·결함·수율 과제, 식각 전사 등 공정 통합 이슈.
+## 주변 패터닝 소재 트렌드
+하부막·하드마스크·현상액·DSA·ASD·펠리클 등 레지스트 외 소재의 방향을 서술.
+
+## 산업 적용
+소재·장비·칩 기업의 개발, 평가, 양산 적용 소식.
 
 ## 기술 시사점
-패터닝 로드맵에 주는 의미와 앞으로 확인할 관전 포인트.
+연구개발 관점에서 주목할 점과 앞으로 확인할 관전 포인트.
 """
 
 
-def build_prompt(news_data):
-    news = "\n".join(
-        f"[{i}] {re.sub(r'<[^>]+>', '', item['Title'])} (출처: {item['Source']})"
-        for i, item in enumerate(news_data, start=1)
-    )
-    return _PROMPT.format(title=REPORT_TITLE, news=news)
+def _source_line(i, item):
+    line = f"[{i}] ({item['Type']}, {item['Source']}, {item['Date']}) {item['Title']}"
+    return f"{line}\n    초록: {item['Abstract']}" if item.get("Abstract") else line
+
+
+def build_prompt(items):
+    sources = "\n".join(_source_line(i, item) for i, item in enumerate(items, start=1))
+    return _PROMPT.format(title=REPORT_TITLE, sources=sources)
 
 
 def rank_models(names):
@@ -107,10 +117,10 @@ def _extract_report(payload):
     return text[start:], None
 
 
-def generate_report(api_key, news_data):
-    """패터닝 브리핑 Markdown을 생성한다. 모든 모델이 실패하면 RuntimeError."""
+def generate_report(api_key, items):
+    """패터닝 소재 브리핑 Markdown을 생성한다. 모든 모델이 실패하면 RuntimeError."""
     headers = {"x-goog-api-key": api_key}
-    contents = [{"parts": [{"text": build_prompt(news_data)}]}]
+    contents = [{"parts": [{"text": build_prompt(items)}]}]
     last_error = "응답 없음"
 
     for model in _candidate_models(headers):

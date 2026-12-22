@@ -1,8 +1,8 @@
 """
 generate_report.py
 ──────────────────
-GitHub Actions에서 매일 06:00 KST (21:00 UTC)에 실행되는 독립 스크립트.
-Streamlit / session_state 완전 미사용.
+GitHub Actions의 "Run workflow"로 직접 실행하는 스크립트. 정기 자동 실행은 없다.
+오늘 보고서가 이미 있으면 새로 만든 것으로 교체한다. DRY_RUN=true면 저장하지 않고 로그에만 출력한다.
 
 필요한 GitHub Secrets:
   GEMINI_API_KEY  - Gemini API 키
@@ -14,20 +14,16 @@ Streamlit / session_state 완전 미사용.
 """
 
 import base64
-import concurrent.futures
 import json
 import logging
 import os
 import sys
 from datetime import datetime, timedelta, timezone
-from urllib.parse import quote
 
-import requests
-import urllib3
-from bs4 import BeautifulSoup
 from github import Github
 
 from briefing import DEFAULT_KEYWORDS, REPORT_TITLE, generate_report
+from sources import collect_sources, without_abstracts
 
 # ── 로깅 ────────────────────────────────────────────────────
 logging.basicConfig(
@@ -37,20 +33,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-
 # ── 상수 ────────────────────────────────────────────────────
 KEYWORD_FILE  = "keywords.json"
 HISTORY_FILE  = "daily_history.json"
 MAX_HISTORY   = 30          # 아카이브 최대 보관 수
-NEWS_LIMIT    = 160         # 기사 제목 160건도 입력 토큰 2만 개 안팎 수준 → Gemini 컨텍스트 윈도우에 여유 있음.
-NEWS_DAYS     = 2           # 수집 기간 (일)
-NEWS_WINDOW_H = 24          # 수집 시간 윈도우 (시간): 전날 06:00 ~ 당일 06:00
 
 # ── 환경변수 로드 ────────────────────────────────────────────
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GITHUB_TOKEN   = os.environ.get("GITHUB_TOKEN", "")
 REPO_NAME      = os.environ.get("REPO_NAME", "")
+DRY_RUN        = os.environ.get("DRY_RUN", "").lower() == "true"
 
 def _require_env():
     missing = [k for k, v in {
@@ -123,118 +115,7 @@ def load_keywords() -> list[str]:
 
 
 # ════════════════════════════════════════════════════════════
-# 3. 뉴스 수집
-# ════════════════════════════════════════════════════════════
-# [수정] 국내(ko/KR) 에디션만 조회하면 해외 소식이 거의 잡히지 않아 글로벌 에디션(en-US/US)을
-# 함께 조회해 기사 소스 범위를 넓힌다.
-_NEWS_EDITIONS = ["hl=ko&gl=KR&ceid=KR:ko", "hl=en-US&gl=US&ceid=US:en"]
-
-def _fetch_one_edition(kw: str, edition_params: str, per_kw: int, start_dt: datetime, end_dt: datetime) -> tuple[list[dict], list[dict]]:
-    url = (
-        f"https://news.google.com/rss/search?"
-        f"q={quote(kw)}+when:{NEWS_DAYS}d&{edition_params}"
-    )
-    filtered: list[dict] = []
-    raw: list[dict] = []
-    try:
-        res = requests.get(url, timeout=8, verify=False)
-        res.raise_for_status()
-        soup = BeautifulSoup(res.content, "xml")
-        for item in soup.find_all("item"):
-            title = item.title.text.strip() if item.title else ""
-            if not title:
-                continue
-            link  = item.link.text.strip()  if item.link  else ""
-            src   = item.source.text.strip() if item.source else "Google News"
-            date_raw = item.pubDate.text if item.pubDate else ""
-            parsed_date_str = None
-
-            # 시간 필터
-            is_valid = True
-            try:
-                pub_dt = datetime.strptime(date_raw, "%a, %d %b %Y %H:%M:%S %Z")
-                pub_dt_kst = pub_dt + timedelta(hours=9)
-                parsed_date_str = pub_dt_kst.strftime("%Y-%m-%d %H:%M:%S")
-                if not (start_dt <= pub_dt_kst <= end_dt):
-                    is_valid = False
-            except Exception:
-                pass  # 파싱 실패 시 포함
-
-            entry = {
-                "Title": title, "Link": link, "Date": date_raw,
-                "Source": src, "ParsedDate": parsed_date_str,
-            }
-            if len(raw) < per_kw:
-                raw.append(entry)
-            if is_valid and len(filtered) < per_kw:
-                filtered.append(entry)
-            if len(filtered) >= per_kw and len(raw) >= per_kw:
-                break
-    except Exception as e:
-        logger.warning(f"뉴스 수집 오류 [kw={kw}]: {e}")
-    return filtered, raw
-
-
-def _fetch_keyword_news(kw: str, per_kw: int, start_dt: datetime, end_dt: datetime) -> tuple[list[dict], list[dict]]:
-    """단일 키워드를 국내/글로벌 두 에디션에서 조회하여 (시간필터 통과 목록, 원본 전체 목록)을 함께 반환.
-    폴백 시 재크롤링 없이 이 원본 목록을 그대로 재사용한다."""
-    filtered: list[dict] = []
-    raw: list[dict] = []
-    for edition_params in _NEWS_EDITIONS:
-        f, r = _fetch_one_edition(kw, edition_params, per_kw, start_dt, end_dt)
-        filtered.extend(f)
-        raw.extend(r)
-    return filtered, raw
-
-
-def _dedupe(items: list[dict]) -> list[dict]:
-    seen, unique = set(), []
-    for item in items:
-        if item["Title"] not in seen:
-            seen.add(item["Title"])
-            unique.append(item)
-    return unique
-
-
-def fetch_news(keywords: list[str], target_date_str: str) -> list[dict]:
-    """
-    target_date 전날 06:00 KST ~ target_date 06:00 KST 범위 뉴스 수집.
-    범위 내 뉴스가 없으면 이미 수집해 둔 전체 뉴스로 폴백(재크롤링 없음).
-    키워드별 요청은 병렬로 실행해 크롤링 시간을 단축한다.
-    """
-    target_date = datetime.strptime(target_date_str, "%Y-%m-%d")
-    end_dt   = target_date.replace(hour=6, minute=0, second=0)
-    start_dt = end_dt - timedelta(hours=NEWS_WINDOW_H)
-
-    logger.info(f"뉴스 수집 범위: {start_dt} ~ {end_dt} KST")
-
-    # [수정] 키워드가 많을 때(예: 20개 이상) NEWS_LIMIT // 키워드수가 바닥값(3)에 걸려
-    # NEWS_LIMIT을 올려도 실제 수집량이 늘지 않는 문제가 있어 바닥값을 8로 상향.
-    per_kw = max(8, NEWS_LIMIT // max(len(keywords), 1))
-    filtered_all: list[dict] = []
-    raw_all: list[dict] = []
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(keywords))) as executor:
-        futures = [executor.submit(_fetch_keyword_news, kw, per_kw, start_dt, end_dt) for kw in keywords]
-        for future in concurrent.futures.as_completed(futures):
-            filtered, raw = future.result()
-            filtered_all.extend(filtered)
-            raw_all.extend(raw)
-
-    unique_filtered = _dedupe(filtered_all)
-    if len(unique_filtered) < 5:
-        logger.warning(f"시간 필터 결과 {len(unique_filtered)}건 → 폴백: 이미 수집된 전체 뉴스 재사용")
-        result_pool = _dedupe(raw_all)
-    else:
-        result_pool = unique_filtered
-
-    result = result_pool[:NEWS_LIMIT]
-    logger.info(f"뉴스 수집 완료: {len(result)}건")
-    return result
-
-
-# ════════════════════════════════════════════════════════════
-# 4. 히스토리 저장
+# 3. 히스토리 저장
 # ════════════════════════════════════════════════════════════
 def save_report(date_str: str, report_text: str, articles: list[dict]):
     history = _read_json_from_github(HISTORY_FILE, [])
@@ -245,8 +126,7 @@ def save_report(date_str: str, report_text: str, articles: list[dict]):
         "date":           date_str,
         "title":          REPORT_TITLE,
         "report":         report_text,
-        "articles":       articles,
-        "auto_generated": True,
+        "articles":       without_abstracts(articles),
         "generated_at":   datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     })
 
@@ -258,7 +138,7 @@ def save_report(date_str: str, report_text: str, articles: list[dict]):
 
 
 # ════════════════════════════════════════════════════════════
-# 5. 메인
+# 4. 메인
 # ════════════════════════════════════════════════════════════
 def main():
     logger.info("=" * 60)
@@ -267,33 +147,26 @@ def main():
 
     _require_env()
 
-    # 실행 시각 기준 KST 날짜 (06:00 이후이면 당일, 이전이면 전날)
-    now_kst = datetime.now(timezone.utc) + timedelta(hours=9)
-    if now_kst.hour < 6:
-        target_date = (now_kst - timedelta(days=1)).date()
-    else:
-        target_date = now_kst.date()
-    target_date_str = target_date.strftime("%Y-%m-%d")
-
+    target_date_str = (datetime.now(timezone.utc) + timedelta(hours=9)).strftime("%Y-%m-%d")
     logger.info(f"대상 날짜: {target_date_str}")
-
-    # 이미 오늘 리포트가 있으면 스킵 (중복 실행 방지)
-    history = _read_json_from_github(HISTORY_FILE, [])
-    if any(h.get("date") == target_date_str for h in history):
-        logger.info(f"{target_date_str} 리포트 이미 존재 → 스킵")
-        return
 
     # 키워드 로드
     keywords = load_keywords()
 
-    # 뉴스 수집
-    articles = fetch_news(keywords, target_date_str)
+    # 자료 수집
+    articles = collect_sources(keywords)
     if not articles:
-        logger.error("수집된 뉴스 없음 → 종료")
+        logger.error("수집된 자료 없음 → 종료")
         sys.exit(1)
 
     # AI 리포트 생성
     report_text = generate_report(GEMINI_API_KEY, articles)
+
+    if DRY_RUN:
+        for i, a in enumerate(articles, start=1):
+            print(f"{i} {a['Type']} | {a['Source']} | {a['Date']} | 초록 {len(a.get('Abstract', ''))}자 | {a['Title']}")
+        print(report_text)
+        return
 
     # 저장
     save_report(target_date_str, report_text, articles)

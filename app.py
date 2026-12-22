@@ -1,20 +1,17 @@
 import streamlit as st
-import pandas as pd
 import base64
 import markdown as md
-import requests
-import urllib3
-from urllib.parse import quote, urlparse
+from urllib.parse import urlparse
 from bs4 import BeautifulSoup
-from datetime import datetime, timedelta, time as dt_time, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import os
 import re
 import logging
 from github import Github
-import concurrent.futures
 
 from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, generate_report
+from sources import PAPER, collect_sources, without_abstracts
 
 # ==========================================
 # 로깅 설정
@@ -22,19 +19,16 @@ from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, genera
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-# SSL 경고 무시 (Google News RSS 수집 전용)
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # ==========================================
 # 0. 페이지 설정
 # ==========================================
-st.set_page_config(layout="wide", page_title="Semi Insight · 패터닝 기술", page_icon="◆")
+st.set_page_config(layout="wide", page_title="Semi Insight · 패터닝 소재", page_icon="◆")
 
 DAILY_REPORT = "Daily Report"
 KEYWORD_FILE = 'keywords.json'
 HISTORY_FILE = 'daily_history.json'
 MAX_HISTORY = 30   # 아카이브 최대 보관 수 (generate_report.py와 동일하게 유지)
-NEWS_LIMIT = 160   # 기사 제목 160건도 입력 토큰 2만 개 안팎 수준 → Gemini 컨텍스트 윈도우에 여유 있음.
 
 # [수정] api_key 전역 기본값 선언 → NameError 방지
 api_key = ""
@@ -376,122 +370,10 @@ def save_daily_history(new_report_data):
             json.dump(current_history, f, ensure_ascii=False, indent=4, default=str)
     except Exception as e:
         logger.warning(f"Local history save error: {e}")
-    sync_to_github(HISTORY_FILE, current_history)
+    st.session_state.history_sync_failed = not sync_to_github(HISTORY_FILE, current_history)
 
 # ==========================================
-# 2. 뉴스 수집
-# ==========================================
-# [수정] 국내(ko/KR) 에디션만 조회하면 해외 소식이 거의 잡히지 않아 글로벌 에디션(en-US/US)을
-# 함께 조회해 기사 소스 범위를 넓힌다. 두 에디션은 동시에 요청해 지연 시간을 늘리지 않는다.
-_NEWS_EDITIONS = [
-    ("hl=ko&gl=KR&ceid=KR:ko", "domestic"),
-    ("hl=en-US&gl=US&ceid=US:en", "global"),
-]
-
-def _fetch_one_edition(kw, edition_params, per_kw_limit, days, strict_time, start_dt, end_dt):
-    url = (
-        f"https://news.google.com/rss/search?"
-        f"q={quote(kw)}+when:{days}d&{edition_params}"
-    )
-    filtered, raw = [], []
-    try:
-        res = requests.get(url, timeout=5, verify=False)
-        res.raise_for_status()
-        soup = BeautifulSoup(res.content, 'xml')
-        for item in soup.find_all('item'):
-            title = item.title.text if item.title else ""
-            if not title:
-                continue
-            link = item.link.text if item.link else ""
-            date_raw = item.pubDate.text if item.pubDate else ""
-            src = item.source.text if item.source else "Google News"
-
-            is_valid = True
-            pub_date_str_val = None
-            if strict_time and start_dt and end_dt:
-                try:
-                    pub_date = datetime.strptime(date_raw, "%a, %d %b %Y %H:%M:%S %Z")
-                    pub_date_kst = pub_date + timedelta(hours=9)
-                    pub_date_str_val = pub_date_kst.strftime("%Y-%m-%d %H:%M:%S")
-                    if not (start_dt <= pub_date_kst <= end_dt):
-                        is_valid = False
-                except Exception:
-                    is_valid = True  # 날짜 파싱 실패 시 포함
-
-            entry = {'Title': title, 'Link': link, 'Date': date_raw, 'Source': src, 'ParsedDate': pub_date_str_val}
-            if len(raw) < per_kw_limit:
-                raw.append(entry)
-            if is_valid and len(filtered) < per_kw_limit:
-                filtered.append(entry)
-            if len(filtered) >= per_kw_limit and len(raw) >= per_kw_limit:
-                break
-    except Exception as e:
-        logger.warning(f"News fetch error [kw={kw}]: {e}")
-    return filtered, raw
-
-def _fetch_keyword_news(kw, per_kw_limit, days, strict_time, start_dt, end_dt):
-    """단일 키워드를 국내/글로벌 두 에디션에서 조회하여 (시간필터 통과 목록, 원본 전체 목록)을 함께 반환.
-    시간필터 결과가 부족할 때 재크롤링 없이 원본 목록을 그대로 폴백에 사용한다."""
-    filtered, raw = [], []
-    for edition_params, _ in _NEWS_EDITIONS:
-        f, r = _fetch_one_edition(kw, edition_params, per_kw_limit, days, strict_time, start_dt, end_dt)
-        filtered.extend(f)
-        raw.extend(r)
-    return filtered, raw
-
-
-def fetch_news(keywords, days=1, limit=NEWS_LIMIT, strict_time=False, start_dt=None, end_dt=None):
-    """
-    [수정] strict_time 조건 분리:
-    - strict_time=True  → 전달받은 start_dt/end_dt 사용, 결과 부족 시 이미 수집한 뉴스로 자동 폴백(재크롤링 없음)
-    - strict_time=False → 현재 시각 기준 기본 window 계산
-    키워드별 요청은 병렬로 실행해 수집 시간을 단축한다.
-    """
-    if not strict_time:
-        # strict_time=False 일 때만 기본 window 계산 (전달 인자 무시하지 않음)
-        now_kst = datetime.now(timezone.utc) + timedelta(hours=9)
-        end_dt = datetime(now_kst.year, now_kst.month, now_kst.day, 6, 0, 0)
-        if now_kst.hour < 6:
-            end_dt -= timedelta(days=1)
-        start_dt = end_dt - timedelta(hours=24)
-
-    # [수정] per_kw_limit: 전체 limit을 키워드 수로 동적 배분.
-    # 키워드가 많을 때(예: 20개 이상) limit // 키워드수가 바닥값(3)에 걸려 NEWS_LIMIT을
-    # 올려도 실제 수집량이 늘지 않는 문제가 있어 바닥값을 8로 상향.
-    per_kw_limit = max(8, limit // max(len(keywords), 1))
-
-    filtered_all, raw_all = [], []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(keywords))) as executor:
-        futures = [
-            executor.submit(_fetch_keyword_news, kw, per_kw_limit, days, strict_time, start_dt, end_dt)
-            for kw in keywords
-        ]
-        for future in concurrent.futures.as_completed(futures):
-            filtered, raw = future.result()
-            filtered_all.extend(filtered)
-            raw_all.extend(raw)
-
-    def _to_df(items, sort_by_date):
-        d = pd.DataFrame(items)
-        if not d.empty:
-            d = d.drop_duplicates(subset=['Title'])
-            if sort_by_date:
-                d['TempDate'] = pd.to_datetime(d['ParsedDate'], errors='coerce')
-                d = d.sort_values(by='TempDate', ascending=False)
-                d = d.drop(columns=['TempDate'])
-        return d
-
-    df = _to_df(filtered_all, sort_by_date=strict_time)
-    if strict_time and len(df) < 5:
-        logger.warning(f"시간 필터 결과 {len(df)}건 → 폴백: 이미 수집된 뉴스 재사용")
-        df = _to_df(raw_all, sort_by_date=False)
-
-    if df.empty:
-        return []
-    return df.head(limit).to_dict('records')
-
-# ==========================================
-# 3. 리포트 본문 처리
+# 2. 리포트 본문 처리
 # ==========================================
 def sanitize_url(url_str):
     """[추가] URL scheme 검증 → XSS 방지"""
@@ -521,11 +403,11 @@ def split_report_sections(report_html):
     return sections
 
 # ==========================================
-# 4. 키워드 관리 UI
+# 3. 키워드 관리 UI
 # ==========================================
 def render_keyword_manager():
     if st.session_state.get("keyword_sync_failed"):
-        st.warning("키워드가 GitHub에 저장되지 않아 자동 브리핑에는 반영되지 않습니다. "
+        st.warning("키워드가 GitHub에 저장되지 않아 앱이 재시작되면 사라집니다. "
                    "Streamlit secrets의 GITHUB_TOKEN 만료 여부와 REPO_NAME을 확인해주세요.")
     c1, c2 = st.columns([3, 1])
 
@@ -553,7 +435,7 @@ def render_keyword_manager():
                 st.rerun()
 
 # ==========================================
-# 5. 메인 앱 UI
+# 4. 메인 앱 UI
 # ==========================================
 # [수정] 구버전 Streamlit 호환 폴리필: st.popover가 없으면 st.expander로 대체
 if not hasattr(st, "popover"):
@@ -596,10 +478,7 @@ def _sections_of(entry):
 
 # ── 날짜 계산 ──────────────────────────────────────────
 now_kst = datetime.now(timezone.utc) + timedelta(hours=9)
-if now_kst.hour < 6:
-    target_date = (now_kst - timedelta(days=1)).date()
-else:
-    target_date = now_kst.date()
+target_date = now_kst.date()
 target_date_str = target_date.strftime('%Y-%m-%d')
 
 history = st.session_state.daily_history
@@ -618,7 +497,7 @@ top_l, top_kw, top_key, top_mode = st.columns([6, 1.5, 1.5, 1.3], vertical_align
 with top_l:
     st.markdown(
         "<div class='si-brand'><span class='si-mark' aria-hidden='true'><i></i><i></i><i></i><i></i></span>"
-        "<span class='si-name'>Semi Insight <span>· 패터닝 기술 브리핑</span></span></div>",
+        f"<span class='si-name'>Semi Insight <span>· {REPORT_TITLE}</span></span></div>",
         unsafe_allow_html=True
     )
 with top_kw:
@@ -660,11 +539,9 @@ if view_entry:
         f"<i style='width:{max(6, round(cnt / top_max * 100))}%'></i><s>{cnt}</s></div>"
         for name, cnt in top
     )
-    when = "오늘 아침" if is_today_view else _ko_date(v_date)
-    issued = view_entry.get('generated_at', '')
+    when = "오늘" if is_today_view else _ko_date(v_date)
     kicker_state = "" if is_today_view else " is-idle"
-    kicker_text = (f"{v_date.isoformat()} · 06:00 KST 발행" + (" · 자동" if view_entry.get('auto_generated') else "")
-                   if is_today_view else f"{v_date.isoformat()} · 지난 브리핑")
+    kicker_text = f"{v_date.isoformat()} · " + ("오늘 브리핑" if is_today_view else "지난 브리핑")
     st.markdown(
         "<section class='si-hero'>"
         "<div>"
@@ -675,64 +552,59 @@ if view_entry:
         "<aside class='si-panel' aria-label='이번 브리핑 수치'>"
         f"<div class='si-panel-head'><span>{_ko_date(v_date)}</span><span>{len(rest)}개 장</span></div>"
         "<div class='si-stats'>"
-        f"<div class='si-stat'><b>{len(articles)}</b><span>읽은 기사</span></div>"
-        f"<div class='si-stat'><b>{len(sources)}</b><span>언론사</span></div>"
+        f"<div class='si-stat'><b>{len(articles)}</b><span>읽은 자료</span></div>"
+        f"<div class='si-stat'><b>{sum(a.get('Type') == PAPER for a in articles)}</b><span>학술 논문</span></div>"
         f"<div class='si-stat'><b>{n_keywords}</b><span>수집 키워드</span></div>"
         "</div>"
-        "<div class='si-src-title'>많이 인용된 언론사</div>"
+        "<div class='si-src-title'>자료가 많은 출처</div>"
         f"{src_rows}"
         "</aside>"
         "</section>",
         unsafe_allow_html=True
     )
 else:
-    next_run_dt = target_date if now_kst.hour < 6 else (target_date + timedelta(days=1))
     st.markdown(
         "<section class='si-hero'>"
         "<div>"
-        f"<div class='si-kicker'><span class='si-dot is-idle'></span>{target_date_str} · 아직 발행 전</div>"
+        f"<div class='si-kicker'><span class='si-dot is-idle'></span>{target_date_str} · 아직 만들기 전</div>"
         f"<h1 class='si-h1'>오늘의 {REPORT_TITLE}. <span class='si-q'>아직 만들어지지 않았습니다.</span></h1>"
-        f"<p class='si-lead-empty'>매일 06:00 KST에 자동으로 발행됩니다. 다음 자동 발행은 {next_run_dt} 06:00 KST입니다. "
-        "지금 바로 만들려면 Gemini API Key를 넣고 아래 버튼을 누르세요.</p>"
+        "<p class='si-lead-empty'>학술 논문, 전문지, 뉴스를 모아 패터닝 소재의 새로운 기술과 트렌드를 정리합니다. "
+        "아래 버튼을 누르면 만들어지며, 몇 분 걸릴 수 있습니다.</p>"
         "</div><div></div></section>",
         unsafe_allow_html=True
     )
 
 # ── 리포트 생성 액션 ───────────────────────────────────
-def _run_generation(strict):
+def _run_generation():
     status_box = st.status("브리핑을 만드는 중...", expanded=True)
-    daily_kws = st.session_state.keywords[DAILY_REPORT]
-    status_box.write(f"뉴스 수집 중 (최대 {NEWS_LIMIT}건)...")
-    if strict:
-        end_dt   = datetime.combine(target_date, dt_time(6, 0))
-        start_dt = end_dt - timedelta(hours=24)
-        # fetch_news 내부에서 시간필터 결과가 부족하면 재크롤링 없이 자동 폴백 처리
-        news_items = fetch_news(daily_kws, days=2, limit=NEWS_LIMIT,
-                                strict_time=True, start_dt=start_dt, end_dt=end_dt)
-    else:
-        news_items = fetch_news(daily_kws, days=2, limit=NEWS_LIMIT, strict_time=False)
-    if not news_items:
-        status_box.update(label="수집된 뉴스가 없습니다.", state="error")
+    status_box.write("논문·전문지·뉴스 수집 중...")
+    items = collect_sources(st.session_state.keywords[DAILY_REPORT])
+    if not items:
+        status_box.update(label="수집된 자료가 없습니다.", state="error")
         return
-    status_box.write(f"AI 분석 중... ({len(news_items)}건)")
+    status_box.write(f"AI 분석 중... ({len(items)}건)")
     try:
-        report = generate_report(api_key, news_items)
+        report = generate_report(api_key, items)
     except RuntimeError as e:
         status_box.update(label="AI 분석 실패", state="error")
         st.error(str(e))
     else:
-        save_data = {'date': target_date_str, 'title': REPORT_TITLE, 'report': report, 'articles': news_items}
+        save_data = {'date': target_date_str, 'title': REPORT_TITLE, 'report': report,
+                     'articles': without_abstracts(items)}
         status_box.write("GitHub에 저장 중...")
         save_daily_history(save_data)
         status_box.update(label="완료", state="complete")
         st.session_state.view_date = target_date_str
         st.rerun()
 
+if st.session_state.get("history_sync_failed"):
+    st.warning("브리핑이 GitHub에 저장되지 않아 앱이 재시작되면 사라집니다. "
+               "Streamlit secrets의 GITHUB_TOKEN 만료 여부와 REPO_NAME을 확인해주세요.")
 if not today_report:
     if not api_key:
         st.info("브리핑을 만들려면 오른쪽 위 API Key에 Gemini API Key를 먼저 넣어주세요.")
     if st.button("오늘 브리핑 만들기", type="primary", disabled=not bool(api_key)):
-        _run_generation(strict=True)
+        _run_generation()
 
 # ── 본문: 나머지 장(章) ─────────────────────────────────
 if view_entry:
@@ -751,7 +623,7 @@ if view_entry:
     with h_r2:
         if today_report and is_today_view:
             if st.button("브리핑 다시 만들기", use_container_width=True, disabled=not bool(api_key)):
-                _run_generation(strict=False)
+                _run_generation()
         elif not is_today_view:
             if st.button("오늘 브리핑으로", use_container_width=True, key="back_today"):
                 st.session_state.view_date = target_date_str
@@ -777,11 +649,11 @@ if view_entry:
     refs_html = "".join(
         f"<a class='si-ref' href='{sanitize_url(a.get('Link', '#'))}' target='_blank' rel='noopener'>"
         f"<b>{n:02d}</b><div><span>{_esc(re.sub(r'<[^>]+>', '', a.get('Title', '')))}</span>"
-        f"<em>{_esc(re.sub(r'<[^>]+>', '', a.get('Source', '')))}</em></div></a>"
+        f"<em>{_esc(' · '.join(filter(None, [a.get('Type'), re.sub(r'<[^>]+>', '', a.get('Source', ''))])))}</em></div></a>"
         for n, a in enumerate(articles, start=1)
     )
     st.markdown(
-        f"<details class='si-refs'><summary>참고 기사 {len(articles)}건</summary>"
+        f"<details class='si-refs'><summary>참고 자료 {len(articles)}건</summary>"
         f"<div class='si-ref-grid'>{refs_html}</div></details>",
         unsafe_allow_html=True
     )
@@ -813,7 +685,7 @@ if history:
                         st.rerun()
 
 st.markdown(
-    "<footer class='si-foot'><div>Semi Insight · Google News 기사를 Gemini로 요약한 사내용 브리핑입니다. 원문은 각 언론사에 있습니다.</div>"
+    "<footer class='si-foot'><div>Semi Insight · 논문·전문지·뉴스를 Gemini로 요약한 사내용 브리핑입니다. 정확한 내용은 원문을 확인하세요.</div>"
     f"<span>{now_kst.strftime('%Y-%m-%d %H:%M')} KST</span></footer>",
     unsafe_allow_html=True
 )
