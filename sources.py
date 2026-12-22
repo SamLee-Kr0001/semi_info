@@ -76,7 +76,7 @@ def _dedupe(items):
     return unique
 
 
-def _google_news(query, days, edition, kind, keyword=None):
+def _google_news(query, days, edition, kind, seen, keyword=None):
     for wait in (2, 5, 0):
         res = requests.get(
             "https://news.google.com/rss/search",
@@ -97,6 +97,8 @@ def _google_news(query, days, edition, kind, keyword=None):
         if published < cutoff or not node.title or not node.link:
             continue
         title = _plain(node.title.text)
+        if _title_key(title) in seen:
+            continue
         # 구글은 본문만 스친 기사도 돌려주므로, 제목이 키워드나 패터닝 주제와 맞는 것만 남긴다
         if keyword and not (_has_keyword(keyword, title) or _NEWS_TOPIC.search(title)):
             continue
@@ -187,8 +189,8 @@ def collect_sources(keywords, seen=frozenset()):
     english = [k for k in keywords if k.isascii()] or ["photoresist"]
     sites = " OR ".join(f"site:{s}" for s in _TRADE_SITES)
 
-    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, k)) for k in keywords for ed in (_KO, _EN)]
-    trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE)) for q in _TRADE_QUERIES]
+    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, seen, k)) for k in keywords for ed in (_KO, _EN)]
+    trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE, seen)) for q in _TRADE_QUERIES]
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         google_future = pool.submit(_run, trade_jobs + news_jobs, 5)
@@ -197,8 +199,10 @@ def collect_sources(keywords, seen=frozenset()):
 
     if not google and not paper_groups:
         raise RuntimeError("모든 자료 검색에 실패했습니다. 잠시 후 다시 시도해주세요.")
-    google = [[a for a in g if _title_key(a["Title"]) not in seen] for g in google]
-    papers = _select_papers([p for g in paper_groups for p in g], keywords, seen)
+    found = [p for g in paper_groups for p in g]
+    covered = sum(_title_key(p["Title"]) in seen for p in found)
+    papers = _select_papers(found, keywords, seen)
+    logger.info(f"SPIE 검색 {len(found)}건 → 이미 다룸 {covered}건, 신규 관련 논문 {len(papers)}건")
     trade = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == TRADE]))[:TRADE_LIMIT]
     news = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == NEWS]))[:NEWS_LIMIT]
     result = _dedupe(papers + trade + news)
