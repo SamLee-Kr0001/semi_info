@@ -68,11 +68,15 @@ def _dedupe(items):
 
 
 def _google_news(query, days, edition, kind):
-    res = requests.get(
-        "https://news.google.com/rss/search",
-        params={"q": f"{query} when:{days}d", **edition},
-        timeout=10,
-    )
+    for wait in (3, 8, 0):
+        res = requests.get(
+            "https://news.google.com/rss/search",
+            params={"q": f"{query} when:{days}d", **edition},
+            timeout=10,
+        )
+        if res.status_code != 429:
+            break
+        time.sleep(wait)
     res.raise_for_status()
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
     items = []
@@ -199,7 +203,7 @@ def collect_sources(keywords):
     openalex_jobs = [(f"OpenAlex {k}", _openalex, (k, since)) for k in english]
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        google_future = pool.submit(_run, trade_jobs + news_jobs, 6)
+        google_future = pool.submit(_run, trade_jobs + news_jobs, 3)
         crossref_future = pool.submit(_run, crossref_jobs, 1)
         openalex_future = pool.submit(_run, openalex_jobs, 3)
         google = google_future.result()
