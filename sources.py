@@ -1,4 +1,4 @@
-"""보고서 자료 수집: 뉴스(Google News), 전문지(Google News site 검색), 학술 논문(Crossref·OpenAlex)."""
+"""보고서 자료 수집: 뉴스(Google News), 전문지(Google News site 검색), SPIE 논문(Crossref)."""
 
 import concurrent.futures
 import html
@@ -17,7 +17,7 @@ NEWS, TRADE, PAPER = "뉴스", "전문지", "논문"
 
 # 보관 보고서(최대 30개)보다 긴 기간을 검색하면 오래전에 다룬 자료가 신규로 다시 잡힐 수 있다
 NEWS_DAYS, TRADE_DAYS, PAPER_DAYS = 7, 30, 30
-NEWS_LIMIT, TRADE_LIMIT, PAPER_LIMIT = 50, 25, 40
+NEWS_LIMIT, TRADE_LIMIT, PAPER_LIMIT = 50, 25, 20
 _PER_QUERY = 8
 _ABSTRACT_CHARS = 1000
 
@@ -26,11 +26,13 @@ _EN = {"hl": "en-US", "gl": "US", "ceid": "US:en"}
 
 _TRADE_SITES = [
     "semiengineering.com", "semiconductor-digest.com", "cen.acs.org", "chemistryworld.com",
-    "spie.org", "eetimes.com", "phys.org", "imec-int.com", "thelec.net", "thelec.kr",
+    "eetimes.com", "phys.org", "imec-int.com", "thelec.net", "thelec.kr",
 ]
 _TRADE_QUERIES = ["photoresist", "EUV resist", "lithography materials", "area-selective deposition", "directed self-assembly"]
 
-# 학술 검색은 단어 일부만 맞아도 결과에 넣으므로 패터닝 소재 관련 표현의 점수로 거른다
+_SPIE_DOI_PREFIX = "10.1117"
+
+# 논문 검색은 단어 일부만 맞아도 결과에 넣으므로 패터닝 소재 관련 표현의 점수로 거른다
 _RELEVANCE = [
     (3, r"photo-?resists?\b|\bphotoacid|\bEUV resist|\b(?:dry|oxide|amplified|inorganic|molecular|hybrid|tone|e-beam|beam|lithographic) resists?\b"),
     (2, r"lithograph|\bnanoimprint|\bhard-?masks?\b|area[- ]selective (?:atomic|deposition|ALD)|directed self-assembl"),
@@ -58,6 +60,12 @@ def _title_key(title):
     return re.sub(r"\W+", "", title).lower()
 
 
+def _has_keyword(keyword, text):
+    """입력 키워드의 단어가 모두 들어 있는지. '패터닝 소재'는 두 단어가 다 있어야 한다."""
+    text = text.lower()
+    return all(word in text for word in keyword.lower().split())
+
+
 def _dedupe(items):
     seen, unique = set(), []
     for item in items:
@@ -68,8 +76,8 @@ def _dedupe(items):
     return unique
 
 
-def _google_news(query, days, edition, kind):
-    for wait in (3, 8, 0):
+def _google_news(query, days, edition, kind, keyword=None):
+    for wait in (2, 5, 0):
         res = requests.get(
             "https://news.google.com/rss/search",
             params={"q": f"{query} when:{days}d", **edition},
@@ -88,38 +96,35 @@ def _google_news(query, days, edition, kind):
             continue
         if published < cutoff or not node.title or not node.link:
             continue
-        if kind == NEWS and not _NEWS_TOPIC.search(node.title.text):
+        title = _plain(node.title.text)
+        # 구글은 본문만 스친 기사도 돌려주므로, 제목이 키워드나 패터닝 주제와 맞는 것만 남긴다
+        if keyword and not (_has_keyword(keyword, title) or _NEWS_TOPIC.search(title)):
             continue
         items.append({
             "Type": kind,
-            "Title": _plain(node.title.text),
+            "Title": title,
             "Link": node.link.text.strip(),
             "Source": node.source.text.strip() if node.source else "Google News",
             "Date": published.strftime("%Y-%m-%d"),
+            **({"Keyword": keyword} if keyword else {}),
         })
         if len(items) >= _PER_QUERY:
             break
     return items
 
 
-def _paper(title, link, journal, date, abstract):
-    return {
-        "Type": PAPER, "Title": _plain(title), "Link": link, "Source": _plain(journal) or "학술지",
-        "Date": date, "Abstract": _plain(abstract)[:_ABSTRACT_CHARS],
-    }
-
-
-def _crossref(query, since):
-    time.sleep(1)  # 익명 요청은 동시 1건, 초당 1건 안팎만 허용된다
+def _spie_papers(keywords, since):
+    """SPIE(학회·JM3 등) 논문만 요청 한 번으로 찾는다. since는 DOI가 새로 등록된 날짜 기준이다."""
+    words = dict.fromkeys(w for k in keywords for w in k.lower().split())
     res = requests.get(
         "https://api.crossref.org/works",
         params={
-            "query.bibliographic": query,
-            "filter": f"from-pub-date:{since},type:journal-article,type:proceedings-article",
+            "query.bibliographic": " ".join(words),
+            "filter": f"prefix:{_SPIE_DOI_PREFIX},from-created-date:{since}",
             "select": "DOI,title,container-title,abstract,published",
-            "rows": 20,
+            "rows": 100,
         },
-        timeout=25,
+        timeout=40,
     )
     res.raise_for_status()
     papers = []
@@ -127,36 +132,14 @@ def _crossref(query, since):
         if not w.get("title"):
             continue
         parts = (w.get("published") or {}).get("date-parts", [[None]])[0]
-        date = "-".join(f"{p:02d}" for p in parts if p)
-        journal = (w.get("container-title") or [""])[0]
-        papers.append(_paper(w["title"][0], f"https://doi.org/{w['DOI']}", journal, date, w.get("abstract")))
-    return papers
-
-
-def _openalex_abstract(index):
-    words = sorted((pos, word) for word, positions in (index or {}).items() for pos in positions)
-    return " ".join(word for _, word in words)
-
-
-def _openalex(query, since):
-    res = requests.get(
-        "https://api.openalex.org/works",
-        params={
-            "search": query,
-            "filter": f"from_publication_date:{since},type:article",
-            "select": "doi,title,publication_date,primary_location,abstract_inverted_index",
-            "per-page": 20,
-        },
-        timeout=25,
-    )
-    res.raise_for_status()
-    papers = []
-    for w in res.json()["results"]:
-        if not w.get("title") or not w.get("doi"):
-            continue
-        journal = ((w.get("primary_location") or {}).get("source") or {}).get("display_name")
-        papers.append(_paper(w["title"], w["doi"], journal, w["publication_date"],
-                             _openalex_abstract(w.get("abstract_inverted_index"))))
+        papers.append({
+            "Type": PAPER,
+            "Title": _plain(w["title"][0]),
+            "Link": f"https://doi.org/{w['DOI']}",
+            "Source": f"SPIE · {_plain((w.get('container-title') or ['논문'])[0])}",
+            "Date": "-".join(f"{p:02d}" for p in parts if p),
+            "Abstract": _plain(w.get("abstract"))[:_ABSTRACT_CHARS],
+        })
     return papers
 
 
@@ -179,17 +162,17 @@ def _interleave(groups):
     return [g[i] for i in range(longest) for g in groups if i < len(g)]
 
 
-def _select_papers(groups, seen):
-    best = {}
-    for paper in (p for g in groups for p in g):
-        key = _title_key(paper["Title"])
-        # 같은 논문이 두 DB에 있으면 초록이 있는 쪽을 남긴다
-        if key and key not in seen and (key not in best or len(paper["Abstract"]) > len(best[key]["Abstract"])):
-            best[key] = paper
-    scored = [(relevance(f"{p['Title']} {p['Abstract']}"), p) for p in best.values()]
-    scored = [(s, p) for s, p in scored if s >= _MIN_RELEVANCE]
-    scored.sort(key=lambda x: (x[0], bool(x[1]["Abstract"]), x[1]["Date"]), reverse=True)
-    return [p for _, p in scored[:PAPER_LIMIT]]
+def _select_papers(papers, keywords, seen):
+    scored = []
+    for paper in _dedupe(papers):
+        text = f"{paper['Title']} {paper['Abstract']}"
+        score = relevance(text)
+        if _title_key(paper["Title"]) not in seen and (
+            score >= _MIN_RELEVANCE or any(_has_keyword(k, paper["Title"]) for k in keywords)
+        ):
+            scored.append((score, paper["Date"], paper))
+    scored.sort(key=lambda x: x[:2], reverse=True)
+    return [paper for *_, paper in scored[:PAPER_LIMIT]]
 
 
 def covered_titles(history, today):
@@ -204,22 +187,18 @@ def collect_sources(keywords, seen=frozenset()):
     english = [k for k in keywords if k.isascii()] or ["photoresist"]
     sites = " OR ".join(f"site:{s}" for s in _TRADE_SITES)
 
-    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS)) for k in keywords for ed in (_KO, _EN)]
+    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, k)) for k in keywords for ed in (_KO, _EN)]
     trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE)) for q in _TRADE_QUERIES]
-    crossref_jobs = [(f"Crossref {k}", _crossref, (k, since)) for k in english]
-    openalex_jobs = [(f"OpenAlex {k}", _openalex, (k, since)) for k in english]
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        google_future = pool.submit(_run, trade_jobs + news_jobs, 3)
-        crossref_future = pool.submit(_run, crossref_jobs, 1)
-        openalex_future = pool.submit(_run, openalex_jobs, 3)
-        google = google_future.result()
-        paper_groups = crossref_future.result() + openalex_future.result()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        google_future = pool.submit(_run, trade_jobs + news_jobs, 5)
+        paper_future = pool.submit(_run, [("SPIE 논문", _spie_papers, (english, since))], 1)
+        google, paper_groups = google_future.result(), paper_future.result()
 
     if not google and not paper_groups:
         raise RuntimeError("모든 자료 검색에 실패했습니다. 잠시 후 다시 시도해주세요.")
     google = [[a for a in g if _title_key(a["Title"]) not in seen] for g in google]
-    papers = _select_papers(paper_groups, seen)
+    papers = _select_papers([p for g in paper_groups for p in g], keywords, seen)
     trade = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == TRADE]))[:TRADE_LIMIT]
     news = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == NEWS]))[:NEWS_LIMIT]
     result = _dedupe(papers + trade + news)
