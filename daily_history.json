@@ -2,7 +2,7 @@
   {
     "date": "2026-12-22",
     "title": "패터닝 소재 기술 브리핑",
-    "report": "## 핵심 요약\n### 산업계\n삼성전자와 imec, ASML은 단일 하이 NA EUV(High-NA EUV) 노광 공정을 통해 18 nm 피치의 곡선형 금속 배선 레이아웃 패터닝을 실증했습니다 [66][67][69]. 고성능 첨단 노드 구현을 위한 미세 배선 형성에서 단일 패터닝 기술의 적용 가능성을 확인한 결과입니다 [66][67].\n\n### 기술\nEUV 화학증폭형 레지스트(CAR)의 광산발생제(PAG) 효율을 정량화하는 C-파라미터 측정과 분해성 전자 부착 반응성의 상관관계가 규명되었으며 [2], 아연 옥소 클러스터(ZOC) 소재에 동적 공유 결합 형성 메커니즘을 도입해 현상액 acidity(pKa)에 따른 용해도 콘트라스트 조절 기술이 보고되었습니다 [19]. 또한 블록 공중합체(BCP)의 지향성 자가 조립(DSA)을 통해 EUV 스토캐스틱 결함 및 LER을 65% 이상 저감하는 연산 모델 및 실증 결과가 발표되었습니다 [3].\n\n## 신규 기술 동향\n\n### EUV CAR 및 이온성 PAG 분자 구조 최적화\nEUV Lithography의 스토캐스틱 변이를 줄이기 위해 PAG의 산 발생 효율을 정밀 측정하는 연구가 진행되었습니다 [2]. KrF 및 EUV 노광 조건에서 동일한 CAR 포뮬레이션을 바탕으로 이온성 PAG의 카티온과 아니온 구조가 C-파라미터에 미치는 영향을 분석하여 전자 친화도 단독 지표의 한계를 파악하고 분해성 전자 부착 반응성과의 상호작용을 정량화했습니다 [2]. 한편 248 nm industrial CAR 시스템에서는 광산의 확산 상수를 결정하는 연구가 수행되었습니다 [10].\n\n### 무기·금속 옥소 클러스터 및 하이브리드 레지스트\nEUV 및 차세대 단파장(Blue-X) 노광을 겨냥한 금속 옥소 클러스터(MOC) 레지스트 분야에서는 아연 옥소 클러스터(ZOC)에 동적 공유 결합(DCA) 메커니즘을 도입한 ZOC-DCA-01 소재가 제시되었습니다 [19]. Post-apply bake(PAB) 과정에서 이민(imine) 결합 네트워크를 형성시킨 후, 카복실산 현상액의 pKa 값에 따른 용해 반응성을 제어하여 감도와 용해도 콘트라스트를 최적화했습니다 [19]. 이와 함께 스탠놀록시(trimethylstannoxy)기와 tert-butoxycarbonyl기를 Poly(4-hydroxystyrene)에 순차적으로 도입한 주석 함유 공중합체 레지스트 [40], 그리고 주석 전구체를 직접 블렌딩하여 내구성을 향상시킨 초박막 레지스트 연구가 보고되었습니다 [32].\n\n### 스토캐스틱 저감 및 DSA·ASD 융합 패터닝\nEUV의 미세 피치 패터닝 시 발생하는 스토캐스틱 결함을 보정하기 위해 블록 공중합체(BCP) 기반 DSA 기술의 효과가 검증되었습니다 [3]. 30 nm 피치 라인/스페이스 패턴에서 전자빔으로 고의 유발한 결함에 대해 DSA 적용 후 선폭 거칠기(LWR)와 라인 에지 거칠기(LER)가 65% 이상 감소하는 정단 보정 능력이 확인되었습니다 [3]. 또한 화학적으로 유사한 유전체 표면 선택성을 확보하기 위해 thermal AS-ALD 기술을 500°C 이하에서 적용, SiO2 표면 상 성장을 7 nm 이하로 제어하면서 Si3N4 영역에 선택적 증착(ASD)을 구현하고 45 nm 피치 a-Si 더미 게이트 형성에 성공했습니다 [18]. 상호보완적 기술로서 DMADMS 아미노실레인 전구체 억제제와 오존 케미스트리를 융합해 SiO2 ASD와 Ru 영역 선택적 식각(ASE)을 동시에 달성한 공정 연구도 보고되었습니다 [20].\n\n### BEUV optics 및 펠리클·마스크 기술\n6.6 nm 파장을 사용하는 Beyond EUV(BEUV) 노광을 위해 MoxN/B 다층막(ML) 구조가 제안되었습니다 [23]. 언밸런스드 마그네트론 스퍼터링으로 제작된 80 페어의 MoxN/B 다층막은 뉴스바루(NewSUBARU) 방사광 시설 평가 결과 6.60 nm 파장에서 8.5%의 실험적 반사율을 나타냈습니다 (시뮬레이션 이론치 약 67.5%) [23]. 이와 함께 BEUV 광학계의 반응성 표면 성장 모델링(Langmuir-Hinshelwood Kinetics 기반)과 질화물 기반 마스크 흡수체의 M3D 효과 억제에 관한 광학 연구가 수행되었습니다 [25].\n\n## 업체 동향\n* **삼성전자**는 imec 및 ASML과 협력하여 단일 하이 NA EUV(High-NA EUV, NA=0.55) 노광을 통해 18 nm 피치의 곡선형(curvilinear) 금속 레이아웃 패터닝을 성공적으로 실증했습니다 [66][67][69].\n* **ASML**은 삼성전자 및 imec과의 공동 연구를 통해 하이 NA EUV 장비의 단일 노광 패터닝 한계를 18 nm 피치 영역까지 확장하여 실증하는 데 기여했습니다 [66][67][69].\n* **imec**은 삼성전자, ASML과 함께 첨단 로직 및 메모리 공정용 하이 NA EUV 단일 패터닝 공정 기술을 시연했습니다 [66][67][69].\n\n## 신규 논문\n\n### 동적 공유 결합(DCA) 메커니즘 기반 아연 옥소 클러스터(ZOC) 레지스트 및 현상액 acidity 제어\n* **개요 및 원리**: 아민 및 알데하이드 기능화된 ZOC 빌딩 블록을 합성하여 PAB 공정 중 이민 이중결합 기반의 동적 가교 네트워크를 형성하는 ZOC-DCA-01 레지스트를 개발했습니다 [19].\n* **성능 및 한계**: 100-kV E-beam 및 오픈 프레임 노광 평가에서 높은 감도를 보였으나, 현상액의 pKa 값에 따라 잔여물(clearing) 특성이 크게 달라졌습니다 [19]. 아세트산(acetic acid) 현상액 적용 시 높인 감도를 나타냈으나 완벽한 비노광부 용해(clearing)에는 한계를 나타냈습니다 [19].\n해설: 동적 결합 형성을 통한 고해상도 구현 가능성을 보였으나, 미세 잔여물을 완전히 제거하기 위한 특수 산도 제어 현상액 조성 최적화가 필수적입니다.\n\n### 30 nm 피치 라인/스페이스 패턴에서 BCP DSA 적용을 통한 LER 및 스토캐스틱 결함 보정\n* **개요 및 원리**: 전자빔 리소그래피로 가우시안 형태의 미세 결함(line-breaking, line-missing)을 인위적으로 유발한 30 nm 피치 L/S 패턴 상에 BCP DSA를 적용하고 Ohta-Kawasaki 모델로 자유 에너지 지형 조절을 해석했습니다 [3].\n* **성능 및 한계**: DSA 적용 결과 LWR 및 LER이 65% 이상 감소했으며 라인 단선 및 미싱 결함의 효과적인 정정(rectification)이 가능함을 입증했습니다 [3].\n해설: EUV 단일 노광 시 발생하는 확률적 라인 결함을 수용 가능한 수준으로 정제할 수 있어 포토레지스트의 스토캐스틱 한계를 보완하는 후속 패터닝 기술로 유용합니다.\n\n### 이온성 PAG의 카티온/아니온 구조에 따른 EUV 산 발생 효율(C-parameter) 및 노광 반응성 정량화\n* **개요 및 원리**: 동일한 CAR 메트릭스 내에서 이온성 PAG의 구조 변화에 따른 산 발생 효율을 separation 측정인 C-파라미터를 통해 KrF 및 EUV 노광 조건에서 비교 분석했습니다 [2].\n* **성능 및 한계**: 전자 친화도(electron affinity) 디스크립터 단독으로는 EUV 노광 하에서의 실제 산 발생 효율을 완벽히 예측할 수 없음을 규명했으며, 분해성 전자 부착(dissociative electron attachment) 반응 특성과의 복합적 연관성을 확인했습니다 [2].\n\n### 500°C 이하 thermal AS-ALD 기반 화학적으로 유사한 유전체 상 선택적 Si3N4 증착 및 45 nm 피치 더미 게이트 형성\n* **개요 및 원리**: thermal AS-ALD 공정을 활용하여 SiO2 표면 대비 Si3N4 표면에 선택적으로 Si3N4 하드마스크를 증착하는 공정 기술을 개발했습니다 [18].\n* **성능 및 한계**: SiO2 영역 상의 원치 않는 증착을 7 nm 이하로 억제하였으며, 3D Si 나노라인 구조 측면 오버그로스 없이 상부 Si3N4 영역에 선택적 형성을 이루어 45 nm 피치 a-Si 더미 게이트 SADP 공정을 완성했습니다 [18].\n\n### DMADMS 억제제 및 오존 화학을 통합한 SiO2 선택적 증착(ASD) 및 Ru 선택적 식각(ASE) 동시 구현\n* **개요 및 원리**: DMADMS 아미노실레인 전구체를 표면 억제제 및 Si 공급원으로 동시 활용하고, O3 기반 공정을 통합해 SiO2 선택 증착과 희생 Ru의 휘발성 산화물(Ru oxide) 형성을 통한 선택 식각을 일체화했습니다 [20].\n* **성능 및 한계**: 금속/유전체 계면에서 널리 발생하는 핵생성 결함 및 금속 산화 문제를 제어하여 셀프 어라인 배선 형성 공정성을 확보했습니다 [20].\n\n### E-beam 감도와 EUV 감도 간 정량적 상관관계 및 41개 레지스트 시스템에 관한 비교 검증\n* **개요 및 원리**: EUV 광원 접근 제약을 극복하기 위한 수단으로서 전자빔(E-beam) 스크리닝의 유효성을 41개 레지스트 데이터베이스를 바탕으로 로그-로그 스케일 정량 분석을 수행했습니다 [5].\n* **성능 및 한계**: 전자 매개 반응 화학 특성을 공유하여 정성적 상관성은 관찰되었으나, 에너지 침적(energy deposition) 메커니즘, 레지스트 톤, 재료 조성 차이로 인해 감도 정밀 예측에는 일정한 편차 한계가 존재함을 밝혔습니다 [5].\n\n### GPU 기반 시간 분할 확률적 반응-분산 시뮬레이션을 통한 PEB 공정 내 CD 및 LER 예측\n* **개요 및 원리**: 기존 kMC(kinetic Monte Carlo) 방식의 연속 직렬 처리 한계를 극복하기 위해 Grid cell 단위 병렬 확산-반응 표본 추출 및 희소 업데이트 방식을 적용한 GPU 기반 time-driven PEB 시뮬레이터를 구축했습니다 [4].\n* **성능 및 한계**: CD, LER, 탈보호화 분율(deprotection fraction) 등의 정밀도 지표에서 기존 Event-driven kMC 모델과 일치하는 결과를 도출함과 동시에 연산 속도를 대폭 개선했습니다 [4].\n\n### BEUV(6.6 nm 파장) 공정용 MoxN/B 다층막 거울/마스크 제작 및 반사율 평가\n* **개요 및 원리**: La 계열 다층막의 내화학성 약점을 극복하기 위해 언밸런스드 마그네트론 스퍼터링으로 MoxN/B 다층막(80 pairs)을 성막하고 NewSUBARU 방사광 시설에서 내구성 및 반사율을 측정했습니다 [23].\n* **성능 및 한계**: 시뮬레이션상 이론 반사율은 67.5% (6.60 nm 기준)에 달했으나, 실측 반사율은 8.5%에 머물러 다층막 계면 거칠기 제어 및 성막 최적화 과제가 남았습니다 [23].\n\n### 양자점(QD) 직접 포토리소그래피용 테트라페닐에틸렌(TPE) 가교제 기반 광패터닝 인크 기술\n* **개요 및 원리**: 광하베스팅 특성을 갖는 TPE 브릿지 기반 이중 활성 광가교제(LAs)를 양자점 표면에 배합하여 365 nm 광원을 통한 직접 패터닝을 구현했습니다 [1].\n* **성능 및 한계**: 18 mJ/cm2의 노광 도즈에서 광패터닝이 완료되었으며, 패턴화된 QD 필름은 142%의 PLQY 유지율과 10.12~11.85 ns의 엑시톤 수명을 보였습니다 [1]. 인크 형태에서 12일 이상 보관 안정성을 유지했습니다 [1].\n\n### CPTX 증감제 및 Rhodorsil-FABA PAG 기반 Poly(propylene carbonate) (PPC) 희생막의 375 nm 직접 패터닝\n* **개요 및 원리**: 248 nm 반응용 광산발생제(FABA)에 CPTX 증감제를 조합하여 광유도 전자 이동(PET)을 통해 375 nm 파장에서 PPC 희생 polymer 필름의 전자 분해 및 패터닝을 유도했습니다 [21].\n* **성능 및 한계**: 5 wt% FABA 및 1.5 wt% CPTX 배합 조건에서 1 μm 두께 필름의 건식 현상 패터닝을 완료했으나, 첨가제 함량이 높아질수록 잔류 비휘발성 리시듀가 증가하는 트레이드오프를 확인했습니다 [21].\n\n## 기술 시사점\n금일 수집된 기술 자료 분석 결과, EUV 및 차세대 패터닝 영역은 단일 광학적 해상도 개선 외에도 스토캐스틱 변이 제어와 신소재 기반 용해도 전환 기술 중심으로 전환되고 있습니다. 이온성 PAG의 C-파라미터 정량 분석 [2] 및 ZOC-DCA-01 등 동적 공유 결합 기반 무기 레지스트의 현상 특성 연구 [19]는 선폭 미세화에 따른 화학적 이니시에이션의 불확실성을 낮추는 핵심 케미스트리로 작용합니다.\n\n향후 R&D 관점에서는 하이 NA EUV의 18 nm 피치 단일 노광 적용 [66][67] 시 발생하는 LER/LWR 및 결함을 보정하기 위한 BCP DSA 연계 공정 [3]의 수율 제어 능력이 핵심 관전 포인트가 될 것입니다. 또한 500°C 이하 온도를 유지하며 표면 화학성을 분별하는 AS-ALD 및 ASE 통합 셀프 어라인 공정 기술 [18][20]의 양산 검증 여부 역시 배선 공정 세대교체의 중요한 기준이 될 것입니다.",
+    "report": "## 핵심 요약\n### 산업계\n삼성전자, imec, ASML 컨소시엄이 단일 하이 NA(High-NA) EUV 노광으로 18 nm 피치의 곡선형 금속 패턴 구현을 시연했으며, SK하이닉스는 TSMC 주도의 대형 EUV 포토마스크 컨소시엄에 합류했다 [63, 66, 67]. 후지필름은 포토레지스트 개발 역량 강화를 위해 180억 엔을 투자하기로 했다 [59].\n\n### 기술\n주석-옥소 클러스터(TOC) 포토레지스트에 프록시마실록산(Si-O) 도입과 동적 공유결합 조립(DCA) 등 구조 제어를 통해 EUV 및 전자선(E-beam) 패터닝에서 해상도와 라인에지거칠기(LER)를 개선하는 연구가 진행되었다 [4, 34]. 바이오 유래 소재 및 수계 현상액 기반의 친환경 포토레지스트와, 375 nm 파장에서 구동하는 감광성 고분자 희생막 기술이 보고되었다 [1, 7, 17, 38].\n\n## 신규 기술 동향\n\n### EUV 및 전자선 리소그래피용 금속-옥소 클러스터 및 무기 레지스트 개량\n주석-옥소 클러스터(TOC)와 아연-옥소 클러스터(ZOC) 등 무기 포토레지스트의 성능 한계를 극복하기 위해 분자 구조 개량과 건식 현상 최적화가 진행되고 있다. 주석-옥소 클러스터에 Si-O 결합을 근접 도입한 계열은 전자선 및 EUV 리소그래피에서 실록산 네트워크 형성을 통해 해상도와 LER을 크게 개선시켰으며 [4], 하이드로로마르타이트 유래 주석 다이옥사이드 분자 시스템은 광산 발생이나 용해도 스위칭 없이 EUV 조명 하에서 직접 화학적 콘트라스트를 형성하는 경로를 제시했다 [24]. 또한 아연-옥소 클러스터에 동적 공유결합 조립(DCA)을 도입하여 현상액의 산 해리 상수(pKa)에 따른 용해 동작 제어 가능성이 확인되었다 [34].\n\n### 친환경 수계 현상 및 바이오 유래 패터닝 소재\n기존의 불소계면활성제(PFAS)와 TMAH 등 유해 물질을 배제하고 물을 현상액으로 사용하는 친환경 포토레지스트 연구가 활발하다. 히알루론산 메타크릴레이트와 메틸-베타-사이클로덱스트린(MBCD) 등 바이오 유래 올리고머 및 거대단량체를 365 nm 광 반응성 아크릴레이트 작용기로 기능화하여, 유기 용매 없이 순수 물만으로 명확한 미세 패턴을 형성하면서도 팽윤비를 2% 미만으로 억제하는 공정이 보고되었다 [7, 17]. 이와 함께 양자점(QD) 직접 포토리소그래피를 위해 이중 광활성화 가교제를 도입하여 365 nm에서 감도를 높이고 저장 안정성을 확보한 기술이 개발되었다 [1].\n\n### 하부막 및 자기정렬 패터닝을 위한 선택적 증착·식각 공정\n기체상 건식 현상 공정에서는 주석-옥소 금속산화물 레지스트에 대한 카복실산 증기 개발자의 분자 구조가 콘트라스트와 용량 응답에 미치는 영향이 분석되었다 [10]. 나아가 화학적으로 유사한 유전체 표면에서 Si3N4를 열적 원자층 증착(ALD)으로 선택적으로 성장시켜 패터닝 정렬 한계를 극복하는 기술과 [33], 아미노실란 억제제와 오존 화학을 결합하여 이산화규소 증착과 희생 루테늄 식각을 동시에 수행하는 통합 영역 선택적 증착·식각(ASD/ASE) 전략이 보고되었다 [37].\n\n## 업체 동향\n- 삼성전자, imec, ASML은 단일 하이-NA EUV 노광을 통해 18 nm 피치의 곡선형(curvilinear) 금속 구조 레이아웃 구현을 공동 시연했다 [66, 67].\n- SK하이닉스는 TSMC가 주도하는 12인치 EUV 포토마스크 대형화 및 표준화 컨소시엄에 합류했다 [63, 68].\n- 후지필름은 포토레지스트 개발 역량 확대를 위해 180억 엔을 투자하기로 결정했다 [59].\n\n## 신규 논문\n\n### 금속-옥소 클러스터 및 무기·하이브리드 레지스트 기술\n- **주석-옥소 클러스터의 실록산 혼성화를 통한 나노패터닝 성능 향상 [4]**: Sn6Ph6, Sn4Ph2-Si5Ph10, Sn4-Si6Ph12 구조의 클러스터 시리즈에서 프록시마 Si-O 도입이 전자선 및 EUV 리소그래피 성능에 미치는 영향을 규명했다. Sn4-Si6Ph12는 11.43 nm 고립 선 폭과 1.81 nm LER을 달성했으며, EUV 공정에서 22 nm 하프피치 패턴을 브리징 없이 해상했다.\n- **하이드로로마르타이트 유래 주석 다이옥사이드 무기 EUV 레지스트 [24]**: Sn6O8 옥시수산화물 전구체를 화학적으로 변환하여 카복실산/카복실레이트 리간드로 안정화된 SnO2/Sn(OH)2 혼합 모티브의 용액 공정 가능한 분자 시스템을 개발했다. EUV 조명 하에서 광산 발생 없이 화학적 콘트라스트를 보여 고해상도 패터닝이 가능함을 확인했다.\n- **아연 옥소 클러스터 레지스트의 산 해리 공학 [34]**: 아민 및 알데히드 작용기 ZOC 빌딩 블록을 결합해 ZOC-DCA-01을 합성하고, 카복실산 현상액의 pKa가 용해 동작과 감도에 미치는 영향을 평가했다.\n- **지르코늄 클러스터의 이중 리간드 공학 [13]**: 메타크릴레이트 리간드의 고감도와 사이클로부틸카복실레이트 리간드의 고해상도를 통합하기 위해 화학적 배합 및 물리적 블렌딩 전략을 적용하여 Zr6 클러스터의 트레이드오프를 개선했다.\n- **음성 톤 유기주석 EUV 레지스트의 리간드 의존성 [9]**: 18종의 오르가노틴 화합물 중 5종(MA-257, MA-258, MN-16, MN-17, MN-51)을 상세히 평가한 결과, 프로피노에이트 리간드를 포함한 MA-257이 아크릴레이트 대비 급격한 비선형 음성 톤 EUV 콘트라스트 응답을 나타냈다.\n\n### 친환경·수계 현상 및 분자형 레지스트\n- **이중 광활성화 가교제를 이용한 장기 보관 가능 양자점 포토레지스트 잉크 [1]**: 공액 테트라페닐에틸렌(TPE) 브릿지를 도입한 다중 광활성 가교제(LAs)를 개발하여 365 nm에서의 사전 활성화 선량을 18 mJ/cm2로 낮추고, 파장 선택적 활성화를 통해 12일 동안 패터닝 가능성을 유지하는 양자점 잉크를 구현했다.\n- **히알루론산 기반 지속 가능한 수계 현상 음성 포토레지스트 [7]**: 생물 유래 올리고머인 히알루론산 메타크릴레이트(HAMA)를 스핀코팅하고 365 nm UV 노광 후 순수 물로 현상하여, 375 mJ/cm2의 노광량으로 최소 선 폭 1 µm의 라인 패턴을 제작했다. 현상 중 팽윤비는 2% 미만으로 억제되었다.\n- **사이클로덱스트린 거대단량체를 이용한 수계 현상 포토레지스트 [17]**: 메틸-베타-사이클로덱스트린을 365 nm 아크릴레이트 그룹으로 기능화하여 PFAS와 TMAH 없이 30 J/cm2 노광량으로 약 7 µm 최소 선 폭 패턴을 구현했으며, 카르보디이미드 게스트 분자에 대한 포집 효과를 확인했다.\n- **고해상도 EUV 리소그래피용 음성 톤 분자 레지스트 [8]**: 가교제, 개시제, 조절제를 최적화하여 12.1 nm CD와 2.62 LWR의 선/공간 패턴, 19 nm CD의 콘택홀 패턴, 1.95 uLCDU의 필러 패턴을 제작했다. 큰 음이온 크기와 높은 pKa, 낮은 이동도의 반응성 작용기가 해상도와 거칠기 개선에 기여했다.\n\n### 하부막, 건식 현상 및 패터닝 공정\n- **주석산화물 금속산화물 레지스트의 증기상 건식 현상 [10]**: 세 가지 선형 카복실산(아세트산, 프로피온산, 뷰티르산)과 분기형 아이소뷰티르산(iBA)을 증기 현상제로 사용하여 미노출 부위의 선택적 제거와 20 nm 하프피치 라인/공간 패턴 형성을 달성했다.\n- **광산 발생제와 375 nm 감광제를 이용한 폴리프로필렌 카보네이트(PPC) 희생막 광패터닝 [38]**: 248 nm 감광성 FABA와 CPTX 센시타이저를 조합하여 375 nm에서 전자 이동 센시타يز이션을 통해 1 µm 두께 필름의 마스크less 건식 제거가 가능한 공정을 개발했다.\n- **단일 현상 이중층 네거티브 포토레지스트 희생막 시스템 [11]**: AZ nLOF 2020과 LOL 2000 이중층 시스템의 차등 용해 속도를 이용해 제어된 역테이퍼 언더컷 프로파일을 생성하고, InGaN/GaN 이종구조의 육각형 마이크로 광학 공진기 어레이 리프트오프를 구현했다.\n\n### 시뮬레이션, 분석 및 메트롤로지\n- **화학증폭형 레지스트 노광후 베이크를 위한 GPU 기반 병렬 시간 주도형 확률적 시뮬레이션 [6]**: 격자 셀을 병렬 샘플링 단위로 활용하여 대규모 영역에서 CD, LER, 탈보호 분율을 이벤트 주도형 기준과 근접하게 계산하는 시뮬레이션 방법을 개발했다.\n- **NP-SIMS 상관관계 분석 가이드 [15]**: Q 값과 피복률을 활용하여 10~15 nm 스케일에서 레지스트 내 화학종이 공국소화, 격리 또는 균일 분포되어 있는지를 판단하는 분석 기준을 제시했다.\n- **EUV 화학증폭형 레지스트의 C-파라미터 측정과 해리성 전자 부착 반응성 [3]**: 이온성 PAG 양이온과 음이온 구조가 C-파라미터로 정량화된 산 생성 효율에 미치는 영향을 분석했다.\n- **전자선과 EUV 레지스트 감도의 상관관계 분석 [14]**: 41개 레지스트 시스템에 대한 문헌 검토를 통해 로그-로그 스케일에서 전자선 감도와 EUV 감도 사이의 뚜렷한 상관관계를 정량적으로 평가했다.\n- **액체 포토레지스트의 큐벳 기반 테라헤르츠 시간 영역 분광법 [19]**: 0.5~1.3 테라헤르츠 대역에서 상용 레지스트 10종의 복소 굴절률과 흡수 계수를 비접촉 비파괴로 추출했다.\n\n## 기술 시사점\n금속-옥소 클러스터 레지스트 분야에서는 리간드 구조 조절과 실록산 혼성화 등을 통해 EUV 및 전자선 해상도와 LER의 한계를 돌파하려는 접근이 주를 이루고 있다 [4, 9, 13]. 또한 환경 규제에 대응하기 위한 수계 현상 친환경 레지스트 [7, 17]와 미세 공정의 결함 억제를 위한 선택적 증착·식각 공정의 결합이 가속화되고 있다 [33, 37]. 향후 연구에서는 고가의 EUV 장비 의존도를 낮추기 위한 e-beam과의 감도 상관관계를 활용한 스크리닝 효율화 [14]와 함께, 하이-NA EUV 노광 공정에 부합하는 패터닝 소재의 반응 동역학 시뮬레이션 정밀도 확보가 핵심 관전 포인트가 될 것이다 [6, 29, 66].",
     "articles": [
       {
         "Type": "논문",
@@ -13,9 +13,23 @@
       },
       {
         "Type": "논문",
+        "Title": "Deep-UV lithographic realization of aperture arrays as etch masks for 3D nanostructures in silicon",
+        "Link": "https://doi.org/10.1088/1361-6528/aeb9e7",
+        "Source": "Nanotechnology",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "논문",
         "Title": "Photoacid generation efficiency in EUV chemically amplified resists: linking C-parameter measurements to dissociative electron attachment reactivity",
         "Link": "https://doi.org/10.1117/1.jmm.26.1.011206",
         "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "논문",
+        "Title": "Proximal Siloxane Hybridization of Tin–Oxo Clusters for Improved Nanopatterning Performance in Electron-Beam and Extreme Ultraviolet Lithography",
+        "Link": "https://doi.org/10.1021/acs.nanolett.6c05646",
+        "Source": "Nano Letters",
         "Date": "2026-12-17"
       },
       {
@@ -34,6 +48,55 @@
       },
       {
         "Type": "논문",
+        "Title": "Micro-Patterning Performance of a Sustainable Water-Developable Negative Photoresist Based on Hyaluronic Acid",
+        "Link": "https://doi.org/10.2494/photopolymer.39.313",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Negative-tone Molecular Resist for High-resolution EUV Lithography",
+        "Link": "https://doi.org/10.2494/photopolymer.39.371",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Ligand-Dependent Performance in Negative-Tone Organotin EUV Resists",
+        "Link": "https://doi.org/10.2494/photopolymer.39.361",
+        "Source": "Journal of Photopolymer Science and Technology",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Carboxylic Acid Structure-Dependent Vapor-Phase Dry Development of SnOx Metal-Oxide Resists for Nanoscale Patterning",
+        "Link": "https://doi.org/10.1021/acsanm.6c04792",
+        "Source": "ACS Applied Nano Materials",
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Single-development dual-layer negative photoresist/sacrificial layers for patterning hexagonal Bravais class-like UV optical micro-cavity array",
+        "Link": "https://doi.org/10.1016/j.mne.2026.100408",
+        "Source": "Micro and Nano Engineering",
+        "Date": "2026-12-07"
+      },
+      {
+        "Type": "논문",
+        "Title": "Interference Lithography Optics Fundamental Principles Nanopattern Generation and Advanced Applications",
+        "Link": "https://doi.org/10.22214/ijraset.2026.85879",
+        "Source": "International Journal for Research in Applied Science and Engineering Technology",
+        "Date": "2026-11-30"
+      },
+      {
+        "Type": "논문",
+        "Title": "Dual‐Ligand Engineered Zr 6 Clusters With Regulated Radical Behavior for High‐Resolution Lithography",
+        "Link": "https://doi.org/10.1002/adfm.79863",
+        "Source": "Advanced Functional Materials",
+        "Date": "2026-11-27"
+      },
+      {
+        "Type": "논문",
         "Title": "Electron‐beam versus EUV resist sensitivity: Correlations, limitations, and implications for resist screening",
         "Link": "https://doi.org/10.1002/bkcs.70281",
         "Source": "Bulletin of the Korean Chemical Society",
@@ -41,16 +104,58 @@
       },
       {
         "Type": "논문",
-        "Title": "Negative-tone Molecular Resist for High-resolution EUV Lithography",
-        "Link": "https://doi.org/10.2494/photopolymer.39.371",
+        "Title": "Interpreting NP-SIMS correlation results: a guide",
+        "Link": "https://doi.org/10.1117/1.jmm.25.4.044002",
+        "Source": "Journal of Micro/Nanopatterning Materials and Metrology",
+        "Date": "2026-12-21"
+      },
+      {
+        "Type": "논문",
+        "Title": "An accessible benchtop method for rapid SU-8 prototyping and soft-lithography with digital maskless photolithography",
+        "Link": "https://doi.org/10.1088/1361-6439/aed0c5",
+        "Source": "Journal of Micromechanics and Microengineering",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "논문",
+        "Title": "Photoresist for Water-developable Photolithography Exhibiting Inclusion Effect of Compounds by Using Cyclodextrin Macromonomer",
+        "Link": "https://doi.org/10.2494/photopolymer.39.319",
         "Source": "Journal of Photopolymer Science and Technology",
-        "Date": "2026-12-13"
+        "Date": "2026-12-12"
+      },
+      {
+        "Type": "논문",
+        "Title": "Recent Developments in Sustainable UV and DUV Photoresists for Microsystem Technologies",
+        "Link": "https://doi.org/10.3390/mi17121425",
+        "Source": "Micromachines",
+        "Date": "2026-12-08"
+      },
+      {
+        "Type": "논문",
+        "Title": "Cuvette-based terahertz time-domain spectroscopy for nondestructive characterization of liquid photoresists and electron-beam resists: optical constants and formulation-dependent terahertz permittivity and absorption",
+        "Link": "https://doi.org/10.1080/10589759.2026.2773080",
+        "Source": "Nondestructive Testing And Evaluation",
+        "Date": "2026-12-06"
+      },
+      {
+        "Type": "논문",
+        "Title": "Determination of the Diffusion Constant of Photoacid in a Chemically Enhanced Industrial Photoresist for Lithography at a Wavelength of 248 nm",
+        "Link": "https://doi.org/10.1134/s0018143926600795",
+        "Source": "High Energy Chemistry",
+        "Date": "2026-12-01"
       },
       {
         "Type": "논문",
         "Title": "Fabrication of carbon microstructures by lithography and pyrolysis of SU-8 resist",
         "Link": "https://doi.org/10.2478/jee-2026-0059",
         "Source": "Journal of Electrical Engineering",
+        "Date": "2026-12-01"
+      },
+      {
+        "Type": "논문",
+        "Title": "Measurements, simulations, and models of the point-spread function of electron-beam lithography",
+        "Link": "https://doi.org/10.1088/1361-6528/aec1e7",
+        "Source": "Nanotechnology",
         "Date": "2026-12-01"
       },
       {
@@ -62,24 +167,10 @@
       },
       {
         "Type": "논문",
-        "Title": "Photoresist for Water-developable Photolithography Exhibiting Inclusion Effect of Compounds by Using Cyclodextrin Macromonomer",
-        "Link": "https://doi.org/10.2494/photopolymer.39.319",
-        "Source": "Journal of Photopolymer Science and Technology",
-        "Date": "2026-12-13"
-      },
-      {
-        "Type": "논문",
-        "Title": "Determination of the Diffusion Constant of Photoacid in a Chemically Enhanced Industrial Photoresist for Lithography at a Wavelength of 248 nm",
-        "Link": "https://doi.org/10.1134/s0018143926600795",
-        "Source": "High Energy Chemistry",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Single-development dual-layer negative photoresist/sacrificial layers for patterning hexagonal Bravais class-like UV optical micro-cavity array",
-        "Link": "https://doi.org/10.1016/j.mne.2026.100408",
-        "Source": "Micro and Nano Engineering",
-        "Date": "2027-03"
+        "Title": "Discovery of Hydroromarchite-Derived Tin Dioxide Molecules for Inorganic EUV Resists, Transistor Channels, and Lithium−Ion Battery Anodes",
+        "Link": "https://doi.org/10.1021/acs.chemmater.6c02274",
+        "Source": "Chemistry of Materials",
+        "Date": "2026-12-19"
       },
       {
         "Type": "논문",
@@ -90,23 +181,16 @@
       },
       {
         "Type": "논문",
-        "Title": "Micro-Patterning Performance of a Sustainable Water-Developable Negative Photoresist Based on Hyaluronic Acid",
-        "Link": "https://doi.org/10.2494/photopolymer.39.313",
-        "Source": "Journal of Photopolymer Science and Technology",
-        "Date": "2026-12-13"
+        "Title": "Femtosecond HHG-based actinic EUV exposure platform for quantitative photoresist evaluation",
+        "Link": "https://doi.org/10.1016/j.cap.2026.09.004",
+        "Source": "Current Applied Physics",
+        "Date": "2026-12"
       },
       {
         "Type": "논문",
         "Title": "An ionic liquid-based photoresist with expandable applications: direct patterning from small molecules via thiol-ene photopolymerization",
         "Link": "https://doi.org/10.1016/j.jcis.2026.141063",
         "Source": "Journal of Colloid and Interface Science",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Femtosecond HHG-based actinic EUV exposure platform for quantitative photoresist evaluation",
-        "Link": "https://doi.org/10.1016/j.cap.2026.09.004",
-        "Source": "Current Applied Physics",
         "Date": "2026-12"
       },
       {
@@ -125,6 +209,27 @@
       },
       {
         "Type": "논문",
+        "Title": "Quantum Lithography Technology: Sub-Angstrom (Picometre-Scale) , Direct Manipulation of Atomic and Subatomic Surfaces, Democratization of Advanced Chip Manufacturing Technologies, and the Breaking of Technology Giants' Monopolistic Control Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements. (2) .",
+        "Link": "https://doi.org/10.5281/zenodo.25418870",
+        "Source": "Zenodo (CERN European Organization for Nuclear Research)",
+        "Date": "2026-12-19"
+      },
+      {
+        "Type": "논문",
+        "Title": "Quantum Lithography Technology: Sub-Angstrom (Picometre-Scale) , Direct Manipulation of Atomic and Subatomic Surfaces, Democratization of Advanced Chip Manufacturing Technologies, and the Breaking of Technology Giants' Monopolistic Control Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements. (1) .",
+        "Link": "https://doi.org/10.5281/zenodo.25418445",
+        "Source": "Zenodo (CERN European Organization for Nuclear Research)",
+        "Date": "2026-12-19"
+      },
+      {
+        "Type": "논문",
+        "Title": "Physics-informed neural operator for warm-starting background-decomposed and preconditioned PSFD: enabling scalable 3-D EUV mask simulation",
+        "Link": "https://doi.org/10.1038/s41598-026-82594-4",
+        "Source": "Scientific Reports",
+        "Date": "2026-12-18"
+      },
+      {
+        "Type": "논문",
         "Title": "Application of Si3N4 area-selective deposition for advanced scaled nano-patterning on chemically similar surfaces",
         "Link": "https://doi.org/10.1117/1.jmm.25.4.044901",
         "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
@@ -136,6 +241,20 @@
         "Link": "https://doi.org/10.1117/1.jmm.26.1.011208",
         "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
         "Date": "2026-12-16"
+      },
+      {
+        "Type": "논문",
+        "Title": "Roll-to-plate fabrication of gold nanopillar SERS chips for phthalate detection and classification",
+        "Link": "https://doi.org/10.1007/s44405-026-00067-8",
+        "Source": "Advances in Industrial and Engineering Chemistry",
+        "Date": "2026-12-16"
+      },
+      {
+        "Type": "논문",
+        "Title": "Programmatically generated microparticles using SUEX dry-film epoxy resist",
+        "Link": "https://doi.org/10.1016/j.mex.2026.104315",
+        "Source": "MethodsX",
+        "Date": "2026-12-15"
       },
       {
         "Type": "논문",
@@ -153,80 +272,10 @@
       },
       {
         "Type": "논문",
-        "Title": "Wet bulk micromachining of Borofloat glass wafers using Ni thin-film/photoresist masks",
-        "Link": "https://doi.org/10.1088/1361-6439/aeccf1",
-        "Source": "Journal of Micromechanics and Microengineering",
-        "Date": "2026-12-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "Mo-based multilayer for beyond EUV lithography",
-        "Link": "https://doi.org/10.1117/1.jmm.25.4.040501",
-        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
-        "Date": "2026-12-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "Microfabricated Au and bilayer Au/graphene platelets for levitation experiments",
-        "Link": "https://doi.org/10.1063/5.0350426",
-        "Source": "AIP Advances",
-        "Date": "2026-12-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "Optical study of beyond EUV mask and mirrors",
-        "Link": "https://doi.org/10.1117/1.jmm.25.4.044402",
-        "Source": "Journal of Micro/Nanopatterning, Materials, and Metrology",
-        "Date": "2026-11-25"
-      },
-      {
-        "Type": "논문",
-        "Title": "Engineering performant SERS-active platforms: the evolution of thermal nanoimprint lithography in plasmonics",
-        "Link": "https://doi.org/10.3389/fnano.2026.2013827",
-        "Source": "Frontiers in Nanotechnology",
-        "Date": "2026-11-25"
-      },
-      {
-        "Type": "논문",
-        "Title": "A novel quinoline-based irreversible photoacid: synthesis, photophysical characterization, and application in photoresponsive hydrogels",
-        "Link": "https://doi.org/10.1016/j.jphotochem.2026.117717",
-        "Source": "Journal of Photochemistry and Photobiology A: Chemistry",
-        "Date": "2027-03"
-      },
-      {
-        "Type": "논문",
-        "Title": "Visible light-triggered pH and fluorescence modulation using a single merocyanine photoacid",
-        "Link": "https://doi.org/10.1016/j.jpap.2026.100335",
-        "Source": "Journal of Photochemistry and Photobiology",
-        "Date": "2027-02"
-      },
-      {
-        "Type": "논문",
-        "Title": "Screen-printing photoresist induced efficiency degradation and mitigation in Cu-plated SHJ solar cells",
-        "Link": "https://doi.org/10.1016/j.solener.2026.115317",
-        "Source": "Solar Energy",
-        "Date": "2027-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "Development-kinetics-guided profile compensation for precision fabrication of three-level stepped riblets by thick-photoresist laser direct writing",
-        "Link": "https://doi.org/10.1016/j.precisioneng.2026.09.009",
-        "Source": "Precision Engineering",
-        "Date": "2027-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "High-efficiency TOPCon solar cells featuring super-high sheet resistance emitters via low-cost photoresist etching",
-        "Link": "https://doi.org/10.1016/j.solmat.2026.114810",
-        "Source": "Solar Energy Materials and Solar Cells",
-        "Date": "2027-01"
-      },
-      {
-        "Type": "논문",
-        "Title": "Direct tin precursor blending toward durable ultrathin chemically amplified resists",
-        "Link": "https://doi.org/10.1007/s13233-026-00574-z",
-        "Source": "Macromolecular Research",
-        "Date": "2026-12-14"
+        "Title": "Multi-Objective Optimization of 6-Inch GaAs Diamond Wire Sawing Process Parameters Based on Orthogonal Experiments",
+        "Link": "https://doi.org/10.3390/cryst16120787",
+        "Source": "Crystals",
+        "Date": "2026-12-10"
       },
       {
         "Type": "논문",
@@ -234,55 +283,6 @@
         "Link": "https://doi.org/10.1007/s44405-026-00074-9",
         "Source": "Advances in Industrial and Engineering Chemistry",
         "Date": "2026-12-09"
-      },
-      {
-        "Type": "논문",
-        "Title": "Dynamic wetting–induced gas entrapment on microstructured surfaces during photoresist droplet spreading",
-        "Link": "https://doi.org/10.1016/j.rineng.2026.111817",
-        "Source": "Results in Engineering",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Efficient simulation of photoresist spin coating using 2.5dimensional adaptive mesh refinement and dynamic load balancing",
-        "Link": "https://doi.org/10.1016/j.rineng.2026.112329",
-        "Source": "Results in Engineering",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "SWCNT modified photoresist: From 3D conductive microstructure to micro optical power sensor",
-        "Link": "https://doi.org/10.1016/j.optlastec.2026.116887",
-        "Source": "Optics & Laser Technology",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Air-stable carbon nanotube CMOS inverters enabled by synergistic polyethylenimine-ethoxylated doping and photoresist-mediated interface engineering",
-        "Link": "https://doi.org/10.1016/j.jmst.2026.03.063",
-        "Source": "Journal of Materials Science & Technology",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "High performance solar-blind deep UV photodetector based on graphite-like carbon/β-Ga2O3 heterojunction fabricated via photoresist",
-        "Link": "https://doi.org/10.1016/j.cej.2026.183109",
-        "Source": "Chemical Engineering Journal",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Quantum Yields of Photodegradation of Nonionic Photoacid Generators Based on Thiophene-Containing Iminosulfonates",
-        "Link": "https://doi.org/10.1134/s0018143926700505",
-        "Source": "High Energy Chemistry",
-        "Date": "2026-12"
-      },
-      {
-        "Type": "논문",
-        "Title": "Sequential functionalization of poly(4-hydroxystyrene) with trimethylstannoxy and tert-butoxycarbonyl groups as a design strategy for polymers with potential applicability in EUV lithography",
-        "Link": "https://doi.org/10.1016/j.polymer.2026.131017",
-        "Source": "Polymer",
-        "Date": "2026-12"
       },
       {
         "Type": "전문지",
@@ -482,13 +482,20 @@
       },
       {
         "Type": "뉴스",
+        "Title": "SK Hynix joins TSMC, ASML push for 12-inch EUV masks - digitimes",
+        "Link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdWw1dExMaWctNjZCaUoxZWJBUl9xYTRhbkVnTXRZWkxFTVFNS2cxb003QjFpOEJfbDVuUlZMUkk4ME14R1pYRVhRc3VuSmVjLUxURkY1RlJveVI2MkVLcXlQbmFjRHdQcFRSV3JqcjFkQmMzTk5WM2FGR3UtZ0lvUnFuUzRwYW5HRHFwSDdiVGhTVGo0clgw?oc=5",
+        "Source": "digitimes",
+        "Date": "2026-12-17"
+      },
+      {
+        "Type": "뉴스",
         "Title": "High-NA EUV interconnect patterning: 18 nm demo - NeoTeo",
         "Link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQcnVLcTVkUkY5dEdydFBCazZxRjJTM2NrMlkzWUVCSkZRN0RBTFo1WmtUUjFFLUhDZkJLVGNqY0Fmb1oxZ2tpQTBfMm5nUG5fRzlhSzh0RzhjdGZvNFJOOVpvRmsyRWdBV1BQd0xqTHFmSjcteWVwY3o3Ni1SYl9lZzdJRV9YS1RVVGZIMQ?oc=5",
         "Source": "NeoTeo",
         "Date": "2026-12-16"
       }
     ],
-    "generated_at": "2026-12-22 09:18 UTC"
+    "generated_at": "2026-12-22 09:28 UTC"
   },
   {
     "date": "2026-12-01",
