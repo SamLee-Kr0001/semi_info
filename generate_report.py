@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 from github import Github
 
 from briefing import DEFAULT_KEYWORDS, REPORT_TITLE, generate_report
-from sources import collect_sources, without_abstracts
+from sources import collect_sources, covered_titles, without_abstracts
 
 # ── 로깅 ────────────────────────────────────────────────────
 logging.basicConfig(
@@ -154,10 +154,11 @@ def main():
     keywords = load_keywords()
 
     # 자료 수집
-    articles = collect_sources(keywords)
+    history = _read_json_from_github(HISTORY_FILE, [])
+    articles = collect_sources(keywords, covered_titles(history, target_date_str))
     if not articles:
-        logger.error("수집된 자료 없음 → 종료")
-        sys.exit(1)
+        logger.info("이전 보고서 이후 새로 나온 자료 없음 → 보고서를 만들지 않음")
+        return
 
     # AI 리포트 생성
     report_text = generate_report(GEMINI_API_KEY, articles)

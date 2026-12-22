@@ -15,7 +15,8 @@ logger = logging.getLogger(__name__)
 
 NEWS, TRADE, PAPER = "뉴스", "전문지", "논문"
 
-NEWS_DAYS, TRADE_DAYS, PAPER_DAYS = 7, 30, 90
+# 보관 보고서(최대 30개)보다 긴 기간을 검색하면 오래전에 다룬 자료가 신규로 다시 잡힐 수 있다
+NEWS_DAYS, TRADE_DAYS, PAPER_DAYS = 7, 30, 30
 NEWS_LIMIT, TRADE_LIMIT, PAPER_LIMIT = 50, 25, 40
 _PER_QUERY = 8
 _ABSTRACT_CHARS = 1000
@@ -178,12 +179,12 @@ def _interleave(groups):
     return [g[i] for i in range(longest) for g in groups if i < len(g)]
 
 
-def _select_papers(groups):
+def _select_papers(groups, seen):
     best = {}
     for paper in (p for g in groups for p in g):
         key = _title_key(paper["Title"])
         # 같은 논문이 두 DB에 있으면 초록이 있는 쪽을 남긴다
-        if key and (key not in best or len(paper["Abstract"]) > len(best[key]["Abstract"])):
+        if key and key not in seen and (key not in best or len(paper["Abstract"]) > len(best[key]["Abstract"])):
             best[key] = paper
     scored = [(relevance(f"{p['Title']} {p['Abstract']}"), p) for p in best.values()]
     scored = [(s, p) for s, p in scored if s >= _MIN_RELEVANCE]
@@ -191,8 +192,14 @@ def _select_papers(groups):
     return [p for _, p in scored[:PAPER_LIMIT]]
 
 
-def collect_sources(keywords):
-    """논문 → 전문지 → 뉴스 순서의 자료 목록. 논문에는 요약에 쓸 Abstract가 들어 있다."""
+def covered_titles(history, today):
+    """오늘 이전 보고서들이 이미 다룬 자료. 오늘 보고서는 다시 만들 수 있으므로 제외한다."""
+    return {_title_key(a["Title"]) for h in history if h["date"] != today for a in h.get("articles", [])}
+
+
+def collect_sources(keywords, seen=frozenset()):
+    """이전 보고서에서 다루지 않은(seen에 없는) 자료를 논문 → 전문지 → 뉴스 순서로 모은다.
+    논문에는 요약에 쓸 Abstract가 들어 있다."""
     since = (datetime.now(timezone.utc) - timedelta(days=PAPER_DAYS)).strftime("%Y-%m-%d")
     english = [k for k in keywords if k.isascii()] or ["photoresist"]
     sites = " OR ".join(f"site:{s}" for s in _TRADE_SITES)
@@ -209,11 +216,14 @@ def collect_sources(keywords):
         google = google_future.result()
         paper_groups = crossref_future.result() + openalex_future.result()
 
-    papers = _select_papers(paper_groups)
+    if not google and not paper_groups:
+        raise RuntimeError("모든 자료 검색에 실패했습니다. 잠시 후 다시 시도해주세요.")
+    google = [[a for a in g if _title_key(a["Title"]) not in seen] for g in google]
+    papers = _select_papers(paper_groups, seen)
     trade = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == TRADE]))[:TRADE_LIMIT]
     news = _dedupe(_interleave([g for g in google if g and g[0]["Type"] == NEWS]))[:NEWS_LIMIT]
     result = _dedupe(papers + trade + news)
-    logger.info(f"자료 수집 완료: {len(result)}건 (논문 {len(papers)} · 전문지 {len(trade)} · 뉴스 {len(news)})")
+    logger.info(f"신규 자료 수집 완료: {len(result)}건 (논문 {len(papers)} · 전문지 {len(trade)} · 뉴스 {len(news)})")
     return result
 
 
