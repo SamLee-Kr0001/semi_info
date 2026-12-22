@@ -174,6 +174,9 @@ div.stButton > button p, button[data-testid="stPopoverButton"] p { color: inheri
 .stMarkdown .si-h1 { font-family: var(--f-text) !important; font-size: clamp(34px, 4.2vw, 60px) !important; line-height: 1.1 !important; font-weight: 600 !important; letter-spacing: -0.04em; color: var(--ink) !important; margin: 0 0 32px !important; padding: 0 !important; word-break: keep-all; }
 .stMarkdown .si-q { color: var(--muted) !important; }
 .si-lead { font-size: 19px; line-height: 1.75; color: var(--ink2); max-width: 62ch; margin: 0; word-break: keep-all; }
+.si-leads { display: grid; gap: 28px; }
+.stMarkdown .si-lead-label { font-family: var(--f-text) !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: var(--accent) !important; margin: 0 0 8px !important; padding: 0 !important; }
+.si-leads .si-lead { font-size: 18px; }
 .si-lead-empty { font-size: 19px; line-height: 1.7; color: var(--muted); margin: 0; }
 
 /* 히어로 오른쪽: 오늘 판의 수치 패널 */
@@ -492,6 +495,18 @@ def _tidy_report(text):
     text = re.sub(r'\[(\d+(?:\s*,\s*\d+)+)\]', lambda m: ''.join(f"[{n}]" for n in re.findall(r'\d+', m[1])), text)
     return re.sub(r'\$(?=\S)([^$\n가-힣]{1,80}?)(?<=\S)\$(?!\d)', _formula_html, text)
 
+def _lead_html(body, articles):
+    """핵심 요약을 산업계·기술 블록으로 나눈다. 소제목이 없는 지난 보고서는 한 문단으로 보여준다."""
+    head, *groups = re.split(r'<h3>(.*?)</h3>', body)
+    def lead(html):
+        return f"<p class='si-lead'>{_with_citations(re.sub(r'</?p>', '', html).strip(), articles)}</p>"
+    if not groups:
+        return lead(head)
+    return "<div class='si-leads'>" + "".join(
+        f"<div><h2 class='si-lead-label'>{label}</h2>{lead(text)}</div>"
+        for label, text in zip(groups[::2], groups[1::2])
+    ) + "</div>"
+
 def _sections_of(entry):
     report_html = md.markdown(_tidy_report(entry['report']), extensions=['tables'])
     report_html = report_html.replace('<table>', "<div class='si-table'><table>").replace('</table>', '</table></div>')
@@ -550,7 +565,7 @@ if view_entry:
     sections, report_html = _sections_of(view_entry)
     lead_html, rest = "", sections
     if sections:
-        lead_html = re.sub(r'</?p>', '', ''.join(sections[0]['body']).strip())
+        lead_html = _lead_html(''.join(sections[0]['body']).strip(), articles)
         rest = sections[1:]
     sources = Counter(re.sub(r'<[^>]+>', '', a.get('Source', '')).strip() or '기타' for a in articles)
     top = sources.most_common(5)
@@ -568,7 +583,7 @@ if view_entry:
         "<div>"
         f"<div class='si-kicker'><span class='si-dot{kicker_state}'></span>{kicker_text}</div>"
         f"<h1 class='si-h1'>{when}의 {_esc(view_entry.get('title', LEGACY_REPORT_TITLE))}</h1>"
-        f"<p class='si-lead'>{_with_citations(lead_html, articles)}</p>"
+        f"{lead_html}"
         "</div>"
         "<aside class='si-panel' aria-label='이번 브리핑 수치'>"
         f"<div class='si-panel-head'><span>{_ko_date(v_date)}</span><span>{len(rest)}개 장</span></div>"
