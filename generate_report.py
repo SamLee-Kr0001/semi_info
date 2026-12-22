@@ -18,9 +18,7 @@ import concurrent.futures
 import json
 import logging
 import os
-import re
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
@@ -28,6 +26,8 @@ import requests
 import urllib3
 from bs4 import BeautifulSoup
 from github import Github
+
+from briefing import DEFAULT_KEYWORDS, REPORT_TITLE, generate_report
 
 # ── 로깅 ────────────────────────────────────────────────────
 logging.basicConfig(
@@ -42,13 +42,10 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # ── 상수 ────────────────────────────────────────────────────
 KEYWORD_FILE  = "keywords.json"
 HISTORY_FILE  = "daily_history.json"
-DEFAULT_KEYWORDS = ["반도체", "삼성전자", "SK하이닉스", "HBM", "NAND", "파운드리"]
 MAX_HISTORY   = 30          # 아카이브 최대 보관 수
 NEWS_LIMIT    = 160         # 기사 제목 160건도 입력 토큰 2만 개 안팎 수준 → Gemini 컨텍스트 윈도우에 여유 있음.
-                             # 과거 응답 절단 문제의 실제 원인은 기사 수가 아니라 gemini-2.5의
-                             # "thinking" 토큰이 출력 예산을 잠식한 것이었고 thinkingBudget=0으로 해결됨.
 NEWS_DAYS     = 2           # 수집 기간 (일)
-NEWS_WINDOW_H = 18          # 수집 시간 윈도우 (시간): 전날 12:00 ~ 당일 06:00
+NEWS_WINDOW_H = 24          # 수집 시간 윈도우 (시간): 전날 06:00 ~ 당일 06:00
 
 # ── 환경변수 로드 ────────────────────────────────────────────
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
@@ -201,7 +198,7 @@ def _dedupe(items: list[dict]) -> list[dict]:
 
 def fetch_news(keywords: list[str], target_date_str: str) -> list[dict]:
     """
-    target_date 전날 12:00 KST ~ target_date 06:00 KST 범위 뉴스 수집.
+    target_date 전날 06:00 KST ~ target_date 06:00 KST 범위 뉴스 수집.
     범위 내 뉴스가 없으면 이미 수집해 둔 전체 뉴스로 폴백(재크롤링 없음).
     키워드별 요청은 병렬로 실행해 크롤링 시간을 단축한다.
     """
@@ -237,122 +234,7 @@ def fetch_news(keywords: list[str], target_date_str: str) -> list[dict]:
 
 
 # ════════════════════════════════════════════════════════════
-# 4. AI 리포트 생성 (Google Gemini REST API)
-# ════════════════════════════════════════════════════════════
-DEFAULT_MODEL = "gemini-2.0-flash"  # 매번 모델 목록을 조회하지 않고 바로 사용 (지연 시간 단축)
-
-
-def _get_best_model() -> str:
-    """사용 가능한 Gemini 모델 중 최선 선택 (DEFAULT_MODEL 실패 시에만 조회)"""
-    try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}"
-        res = requests.get(url, timeout=10)
-        if res.status_code == 200:
-            models = [
-                m["name"].replace("models/", "")
-                for m in res.json().get("models", [])
-                if "generateContent" in m.get("supportedGenerationMethods", [])
-                and "vision" not in m["name"]
-            ]
-            # 2.0-flash 우선, 그 다음 1.5-pro, 나머지 순
-            for prefix in ("gemini-2.0-flash", "gemini-2.5", "gemini-1.5-pro", "gemini-1.5-flash"):
-                found = next((m for m in models if m.startswith(prefix)), None)
-                if found:
-                    logger.info(f"선택된 모델: {found}")
-                    return found
-    except Exception as e:
-        logger.warning(f"모델 목록 조회 실패: {e}")
-    return DEFAULT_MODEL
-
-
-def generate_report(news_data: list[dict]) -> str:
-    """뉴스 데이터로 AI 리포트 생성 (링크 주입 없이 순수 Markdown 반환)"""
-    news_context = "\n".join(
-        f"[{i+1}] {re.sub(r'<[^>]+>', '', item['Title'])} (출처: {item['Source']})"
-        for i, item in enumerate(news_data)
-    )
-
-    prompt = f"""당신은 글로벌 반도체 소재 전략 수석 애널리스트입니다.
-아래 뉴스만 근거로, 바쁜 임원이 핵심을 즉시 파악할 [일일 반도체 기술·소재 브리핑]을 작성하세요.
-
-[절대 금지] "오늘날 반도체 산업은", "오늘 반도체 시장은", "최근 반도체 업계는", "글로벌 반도체 산업은", "전 세계 반도체 시장은", "반도체 시장이 급변하는 가운데" 등 산업 전체를 막연히 요약하는 상투적 도입 문장을 단 한 곳에도 쓰지 말 것 - 이 규칙은 핵심 요약뿐 아니라 Key Issues, Supply Chain, Analyst's View 등 모든 섹션의 첫 문장에 동일하게 적용됨. 모든 문장은 구체적 기업명·기술명·숫자·사건으로 바로 시작. 제목 나열/번역 금지. 뉴스에 없는 내용 추측 금지.
-[작성 원칙] 1) 두괄식: 각 섹션 첫 문장에 결론 제시 후 근거. 2) 서술형, 군더더기 없이 간결하게. 3) 모든 주장에 뉴스 번호 [1][2] 인용.
-
-[뉴스 데이터]
-{news_context}
-
-[보고서 구조 - Markdown]
-## 📌 핵심 요약 (Executive Brief)
-가장 중요한 판단 3~4개를 각 1문장, 결론부터. 인용 번호 포함.
-
-## 🚨 핵심 이슈 심층 분석
-이슈 2~3가지, 소제목마다 결론 먼저 제시 후 서술형으로 상세 분석. 인용 번호 필수.
-
-## 🕸️ 공급망 및 기술 동향
-소재·소부장 기술 변화와 공급망 핵심만 결론 우선 서술.
-
-## 💡 Analyst's View (시사점)
-시사점과 향후 관전 포인트를 결론부터 서술.
-"""
-
-    headers = {"Content-Type": "application/json"}
-    body    = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "safetySettings": [{"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"}],
-        "generationConfig": {
-            "temperature": 0.4,
-            "maxOutputTokens": 2048,  # 무료 Gemini API 토큰 한도에 맞춘 보수적인 출력 예산
-            # gemini-2.5 계열은 기본적으로 "thinking" 토큰이 maxOutputTokens를 잠식해
-            # 실제 응답이 조기 절단될 수 있으므로 명시적으로 비활성화
-            "thinkingConfig": {"thinkingBudget": 0},
-        },
-    }
-
-    def _call(model: str):
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={GEMINI_API_KEY}"
-        )
-        return requests.post(url, headers=headers, json=body, timeout=120)
-
-    model = DEFAULT_MODEL
-    retry_wait = 2
-    for attempt in range(4):
-        try:
-            resp = _call(model)
-            if resp.status_code == 200:
-                candidates = resp.json().get("candidates", [])
-                if candidates:
-                    text = candidates[0]["content"]["parts"][0]["text"]
-                    if len(text) < 300 or "##" not in text:
-                        # 응답이 비정상적으로 짧거나(조기 절단) 구조가 없으면 폐기하고 재시도
-                        logger.warning(f"리포트가 비정상적으로 짧음 ({len(text)} chars) → 재시도")
-                        continue
-                    logger.info(f"리포트 생성 완료 ({len(text)} chars)")
-                    return text
-                logger.warning("candidates 없음 → 재시도")
-            elif resp.status_code == 404 and model == DEFAULT_MODEL:
-                # 기본 모델 사용 불가 → 사용 가능한 모델로 교체 후 재시도
-                model = _get_best_model()
-                logger.warning(f"기본 모델 사용 불가 → {model}(으)로 전환")
-                continue
-            elif resp.status_code == 429:
-                logger.warning(f"Rate limit → {retry_wait}s 대기 후 재시도 (attempt {attempt+1})")
-                time.sleep(retry_wait)
-                retry_wait *= 2
-                continue
-            else:
-                logger.error(f"API 오류: {resp.status_code} {resp.text[:200]}")
-                break
-        except Exception as e:
-            logger.error(f"리포트 생성 예외: {e}")
-            break
-
-    raise RuntimeError("AI 리포트 생성 실패 (모든 재시도 소진)")
-
-
-# ════════════════════════════════════════════════════════════
-# 5. 히스토리 저장
+# 4. 히스토리 저장
 # ════════════════════════════════════════════════════════════
 def save_report(date_str: str, report_text: str, articles: list[dict]):
     history = _read_json_from_github(HISTORY_FILE, [])
@@ -361,6 +243,7 @@ def save_report(date_str: str, report_text: str, articles: list[dict]):
     history = [h for h in history if h.get("date") != date_str]
     history.insert(0, {
         "date":           date_str,
+        "title":          REPORT_TITLE,
         "report":         report_text,
         "articles":       articles,
         "auto_generated": True,
@@ -375,11 +258,11 @@ def save_report(date_str: str, report_text: str, articles: list[dict]):
 
 
 # ════════════════════════════════════════════════════════════
-# 6. 메인
+# 5. 메인
 # ════════════════════════════════════════════════════════════
 def main():
     logger.info("=" * 60)
-    logger.info("Semi-Insight Hub - Daily Report Generator")
+    logger.info(f"Semi Insight - {REPORT_TITLE}")
     logger.info("=" * 60)
 
     _require_env()
@@ -410,12 +293,12 @@ def main():
         sys.exit(1)
 
     # AI 리포트 생성
-    report_text = generate_report(articles)
+    report_text = generate_report(GEMINI_API_KEY, articles)
 
     # 저장
     save_report(target_date_str, report_text, articles)
 
-    logger.info("✅ Daily Report 생성 완료!")
+    logger.info(f"✅ {REPORT_TITLE} 생성 완료!")
 
 
 if __name__ == "__main__":
