@@ -2,7 +2,7 @@
   {
     "date": "2026-12-23",
     "title": "패터닝 소재 기술 브리핑",
-    "report": "## 핵심 요약\n### 산업계\n삼성전자, imec, ASML이 EXE:5000 스캐너를 활용해 18 nm 피치에서 곡선형 금속 레이아웃에 대한 고개구수(High-NA) 극자외선(EUV) 단일 패터닝 검증을 시연했습니다 [5, 17]. 해상도 한계 극복을 위한 마스크 및 패터닝 최적화가 가속화되고 있습니다 [5, 17].\n\n### 기술\n비정질 금속-이미다졸레이트(a-M:Im) 박막 레지스트의 공정 조건을 정량화하기 위해 실험적 선량 행렬 패터닝과 기계 학습을 결합한 데이터 기반 프레임워크가 개발되었습니다 [6]. 또한 325 nm 레이저와 고굴절 프리즘을 결합한 고체 침전 리소그래피로 정재파 왜곡을 억제하면서 서브파장 격자를 제작하는 공정이 보고되었습니다 [1].\n\n## 신규 기술 동향\n관련 신규 자료 없음.\n\n## 업체 동향\n삼성전자, imec, ASML은 EXE:5000 스캐너를 사용하여 18 nm 피치의 곡선형 금속 레이아웃에 대한 고개구수 극자외선 단일 패터닝을 시연했습니다 [5, 17].\n\n## 신규 논문\n### 하이브리드 공간-편광 변조와 고체 침전 리소그래피를 이용한 서브파장 격자 제작\n325 nm 헬륨-카드뮴 레이저를 이용한 간섭 노광과 맞춤형 프리즘 기반 고체 침전 리소그래피를 결합하여 서브파장 격자 편광자를 제작했습니다 [1]. 프리즘은 침전 매질 역할과 함께 노광 기여도를 제어하며 글리세롤이 광학적 결합을 제공하여 정재파로 인한 포토레지스트 프로파일 왜곡을 억제합니다 [1]. 현상과 반응성 Ion 식각 이후 석영 기판으로 패턴이 전사됩니다 [1].\n\n### 직접 레이저 묘화 리소그래피를 이용한 홀로그래픽 회색조 구조물 제작\n가우스 비움 전파와 흡수성 포토레지스트 내부의 감쇠를 이해하여 가변 높이 미세렌즈, 블레이즈 회절격자, 컴퓨터 생성 홀로그램 등의 3D 홀로그래픽 구조물을 제작했습니다 [2]. 기존 전자빔 리소그래피로 구현하기 어려운 형상과 치수를 갖는 미세광학 소자의 결함을 줄였습니다 [2].\n\n### 회색조 레이저 직접 묘화와 유도 결합 플라즈마 식각을 이용한 대형 구경 실린더형 렌즈 배열 제작\n회색조 노광으로 3D 포토레지스트 외형을 생성하고 저식각 선택비를 활용해 석영 기판으로 패턴을 전사하는 공정을 개발했습니다 [3]. 스핀 코팅, 프리베이크, 노광, 현상 파라미터 최적화로 영화 두께 불균일도 미만 3%, 설계 sag 높이 대비 프로파일 편차 5% 미만을 달성했습니다 [3]. 유도 결합 플라즈마 식각 파라미터 최적화를 통해 4인치 석영 기판 전면에 걸쳐 표면조도(Ra) 30 nm 미만의 평활한 식각 표면을 얻었습니다 [3].\n\n### 차세대 극자외선을 위한 몰리브덴 기반 다층막\n비균형 마그네트론 스퍼터링으로 MoxN/B 다층막을 제작하여 신기능 극자외선(BEUV) 거울용 고반사율, 고내구성을 평가했습니다 [4]. 80쌍 다층막의 6.60 nm 파장에서 시뮬레이션된 반사율은 약 67.5%이며 실험적으로는 8.5%를 얻었습니다 [4].\n\n### 고개구수 극자외선 금속 로직 단일 패터닝을 위한 마스크 로드맵\nEXE:5000 스캐너의 온웨이퍼 검증을 통해 마스크 관련 선택이 공정 여유도, 확률적 변동성, 생산성에 미치는 영향을 정량화했습니다 [5]. 마스크 기술이 20 nm 피치 이하의 복잡한 로직 레이아웃을 구현할 수 있음을 보였습니다 [5].\n\n### 기계 학습을 이용한 비정질 제올라이트 이미다졸레이트 레지스트의 리소그래피 파라미터 결정\n원자/분자층 증착으로 약 10 nm 두께의 비정질 아연 이미다졸레이트(aZnMIm) 박막을 증착하고 5~30 keV 에너지의 전자빔으로 패터닝한 뒤 헥사플루오로아세틸아세톤(hfacH) 증기로 건식 현상했습니다 [6]. 원자간력显微镜(AFM)으로 추출한 정규화된 높이, 면적, 부피, 둘레 등의 출력값을 선형 회귀, 2차 다항식 회귀, 기하학적 조화 기계 학습 알고리즘에 학습시켜 공정 조건을 성능 지표에 매핑하는 프레임워크를 구축했습니다 [6].\n\n### 차세대 극자외선 마스크와 거울의 광학적 연구\n유한 이동성 고체상-고체(solid-on-solid) 모델을 도입하여 기체 반응성 증착 중의 동역학적 거칠기를 기술하고 반사율을 개선하기 위한 반사면 표면 성장 메커니즘을 조사했습니다 [7]. 질화물 기반 차세대 극자외선 마스크 흡수체의 광학 성능 제어를 다뤘습니다 [7].\n\n### 곡선형 마스크 데이터 형식과 마스크-웨이퍼 충실도에 미치는 영향\nSEMI P49 표준에 정의된 MULTIGON 데이터 구조를 사용하여 베지에 곡선과 B-스플라인 곡선을 포함하는 곡선형 표현을 처리하는 워크플로를 개발했습니다 [8]. 다양한 최대 허용 오차 제약 아래 조각 설계 레이아웃을 곡선형 데이터로 변환하고 항공 이미지 시뮬레이션을 수행한 결과, 웨이퍼 인쇄 오차가 실제 마스크 오차보다 일관되게 낮아 마진을 형성함을 확인했습니다 [8].\n\n### 전송 교차 계수 절단에 따른 이미지 아티팩트\n광학 리소그래피 이미지 시뮬레이션에서 합고유시스템(SOCS)의 전송 교차 계수(TCC) 절단으로 발생하는 음의 이미지 강도와 비주기적 이미지 등의 아티팩트를 분석했습니다 [9]. 광학 이미지의 나이퀴스트 그리드 크기보다 작은 그리드 크기를 사용하여 해당 오류를 회피할 수 있음을 보였습니다 [9].\n\n## 기술 시사점\n오늘 보고된 자료들은 High-NA EUV 및 BEUV 공정에서의 마스크-웨이퍼 정밀도 확보를 위한 데이터 기반 모델링과 곡선형 데이터 처리의 중요성을 보여줍니다. 특히 비정질 금속-이미다졸레이트 레지스트의 기계 학습 기반 공정 최적화 방식[6]과 회색조 리소그래피를 통한 3D 미세구조 제어 기술[2, 3]은 차세대 패터닝 공정의 변동성 저감 연구에 직접 적용할 수 있습니다. 향후 실제 양산 환경에서 곡선형 레이아웃 도입에 따른 패턴 전사 충실도와 식각 균일성이 어떻게 확보되는지 관찰해야 합니다 [5, 8, 17].",
+    "report": "## 핵심 요약\n### 산업계\n관련 신규 자료 없음.\n\n### 기술\n원자층/분자층 증착(ALD/MLD) 기반 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막의 헥사플루오로아세틸아세톤(hfacH) 증기 건식 현상 공정에서 머신러닝 분석을 결합하여 리소그래피 변수를 정량적으로 도출하는 기법이 연구되었습니다 [6]. 노광 미세 공정에서는 몰리브덴-질화물/붕소(MoxN/B) 다층막 구조를 통한 6.6 nm 차세대 극자외선(BEUV) 반사경 및 마스크 흡수체 기술과 함께, 325 nm 레이저 액침 간섭 리소그래피를 이용한 섭웨이블랭스 격자 제작 기법이 제시되었습니다 [1] [4] [7].\n\n## 신규 기술 동향\n### 원자층 증착 기반 레지스트의 건식 현상 및 머신러닝 분석\n아모퍼스 금속-이미다졸레이트(a-M:Im) 박막 계열 소재는 전자빔(e-beam) 및 극자외선(EUV)용 고해상도 레지스트 물질로 검토되고 있습니다 [6]. 최근 연구에서는 ALD/MLD로 형성된 약 10 nm 두께의 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막을 대상으로 헥사플루오로아세틸아세톤(hfacH) 증기를 이용한 건식 현상(dry development) 공정이 적용되었습니다 [6]. 노광 에너지 및 도즈 매트릭스 데이터에 머신러닝 알고리즘을 결합하여 정밀한 원자력간섭현미경(AFM) 기반 3차원 패턴 형상 도출 및 노광 변수 최적화가 이루어지고 있습니다 [6].\n\n### BEUV(6.6 nm) 노광용 다층막 및 마스크 소재\nEUV보다 짧은 6.6 nm 파장을 사용하는 차세대 극자외선(BEUV) 리소그래피 분야에서는 높은 반사율과 화학적 내구성을 동시에 확보하기 위한 반사경 및 마스크 소재 연구가 진행되고 있습니다 [4] [7]. 기존 란타넘(La) 기반 다층막이 수증기 및 수소 플라즈마 환경에서 화학적 안정성 문제를 겪는 것을 극복하기 위해 몰리브덴-질화물/붕소(MoxN/B) 다층막 구조가 언밸런스드 마그네트론 스퍼터링 공정으로 제작되었습니다 [4]. 또한, BEUV 파장 영역의 낮은 굴절률 콘트라스트로 인해 발생하는 마스크 3차원 효과(M3D) 및 미세 표면 거칠기에 의한 광산란 문제를 해결하기 위해 질화물 기반 마스크 흡수체의 기체 반응 성장 동역학 연구가 수행되고 있습니다 [7].\n\n### 미세 패턴 형성 및 광학 소자 패터닝 공정\n포토레지스트 프로파일 정밀 제어를 위해 간섭 리소그래피와 그레이스케일 레이저 직착(Direct Laser Writing) 공정이 광학 소재 패터닝에 적용되고 있습니다 [1] [2] [3]. 프리즘 기반 고체 액침 리소그래피(SIL)와 글리세롤 커플링 제어를 적용하여 325 nm 파장에서 정립파(standing-wave)에 의한 레지스트 프로파일 변형을 완화하고 석영 기판으로 이온 식각 패턴을 전사하는 공정이 확인되었습니다 [1]. 공정 변수 최적화를 통해 막 두께 균일도 제어 및 식각 선택비 조절을 통한 3D 구조 전사 기법이 개발되고 있습니다 [3].\n\n## 업체 동향\n관련 신규 자료 없음.\n\n## 신규 논문\n### 머신러닝을 이용한 아모퍼스 제올라이트 이미다졸레이트 레지스트의 리소그래피 변수 결정\nALD/MLD 공정으로 약 10 nm 두께의 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막을 형성한 후 5~30 keV 에너지 범위의 전자빔 노광과 hfacH 증기 기반 건식 현상 공정을 수행했습니다 [6]. 노광 및 현상 변수에 따른 레지스트의 정량적 특성을 도출하기 위해 도즈 매트릭스 패터닝 결과와 AFM 측정을 통한 규격화된 높이, 면적, 부피, 둘레 데이터를 수집했습니다 [6]. 머신러닝 알고리즘(선형 회귀, 2차 다항식 회귀, 기하 조화 등 4종)을 훈련 및 검증하여 복잡한 노광·현상 공정 조건과 레지스트 패턴 형성 성능 간의 정량적 매핑 체계를 구축했습니다 [6].\n\n### BEUV 리소그래피용 MoxN/B 다층막 소재의 반사율 및 내구성 분석\n6.6 nm 파장의 BEUV 리소그래피 적용을 위해 언밸런스드 마그네트론 스퍼터링 방식으로 MoxN/B 다층막을 제작하고 NewSUBARU 방사광 시설에서 반사율 및 EUV 유도 수소 플라즈마 내구성을 평가했습니다 [4]. X선 반사율 측정(XRR) 및 STEM-EDX 분석을 실시한 결과, 80쌍 전사 구조의 MoxN/B 다층막 시뮬레이션 계산상 반사율은 6.60 nm 파장에서 약 67.5%로 산출되었으나 실제 실험 측정한 반사율 값은 8.5% 수준을 기록했습니다 [4].\n\n### BEUV 마스크 및 반사경의 광학 특성 및 기체 반응 표면 성장 연구\n6.6 nm 파장에서 낮은 굴절률 콘트라스트에 의해 약 200쌍의 다층막 계면이 요구됨에 따라 발생하는 마스크 3차원 효과(M3D)와 표면 거칠기 산란을 분석했습니다 [7]. 유한 이동성 유체(finite-mobility solid-on-solid) 모델과 랭뮤어-힌쉘우드(Langmuir-Hinshelwood) 동역학 기반 흡착 피복도 모델을 적용하여 반응성 기체 증착 과정의 표면 성장 거칠기를 기계적으로 해석하고, M3D 제어를 위한 질화물 기반 BEUV 마스크 흡수체의 광학적 특성을 도출했습니다 [7].\n\n### 프리즘 기반 고체 액침 리소그래피를 이용한 섭웨이블랭스 격자 제작\n325 nm 헬륨-카드뮴(He-Cd) 레이저 간섭 노광 시 발생하는 정립파 효과에 의한 포토레지스트 프로파일 변형을 억제하기 위해 커스텀 프리즘과 글리세롤 액침 매질을 결합한 고체 액침 리소그래피 공정을 적용했습니다 [1]. 노광 후 현상 및 반응성 이온 식각(RIE)을 거쳐 석영(Quartz) 기판 상에 섭웨이블랭스 격자 패턴을 전사했습니다 [1].\n\n### 그레이스케일 레이저 직착 및 ICP 식각을 통한 대구경 ultra-low-NA 원통형 렌즈 아레이 제작\n그레이스케일 레이저 직접 기입으로 포토레지스트 상에 3D 입체 윤곽을 형성한 후, 낮춘 식각 선택비를 활용해 유도결합플라즈마(ICP) 식각으로 석영 기판에 형상을 전사했습니다 [3]. 스핀 코팅, 프리베이크, 노광, 현상 조건을 최적화하여 4인치 기판 상에서 막 두께 불균일도 ±3% 이내, 설계 높이 대비 프로파일 편차 5% 이내를 달성했으며, 식각 후 표면 거칠기(Ra)는 30 nm 이하를 기록했습니다 [3].\n\n### 직착 레이저 리소그래피 기반 가우시안 빔 감쇄 분석을 통한 3D 홀로그램 구조 형성\n흡수성 포토레지스트 내부의 가우시안 빔 전파 및 감쇄 특성을 분석하여 그레이스케일 리소그래피 노광 공정을 개선했습니다 [2]. 이를 통해 비이상적 노광에 의한 포토레지스트 해상도 저하를 방지하고 변동 높이를 갖는 마이크로렌즈 및 프레넬 렌즈 구조를 형성했습니다 [2].\n\n## 기술 시사점\naZnMIm 및 hfacH를 활용한 ALD/MLD 기반 건식 현상 레지스트 기술은 해상도 확보와 액체 현상액에 의한 패턴 붕괴를 회피할 수 있는 가능성을 보여줍니다 [6]. 이 과정에서 머신러닝 매핑 체계의 도입은 복잡한 유기-금속 레지스트 공정 변수(도즈, 건식 에칭/현상 조건) 최적화에 드는 R&D 시간을 대폭 단축할 수 있는 유용한 방법론입니다 [6].\n\nBEUV(6.6 nm) 영역을 겨냥한 MoxN/B 다층막 연구에서는 시뮬레이션 수치(67.5%)와 실제 박막 스퍼터링 반사율(8.5%) 사이에 큰 격차가 확인되었습니다 [4]. 이는 차세대 파장용 반사경 및 마스크 소재 개발 시 계면 혼합 제어, 증착 박막의 결정성 확보, 미세 표면 거칠기 억제 기술이 수반되어야 함을 시사합니다 [4] [7].",
     "articles": [
       {
         "Type": "논문",
@@ -68,54 +68,20 @@
         "Date": "2026-11-23"
       },
       {
-        "Type": "전문지",
-        "Title": "Physics Matters More In AI-Driven EDA - Semiconductor Engineering",
-        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1Bc0RJMVN3c2JvaTUzN1Q2S1dZdkNTTXNmN29VR1Z6TkZ5c3BjZ3hsLXFGeVlURzJKaHJsVkhsbUp0azJ4X3BFaEoyUjgtTnQ5WGc1dXZGMndKcGw4QWN5NUJMVjdhVjEwVGRYcnhHSVlvdTFf?oc=5",
-        "Source": "Semiconductor Engineering",
-        "Date": "2026-12-22"
-      },
-      {
-        "Type": "전문지",
-        "Title": "Unlocking z-pitch scaling for next-generation 3D NAND flash - IMEC",
-        "Link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcEhJdzdyZ0RtdUV0NHc4SEJHbnFLYXlvWXVRbjRjclNQN2NuMTZ6OFI2M21YQVhIcWZwTzRkcmZzVGx6U3hNc3ktblozNjAtaF9mV0lfOExRd0tKX0RHcTRKVkctd1p0M1Z4NTkzNG1yUmJWVnB0WlV1T2FreTM1M0dNdEJzZUkwV0VpT0hHdDl3ZWdJc3FUbUp3?oc=5",
-        "Source": "IMEC",
-        "Date": "2026-12-18"
-      },
-      {
-        "Type": "전문지",
-        "Title": "Precisely placed signals coax stem cells to form the beginnings of a human midsection - Phys.org",
-        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE05bENhUUhkYVNva1BtUWJiLXRxQ0VkMlExM05ZcWZWNy1uUWVBeVRSejFmMmNPUGl3VWxSZFhRRHNtVG41dW9kdV83UzlQYnlNa0hqRHlTRndxRGwwVXNJVGtxeGJnZ0RBc0VoUkxRaE41WlNL?oc=5",
-        "Source": "Phys.org",
-        "Date": "2026-12-01"
-      },
-      {
-        "Type": "전문지",
-        "Title": "Optical Analysis Of Masks And Mirrors For Beyond-EUV Lithography - Semiconductor Engineering",
-        "Link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON1daejVRUW5EXzRTblRIdXhRbUhONDFBcVJQTXdrUnZTeWZzcHU5TlZyVVV3cEZQV2V5d3ZtYXZBdmNfckNtNEtGQ1pnQnM1bXlFdm5MM29YLWpVWTd6YnRBRlB4UHlzaU9laTRzUGJfcHNSbDhkajRJZkhxeG55ZENYeW9fM0hPVkRiajNYMnlQQXRqb0sxQQ?oc=5",
-        "Source": "Semiconductor Engineering",
-        "Date": "2026-11-30"
-      },
-      {
-        "Type": "전문지",
-        "Title": "IEDM 2026 - IMEC",
-        "Link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MNUVDVWE3S0NWWDc4cTFkWU1pMU5JMzJDRHQ2emNKbmRaSlRsRWJfNUZHNk40VTlSV01zc1pPUmxHQkhYeWhTWldfZnJmWTZP?oc=5",
-        "Source": "IMEC",
-        "Date": "2026-12-12"
-      },
-      {
-        "Type": "전문지",
-        "Title": "U.S. MATCH Act Puts Semiconductor Inspection in Focus - EE Times",
-        "Link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZXJ2c24tckhFZmhURmZlNFhvRUROMEdXdVctTEl1MTViOUxOYllYNXFPbHVrUVNDcnp0YjN5NzR4cm1aMDR3UHNJRkpIQ3ZHMzhSMFh4LWJnaDRiaE1fd05MOVF5VDdCZEYzdC1HVTMyTEtWeE5vTF9DeGNDMk05VUpLUEJ6ZnRMLWUwVkM0Wi1vMVFVaWVJ?oc=5",
-        "Source": "EE Times",
-        "Date": "2026-11-27"
-      },
-      {
         "Type": "뉴스",
         "Title": "Photoresist Removal Chemistries Market in Australia: Size, Trends and Forecast to 2035 - IndexBox",
         "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQUFSYXJfY0NlYzZ1c3VhR0lEY3lSOUYtQ2l1Zmx3Q0VudS1DVGV0azUtZDhUX3VZODJwTjVHQjJkSjVRSVpMb2VOVFpvRlVPa2NBZ0sxNk9wUEdQTUlTVjZaWG41NTlaZk9CNWhBQzZadFRwSWhKUDNmZld5Ul80YlBHQ19QZm5GdktfMjdDbndvR1lBai1ZTnR3VjRneTYwQmZrV241MlpXMzdLeHZISTNGTDBYWFBSRU5RNGlYVQ?oc=5",
         "Source": "IndexBox",
         "Date": "2026-12-22",
         "Keyword": "photoresist"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[NC스테이지] 가위와 바늘이 빚은 움직임… '바디 패터닝' - 뉴스컬처",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53Qmg2bnFOb21rdmlCc2VWdWF5c1FfMko3Qnlwb1IwbFhJMElqclRyNkVVZ1ZwaG9IaGFRRVVfS1U0OEc2VmpSaEdvdzVqbmQ5bzA4a0xhbW9zbGNZQ0dEX2owQXJidw?oc=5",
+        "Source": "뉴스컬처",
+        "Date": "2026-12-23",
+        "Keyword": "패터닝 소재"
       },
       {
         "Type": "뉴스",
@@ -126,7 +92,7 @@
         "Keyword": "High-NA EUV"
       }
     ],
-    "generated_at": "2026-12-22 23:48 UTC"
+    "generated_at": "2026-12-23 02:17 UTC"
   },
   {
     "date": "2026-12-22",
