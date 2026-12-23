@@ -19,6 +19,7 @@ NEWS, TRADE, PAPER = "뉴스", "전문지", "논문"
 NEWS_DAYS, TRADE_DAYS, PAPER_DAYS = 7, 30, 30
 NEWS_LIMIT, TRADE_LIMIT, PAPER_LIMIT = 50, 25, 20
 _PER_QUERY = 8
+_TRADE_GROUP = 3  # 전문지는 기사가 적어 키워드 몇 개를 한 번에 검색한다
 _ABSTRACT_CHARS = 1000
 
 _KO = {"hl": "ko", "gl": "KR", "ceid": "KR:ko"}
@@ -28,8 +29,6 @@ _TRADE_SITES = [
     "semiengineering.com", "semiconductor-digest.com", "cen.acs.org", "chemistryworld.com",
     "eetimes.com", "phys.org", "imec-int.com", "thelec.net", "thelec.kr",
 ]
-_TRADE_QUERIES = ["photoresist", "EUV resist", "lithography materials", "area-selective deposition", "directed self-assembly"]
-
 _SPIE_DOI_PREFIX = "10.1117"
 _JM3_ISSN = "2708-8340"  # SPIE의 패터닝 전문 저널(Journal of Micro/Nanopatterning, Materials, and Metrology)
 
@@ -68,6 +67,15 @@ def _has_keyword(keyword, text):
     return all(word in text for word in keyword.lower().split())
 
 
+def _fits_keywords(title, keywords):
+    """구글은 본문만 스친 기사도 돌려주므로 제목으로 거른다. 입력 키워드가 제목에 있으면 주제와 상관없이 남기고,
+    패터닝 관련 키워드로 찾은 기사는 제목에 다른 패터닝 용어가 있어도 남긴다."""
+    if any(_has_keyword(k, title) for k in keywords):
+        return True
+    on_topic = any(_NEWS_TOPIC.search(k) or "resist" in k.lower() for k in keywords)
+    return on_topic and bool(_NEWS_TOPIC.search(title))
+
+
 def _dedupe(items):
     seen, unique = set(), []
     for item in items:
@@ -78,7 +86,8 @@ def _dedupe(items):
     return unique
 
 
-def _google_news(query, days, edition, kind, seen, keyword=None):
+def _google_news(query, days, edition, kind, seen, keywords):
+    """keywords는 이 검색에 쓴 입력 키워드. 하나일 때는 어떤 키워드로 찾았는지 기록한다."""
     for wait in (2, 5, 0):
         res = requests.get(
             "https://news.google.com/rss/search",
@@ -101,8 +110,7 @@ def _google_news(query, days, edition, kind, seen, keyword=None):
         title = _plain(node.title.text)
         if _title_key(title) in seen:
             continue
-        # 구글은 본문만 스친 기사도 돌려주므로, 제목이 키워드나 패터닝 주제와 맞는 것만 남긴다
-        if keyword and not (_has_keyword(keyword, title) or _NEWS_TOPIC.search(title)):
+        if not _fits_keywords(title, keywords):
             continue
         items.append({
             "Type": kind,
@@ -110,7 +118,7 @@ def _google_news(query, days, edition, kind, seen, keyword=None):
             "Link": node.link.text.strip(),
             "Source": node.source.text.strip() if node.source else "Google News",
             "Date": published.strftime("%Y-%m-%d"),
-            **({"Keyword": keyword} if keyword else {}),
+            **({"Keyword": keywords[0]} if len(keywords) == 1 else {}),
         })
         if len(items) >= _PER_QUERY:
             break
@@ -197,8 +205,12 @@ def collect_sources(keywords, seen=frozenset()):
     english = [k for k in keywords if k.isascii()] or ["photoresist"]
     sites = " OR ".join(f"site:{s}" for s in _TRADE_SITES)
 
-    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, seen, k)) for k in keywords for ed in (_KO, _EN)]
-    trade_jobs = [(f"전문지 {q}", _google_news, (f"{q} ({sites})", TRADE_DAYS, _EN, TRADE, seen)) for q in _TRADE_QUERIES]
+    news_jobs = [(f"뉴스 {k}", _google_news, (k, NEWS_DAYS, ed, NEWS, seen, [k])) for k in keywords for ed in (_KO, _EN)]
+    trade_jobs = []
+    for i in range(0, len(keywords), _TRADE_GROUP):
+        group = keywords[i:i + _TRADE_GROUP]
+        query = f"({' OR '.join(f'({k})' for k in group)}) ({sites})"
+        trade_jobs.append((f"전문지 {', '.join(group)}", _google_news, (query, TRADE_DAYS, _EN, TRADE, seen, group)))
 
     paper_jobs = [("SPIE JM3", _spie_papers, (since,))]
     paper_jobs += [(f"SPIE {k}", _spie_papers, (since, k)) for k in english]
