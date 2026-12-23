@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 
 from github import Github
 
-from briefing import DEFAULT_KEYWORDS, REPORT_TITLE, generate_report
+from briefing import DEFAULT_KEYWORDS, REPORT_TITLE, generate_report, recent_company_news
 from sources import collect_sources, covered_titles, without_abstracts
 
 # ── 로깅 ────────────────────────────────────────────────────
@@ -161,7 +161,9 @@ def main():
         return
 
     # AI 리포트 생성
-    report_text = generate_report(GEMINI_API_KEY, articles)
+    report_text = generate_report(
+        GEMINI_API_KEY, articles, keywords, recent_company_news(history, target_date_str)
+    )
 
     if DRY_RUN:
         for i, a in enumerate(articles, start=1):

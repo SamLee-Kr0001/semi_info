@@ -8,9 +8,9 @@ import json
 import os
 import re
 import logging
-from github import Github
+from github import Github, GithubException
 
-from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, generate_report
+from briefing import DEFAULT_KEYWORDS, LEGACY_REPORT_TITLE, REPORT_TITLE, generate_report, recent_company_news
 from sources import PAPER, collect_sources, covered_titles, without_abstracts
 
 # ==========================================
@@ -288,21 +288,31 @@ _inject_css(T)
 # 1. 데이터 관리 (GitHub Auto-Sync)
 # ==========================================
 def sync_to_github(filename, content_data):
+    """저장에 성공하면 None, 실패하면 사용자에게 보여줄 원인을 반환한다."""
     if "GITHUB_TOKEN" not in st.secrets or "REPO_NAME" not in st.secrets:
-        return False
+        return "Streamlit secrets에 GITHUB_TOKEN 또는 REPO_NAME이 없습니다."
+    content_str = json.dumps(content_data, ensure_ascii=False, indent=4, default=str)
     try:
-        g = Github(st.secrets["GITHUB_TOKEN"])
-        repo = g.get_repo(st.secrets["REPO_NAME"])
-        content_str = json.dumps(content_data, ensure_ascii=False, indent=4, default=str)
+        repo = Github(st.secrets["GITHUB_TOKEN"]).get_repo(st.secrets["REPO_NAME"])
         try:
             contents = repo.get_contents(filename)
-            repo.update_file(contents.path, f"Update {filename}", content_str, contents.sha)
-        except Exception:
+        except GithubException as e:
+            if e.status != 404:
+                raise
             repo.create_file(filename, f"Create {filename}", content_str)
-        return True
+        else:
+            repo.update_file(contents.path, f"Update {filename}", content_str, contents.sha)
+        return None
+    except GithubException as e:
+        logger.warning(f"GitHub sync error [{filename}]: {e}")
+        return {
+            401: "GITHUB_TOKEN이 만료됐거나 잘못됐습니다. 새로 발급해 Streamlit secrets에 넣어주세요.",
+            403: "GITHUB_TOKEN에 쓰기 권한이 없습니다. Contents 권한을 Read and write로 바꿔주세요.",
+            404: "저장소를 찾을 수 없습니다. REPO_NAME과 GITHUB_TOKEN의 저장소 접근 권한을 확인해주세요.",
+        }.get(e.status, f"GitHub 오류 {e.status}")
     except Exception as e:
         logger.warning(f"GitHub sync error [{filename}]: {e}")
-        return False
+        return f"GitHub에 연결하지 못했습니다 ({type(e).__name__})."
 
 def load_keywords():
     data = {DAILY_REPORT: []}
@@ -335,7 +345,7 @@ def save_keywords(data):
             json.dump(data, f, ensure_ascii=False, indent=4)
     except Exception as e:
         logger.warning(f"Local keyword save error: {e}")
-    st.session_state.keyword_sync_failed = not sync_to_github(KEYWORD_FILE, data)
+    return sync_to_github(KEYWORD_FILE, data)
 
 def load_daily_history_from_source():
     if "GITHUB_TOKEN" in st.secrets:
@@ -378,7 +388,7 @@ def save_daily_history(new_report_data):
             json.dump(current_history, f, ensure_ascii=False, indent=4, default=str)
     except Exception as e:
         logger.warning(f"Local history save error: {e}")
-    st.session_state.history_sync_failed = not sync_to_github(HISTORY_FILE, current_history)
+    st.session_state.history_sync_error = sync_to_github(HISTORY_FILE, current_history)
 
 # ==========================================
 # 2. 리포트 본문 처리
@@ -414,33 +424,35 @@ def split_report_sections(report_html):
 # 3. 키워드 관리 UI
 # ==========================================
 def render_keyword_manager():
-    if st.session_state.get("keyword_sync_failed"):
-        st.warning("키워드가 GitHub에 저장되지 않아 앱이 재시작되면 사라집니다. "
-                   "Streamlit secrets의 GITHUB_TOKEN 만료 여부와 REPO_NAME을 확인해주세요.")
-    c1, c2 = st.columns([3, 1])
+    current = st.session_state.keywords.get(DAILY_REPORT, [])
+    with st.form("keyword_form", border=False):
+        text = st.text_area(
+            "한 줄에 키워드 하나씩 적어주세요. 추가, 수정, 삭제 모두 여기서 합니다.",
+            value="\n".join(current),
+            height=320,
+            placeholder="예: High-NA EUV\n동진쎄미켐",
+        )
+        submitted = st.form_submit_button("키워드 저장", type="primary", use_container_width=True)
+    if submitted:
+        cleaned = {}
+        for keyword in (" ".join(line.split()) for line in text.splitlines()):
+            if keyword:
+                cleaned.setdefault(keyword.lower(), keyword)
+        keywords = list(cleaned.values())
+        if not keywords:
+            st.error("키워드를 하나 이상 적어주세요.")
+            return
+        st.session_state.keywords[DAILY_REPORT] = keywords
+        error = save_keywords(st.session_state.keywords)
+        st.session_state.keyword_notice = (len(keywords), error)
+        st.rerun()
 
-    new_kw = c1.text_input(
-        "수집 키워드 추가",
-        placeholder="예: MOR, High-NA EUV",
-        label_visibility="collapsed",
-        key="kw_input"
-    )
-    if c2.button("추가", use_container_width=True, key="kw_add"):
-        if new_kw and new_kw not in st.session_state.keywords[DAILY_REPORT]:
-            st.session_state.keywords[DAILY_REPORT].append(new_kw)
-            save_keywords(st.session_state.keywords)
-            st.rerun()
-
-    curr_kws = st.session_state.keywords.get(DAILY_REPORT, [])
-    if curr_kws:
-        st.write("")
-        num_cols = min(len(curr_kws), 8)
-        cols = st.columns(num_cols)
-        for i, kw in enumerate(curr_kws):
-            if cols[i % num_cols].button(f"{kw} ×", key=f"kw_del_{i}_{kw}"):
-                st.session_state.keywords[DAILY_REPORT].remove(kw)
-                save_keywords(st.session_state.keywords)
-                st.rerun()
+    if "keyword_notice" in st.session_state:
+        count, error = st.session_state.keyword_notice
+        if error:
+            st.warning(f"키워드 {count}개를 지금 화면에만 적용했습니다. 앱이 재시작되면 되돌아갑니다. {error}")
+        else:
+            st.success(f"키워드 {count}개를 저장했습니다. 다음에 만드는 브리핑부터 적용됩니다.")
 
 # ==========================================
 # 4. 메인 앱 UI
@@ -613,9 +625,10 @@ else:
 # ── 리포트 생성 액션 ───────────────────────────────────
 def _run_generation():
     status_box = st.status("브리핑을 만드는 중...", expanded=True)
-    status_box.write("수집 키워드로 새 뉴스·전문지·SPIE 논문을 찾는 중...")
+    keywords = st.session_state.keywords[DAILY_REPORT]
+    status_box.write(f"키워드 {len(keywords)}개로 새 뉴스·전문지·SPIE 논문을 찾는 중: {', '.join(keywords)}")
     try:
-        items = collect_sources(st.session_state.keywords[DAILY_REPORT],
+        items = collect_sources(keywords,
                                 covered_titles(st.session_state.daily_history, target_date_str))
     except RuntimeError as e:
         status_box.update(label="자료 수집 실패", state="error")
@@ -626,7 +639,8 @@ def _run_generation():
         return
     status_box.write(f"AI 분석 중... (자료 {len(items)}건, 신규 논문 {sum(i['Type'] == PAPER for i in items)}건)")
     try:
-        report = generate_report(api_key, items)
+        report = generate_report(api_key, items, keywords,
+                                 recent_company_news(st.session_state.daily_history, target_date_str))
     except RuntimeError as e:
         status_box.update(label="AI 분석 실패", state="error")
         st.error(str(e))
@@ -639,9 +653,8 @@ def _run_generation():
         st.session_state.view_date = target_date_str
         st.rerun()
 
-if st.session_state.get("history_sync_failed"):
-    st.warning("브리핑이 GitHub에 저장되지 않아 앱이 재시작되면 사라집니다. "
-               "Streamlit secrets의 GITHUB_TOKEN 만료 여부와 REPO_NAME을 확인해주세요.")
+if st.session_state.get("history_sync_error"):
+    st.warning(f"브리핑이 GitHub에 저장되지 않아 앱이 재시작되면 사라집니다. {st.session_state.history_sync_error}")
 if not today_report:
     if not api_key:
         st.info("브리핑을 만들려면 오른쪽 위 API Key에 Gemini API Key를 먼저 넣어주세요.")

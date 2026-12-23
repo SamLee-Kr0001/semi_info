@@ -5,6 +5,7 @@ import queue
 import re
 import threading
 import time
+from collections import Counter
 
 import requests
 
@@ -20,9 +21,13 @@ DEFAULT_KEYWORDS = ["photoresist", "포토레지스트", "EUV lithography", "Hig
 _API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 _FALLBACK_MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"]
 _MAX_MODELS = 6
-_TIMEOUT = 150      # 모델 하나의 응답 대기 한도(초)
-_HEDGE_AFTER = 20   # 이 시간 안에 답이 없으면 다음 모델에도 함께 요청한다
-_DEADLINE = 300     # 전체 작성 한도
+_TIMEOUT = 150         # 모델 하나의 응답 대기 한도(초)
+_HEDGE_AFTER = 20      # 이 시간 안에 답이 없으면 다음 모델에도 함께 요청한다
+_OLD_MODELS_AFTER = 90 # 번역 품질이 낮은 구형 모델은 이 시간이 지나야 쓴다
+_RETRY_WAIT = 15       # 과부하였던 모델에 다시 요청하기까지의 간격
+_MAX_ATTEMPTS = 6      # 모델당 최대 요청 수
+_DRAFT_GRACE = 60      # 점검에 걸린 초안이 있을 때 더 나은 결과를 기다리는 시간
+_DEADLINE = 300        # 전체 작성 한도
 
 _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소재를 연구하는 수석 화학자이자 기술 애널리스트입니다.
 아래 자료만 근거로, 소재 연구원과 기술 임원이 매일 읽는 [{title}]을 작성하세요.
@@ -33,6 +38,9 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
 - 논문과 전문지의 기술 내용을 중심에 두고, 뉴스는 산업 적용을 보여주는 근거로 씁니다.
 - 다루지 않을 것: 주가·실적·시장 규모 전망·인사·행사·통상 정책. 키워드만 겹치는 무관한 자료(바이오용 소프트 리소그래피, 천문 EUV, ETF 등)는 무시하고 인용하지 않습니다.
 
+[사용자 키워드] {keywords}
+- 위 키워드는 독자가 직접 고른 관심사입니다. 키워드와 직접 관련된 자료는 패터닝 소재가 아니어도 업체 동향이나 신규 기술 동향에서 반드시 다룹니다. 주가·시장 전망 기사는 예외입니다.
+{already_reported}
 [근거와 해설의 구분 - 가장 중요]
 - 자료 번호는 그 자료의 제목이나 초록에 실제로 적힌 내용에만 답니다.
 - 수치·조성·성능은 초록에 적힌 값만 씁니다. 제목만 있는 자료에서 메커니즘이나 성능을 추정하지 않습니다.
@@ -45,7 +53,7 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
 [작성 원칙]
 1) 두괄식: 각 섹션 첫 문장에 결론, 이어서 근거.
 2) 화학·공정 용어는 정확하게, 문장은 간결하게. 첫 등장하는 약어는 풀어 씁니다. 배수 표현은 숫자로 옮깁니다(two orders of magnitude → 약 100배).
-   - 학계에서 통용되는 한국어 용어만 씁니다: iodine=요오드, LCDU=국소 임계치수 균일도, moiety=작용기, swelling=팽윤, contrast=콘트라스트, developer=현상액.
+   - 학계에서 통용되는 한국어 용어만 씁니다: iodine=요오드, LCDU=국소 임계치수 균일도, moiety=작용기, swelling=팽윤, contrast=콘트라스트, developer=현상액(개발자 아님), film thickness=막 두께.
    - acidity, kinetics 같은 일반 영어 단어는 한국어로 씁니다. 전문 용어인데 통용되는 번역이 확실하지 않으면 지어내지 말고 영어 원어를 그대로 씁니다. 한자는 쓰지 않습니다.
    - LaTeX나 $ 기호를 쓰지 않습니다. 화학식과 단위는 Sn4-Si6Ph12, 18 mJ/cm2처럼 일반 글자로 씁니다.
 3) 인용은 반드시 [1][2]처럼 번호마다 대괄호를 따로 씁니다. [1, 2] 형식 금지.
@@ -63,10 +71,10 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
 새로 보고된 소재·화학·공정 기술 가운데 가장 중요한 내용 2~3문장. 목록 없이 한 문단.
 
 ## 신규 기술 동향
-포토레지스트와 주변 패터닝 소재(하부막·하드마스크·현상액·DSA·ASD·펠리클 등) 기술이 어떤 방향으로 움직이는지 주제별 ### 소제목으로 서술. 여러 자료를 묶어 흐름을 보여주고, 개별 논문의 상세 내용은 신규 논문 섹션에 맡깁니다.
+포토레지스트와 주변 패터닝 소재(하부막·하드마스크·현상액·DSA·ASD·펠리클 등) 기술이 어떤 방향으로 움직이는지 주제별 ### 소제목으로 서술. 여러 자료를 묶어 흐름을 보여주고, 개별 논문의 상세 내용은 신규 논문 섹션에 맡깁니다. 논문이 있는 날에는 논문들이 가리키는 방향을 반드시 여기서 정리합니다.
 
 ## 업체 동향
-소재·장비·칩 기업별 개발, 평가, 양산 적용, 투자, 협력 소식. 문장은 기업명으로 시작합니다. 여러 기업의 공동 발표는 한 항목으로 묶어 한 번만 쓰고, 뉴스·전문지에 나온 패터닝 소재 관련 기업 소식을 빠짐없이 다룹니다.
+소재·장비·칩 기업별 개발, 평가, 양산 적용, 투자, 협력 소식. 문장은 기업명으로 시작합니다. 여러 기업의 공동 발표는 한 항목으로 묶어 한 번만 쓰고, 뉴스·전문지에 나온 패터닝 소재·사용자 키워드 관련 기업 소식을 빠짐없이 다룹니다.
 {paper_section}
 ## 기술 시사점
 오늘 자료가 연구개발에 주는 의미와 앞으로 확인할 관전 포인트.
@@ -82,17 +90,62 @@ _PAPER_SECTION = """
 """
 
 
+_ALREADY_REPORTED = """
+[이미 전한 소식 - 지난 보고서의 업체 동향]
+{news}
+- 위 소식은 독자가 이미 읽었습니다. 다른 언론사가 다시 보도했더라도 새로운 사실이 없으면 어느 섹션에도 다시 쓰지 않습니다. 그 결과 쓸 내용이 없으면 "관련 신규 자료 없음."으로 둡니다.
+"""
+
+# 구형 모델이 되풀이하는 오역
+_TERM_FIXES = [
+    (r"영화 두께", "막 두께"),
+    (r"임계전원 균일도", "임계치수 균일도"),
+    (r"요소\s*\(([Ii])odine\)", r"요오드(\1odine)"),
+    (r"(증기|기상|카르복실산|카복실산|TMAH|알칼리|유기|수계|건식|습식)(\s*)개발자", r"\1\2현상액"),
+]
+# 한자·가나·아랍 문자·키릴 문자가 섞이면 번역이 깨진 것으로 본다
+_FOREIGN_SCRIPT = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\u0600-\u06ff\u0400-\u04ff]+")
+
+
+def section_body(report, heading):
+    m = re.search(rf"(?ms)^{re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", report)
+    return m.group(1).strip() if m else ""
+
+
+def recent_company_news(history, today, reports=3):
+    """직전 보고서들의 업체 동향. 같은 소식을 날마다 반복하지 않도록 프롬프트에 넣는다."""
+    past = [h for h in history if h["date"] != today][:reports]
+    bodies = [section_body(h["report"], "## 업체 동향") for h in past]
+    return "\n".join(b for b in bodies if b and not b.startswith("관련 신규 자료 없음"))
+
+
 def _source_line(i, item):
     line = f"[{i}] ({item['Type']}, {item['Source']}, {item['Date']}) {item['Title']}"
     return f"{line}\n    초록: {item['Abstract']}" if item.get("Abstract") else line
 
 
-def build_prompt(items):
+def build_prompt(items, keywords=(), reported=""):
     sources = "\n".join(_source_line(i, item) for i, item in enumerate(items, start=1))
     has_papers = any(item["Type"] == PAPER for item in items)
     return _PROMPT.format(
-        title=REPORT_TITLE, sources=sources, paper_section=_PAPER_SECTION if has_papers else ""
+        title=REPORT_TITLE,
+        sources=sources,
+        paper_section=_PAPER_SECTION if has_papers else "",
+        keywords=", ".join(keywords),
+        already_reported=_ALREADY_REPORTED.format(news=reported) if reported else "",
     )
+
+
+def _problems(report, items):
+    """저장하기 전에 다시 쓰게 할 문제들."""
+    problems = []
+    foreign = _FOREIGN_SCRIPT.findall(report)
+    if foreign:
+        problems.append(f"다른 문자 섞임: {', '.join(foreign[:3])}")
+    trend = section_body(report, "## 신규 기술 동향")
+    if trend.startswith("관련 신규 자료 없음") and any(item["Type"] == PAPER for item in items):
+        problems.append("논문이 있는데 신규 기술 동향이 비어 있음")
+    return problems
 
 
 def rank_models(names):
@@ -141,7 +194,10 @@ def _extract_report(payload):
         return None, f"양식 누락: {', '.join(missing)}"
     sections = re.split(r"(?m)^(?=## )", text[start:])
     kept = [sec for sec in sections if sec.split("\n", 1)[0].strip() in _ALLOWED_SECTIONS]
-    return "".join(kept).strip(), None
+    report = "".join(kept).strip()
+    for pattern, fixed in _TERM_FIXES:
+        report = re.sub(pattern, fixed, report)
+    return report, None
 
 
 def _call_model(headers, model, contents, no_thinking_control):
@@ -168,20 +224,34 @@ def _call_model(headers, model, contents, no_thinking_control):
     return None, error, res.status_code in (429, 500, 503)
 
 
-def generate_report(api_key, items):
+def _split_by_generation(models):
+    """(최신 세대 flash, 나머지). gemini-3.8이 최신이면 3.x flash가 앞쪽에 들어간다."""
+    def generation(model):
+        m = re.match(r"gemini-(\d+)(?:\.\d+)?-flash(?!-lite)", model)
+        return int(m.group(1)) if m else 0
+    newest = max(map(generation, models), default=0)
+    current = [m for m in models if newest and generation(m) == newest]
+    return current, [m for m in models if m not in current]
+
+
+def generate_report(api_key, items, keywords=(), reported=""):
     """패터닝 소재 브리핑 Markdown을 생성한다. 모든 모델이 실패하면 RuntimeError.
 
     최신 모델은 자주 과부하라 순서대로 기다리면 몇 분씩 걸린다. 실패하면 즉시, 답이 늦으면
-    _HEDGE_AFTER초 뒤에 다음 모델에도 요청하고 가장 먼저 완성된 보고서를 쓴다."""
+    _HEDGE_AFTER초 뒤에 다음 모델에도 요청하고 점검을 통과한 첫 보고서를 쓴다."""
     headers = {"x-goog-api-key": api_key}
-    contents = [{"parts": [{"text": build_prompt(items)}]}]
-    waiting = list(dict.fromkeys(_candidate_models(headers)))
+    contents = [{"parts": [{"text": build_prompt(items, keywords, reported)}]}]
+    current, old = _split_by_generation(list(dict.fromkeys(_candidate_models(headers))))
     no_thinking_control = set()
     results = queue.Queue()
+    attempts = Counter()
     running = 0
-    failures = 0
+    draft = None  # (문제 수, 본문): 점검에 걸렸지만 더 나은 결과가 없으면 쓴다
     last_error = "응답 없음"
-    deadline = time.monotonic() + _DEADLINE
+    start = time.monotonic()
+    deadline = start + _DEADLINE
+    waiting = [(start, m) for m in current]  # (요청 가능 시각, 모델)
+    next_launch = start
 
     def work(model):
         try:
@@ -189,26 +259,50 @@ def generate_report(api_key, items):
         except Exception as e:
             results.put((model, None, str(e), False))
 
-    while (waiting or running) and time.monotonic() < deadline:
-        if waiting:
+    while waiting or old or running:
+        now = time.monotonic()
+        if now >= deadline:
+            break
+        if old and (now >= start + _OLD_MODELS_AFTER or not (waiting or running)):
+            waiting = [(now, m) for m in old] + waiting
+            old = []
+            next_launch = now
+        ready = next((w for w in waiting if w[0] <= now), None)
+        if ready and now >= next_launch:
+            waiting.remove(ready)
+            attempts[ready[1]] += 1
             # 데몬 스레드라서 먼저 끝난 결과를 쓰고 나면 남은 요청을 기다리지 않는다
-            threading.Thread(target=work, args=(waiting.pop(0),), daemon=True).start()
+            threading.Thread(target=work, args=(ready[1],), daemon=True).start()
             running += 1
-        wait = _HEDGE_AFTER if waiting else max(1, deadline - time.monotonic())
+            next_launch = now + _HEDGE_AFTER
+
+        wake = [deadline]
+        if waiting:
+            wake.append(max(next_launch, min(t for t, _ in waiting)))
+        if old:
+            wake.append(start + _OLD_MODELS_AFTER)
         try:
-            model, text, error, retryable = results.get(timeout=wait)
+            model, text, error, retryable = results.get(timeout=max(0.05, min(wake) - time.monotonic()))
         except queue.Empty:
             continue
         running -= 1
+        now = next_launch = time.monotonic()
         if text:
-            logger.info(f"리포트 생성 완료 [{model}] ({len(text)} chars)")
-            return text
+            problems = _problems(text, items)
+            if not problems:
+                logger.info(f"리포트 생성 완료 [{model}] ({len(text)} chars, {now - start:.0f}초)")
+                return text
+            if draft is None:
+                deadline = min(deadline, now + _DRAFT_GRACE)
+            if draft is None or len(problems) < draft[0]:
+                draft = (len(problems), text)
+            error = "점검: " + " / ".join(problems)
         last_error = f"[{model}] {error}"
         logger.warning(f"Gemini 실패 {last_error}")
-        if retryable:
-            waiting.append(model)
-            failures += 1
-            if failures % 4 == 0:
-                time.sleep(5)  # 모두 과부하일 때 요청을 몰아치지 않는다
+        if retryable and attempts[model] < _MAX_ATTEMPTS:
+            waiting.append((now if text else now + _RETRY_WAIT, model))
 
+    if draft:
+        logger.warning("점검을 통과한 보고서가 없어 가장 나은 초안을 사용")
+        return draft[1]
     raise RuntimeError(f"AI 리포트 생성 실패: {last_error}")
