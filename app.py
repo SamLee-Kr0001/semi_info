@@ -225,6 +225,8 @@ div.stButton > button p, button[data-testid="stPopoverButton"] p { color: inheri
 .si-table table { border-collapse: collapse; min-width: 720px; width: 100%; font-size: 14px; line-height: 1.5; }
 .si-table th, .si-table td { border: 0; border-bottom: 1px solid {line}; padding: 10px 12px 10px 0; text-align: left; vertical-align: top; }
 .si-table th { color: {text}; font-weight: 600; white-space: nowrap; }
+/* ── 키워드 입력칸: 테마 색에 맞춘다 ── */
+[data-testid="stTextArea"] [data-baseweb="textarea"], [data-testid="stTextArea"] [data-baseweb="base-input"], [data-testid="stTextArea"] textarea { background: {surface2} !important; color: {text} !important; caret-color: {text}; border-color: {line2} !important; }
 /* ── 참고 기사 ─────────────────────────────────────────── */
 .si-refs { border-top: 1px solid var(--line); padding-top: 8px; }
 .si-refs summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font-size: 17px; font-weight: 600; color: var(--ink); }
