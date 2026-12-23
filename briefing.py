@@ -56,7 +56,7 @@ _PROMPT = """당신은 포토레지스트를 비롯한 반도체 패터닝 소�
    - 학계에서 통용되는 한국어 용어만 씁니다: iodine=요오드, LCDU=국소 임계치수 균일도, moiety=작용기, swelling=팽윤, contrast=콘트라스트, developer=현상액(개발자 아님), film thickness=막 두께.
    - acidity, kinetics 같은 일반 영어 단어는 한국어로 씁니다. 전문 용어인데 통용되는 번역이 확실하지 않으면 지어내지 말고 영어 원어를 그대로 씁니다. 한자는 쓰지 않습니다.
    - LaTeX나 $ 기호를 쓰지 않습니다. 화학식과 단위는 Sn4-Si6Ph12, 18 mJ/cm2처럼 일반 글자로 씁니다.
-3) 인용은 반드시 [1][2]처럼 번호마다 대괄호를 따로 씁니다. [1, 2] 형식 금지.
+3) 핵심 요약을 포함해 사실을 쓴 모든 문장에 자료 번호를 답니다. 인용은 반드시 [1][2]처럼 번호마다 대괄호를 따로 씁니다. [1, 2] 형식 금지.
 4) 성능 비교에 도움이 될 때만 표를 하나 쓰되, 자료 번호 열을 포함해 5열 이하로 합니다.
 5) 해당하는 자료가 없는 섹션은 지어내지 말고 "관련 신규 자료 없음." 한 줄만 씁니다.
 
@@ -93,7 +93,7 @@ _PAPER_SECTION = """
 _ALREADY_REPORTED = """
 [이미 전한 소식 - 지난 보고서의 업체 동향]
 {news}
-- 위 소식은 독자가 이미 읽었습니다. 다른 언론사가 다시 보도했더라도 새로운 사실이 없으면 어느 섹션에도 다시 쓰지 않습니다. 그 결과 쓸 내용이 없으면 "관련 신규 자료 없음."으로 둡니다.
+- 위 소식은 독자가 이미 읽었습니다. 다른 언론사가 다시 보도했더라도 새로운 사실이 없으면 핵심 요약의 산업계를 포함해 어느 섹션에도 다시 쓰지 않습니다. 그 결과 쓸 내용이 없으면 "관련 신규 자료 없음."만 쓰고, 무엇을 왜 뺐는지는 적지 않습니다.
 """
 
 # 구형 모델이 되풀이하는 오역
@@ -142,6 +142,9 @@ def _problems(report, items):
     foreign = _FOREIGN_SCRIPT.findall(report)
     if foreign:
         problems.append(f"다른 문자 섞임: {', '.join(foreign[:3])}")
+    for name, text in zip(("산업계", "기술"), re.split(r"(?m)^### .*$", section_body(report, "## 핵심 요약"))[1:]):
+        if not text.strip().startswith("관련 신규 자료 없음") and not re.search(r"\[\d", text):
+            problems.append(f"핵심 요약 {name}에 출처 없음")
     trend = section_body(report, "## 신규 기술 동향")
     if trend.startswith("관련 신규 자료 없음") and any(item["Type"] == PAPER for item in items):
         problems.append("논문이 있는데 신규 기술 동향이 비어 있음")
