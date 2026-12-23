@@ -2,7 +2,7 @@
   {
     "date": "2026-12-23",
     "title": "패터닝 소재 기술 브리핑",
-    "report": "## 핵심 요약\n### 산업계\n관련 신규 자료 없음.\n\n### 기술\n원자층/분자층 증착(ALD/MLD) 기반 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막의 헥사플루오로아세틸아세톤(hfacH) 증기 건식 현상 공정에서 머신러닝 분석을 결합하여 리소그래피 변수를 정량적으로 도출하는 기법이 연구되었습니다 [6]. 노광 미세 공정에서는 몰리브덴-질화물/붕소(MoxN/B) 다층막 구조를 통한 6.6 nm 차세대 극자외선(BEUV) 반사경 및 마스크 흡수체 기술과 함께, 325 nm 레이저 액침 간섭 리소그래피를 이용한 섭웨이블랭스 격자 제작 기법이 제시되었습니다 [1] [4] [7].\n\n## 신규 기술 동향\n### 원자층 증착 기반 레지스트의 건식 현상 및 머신러닝 분석\n아모퍼스 금속-이미다졸레이트(a-M:Im) 박막 계열 소재는 전자빔(e-beam) 및 극자외선(EUV)용 고해상도 레지스트 물질로 검토되고 있습니다 [6]. 최근 연구에서는 ALD/MLD로 형성된 약 10 nm 두께의 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막을 대상으로 헥사플루오로아세틸아세톤(hfacH) 증기를 이용한 건식 현상(dry development) 공정이 적용되었습니다 [6]. 노광 에너지 및 도즈 매트릭스 데이터에 머신러닝 알고리즘을 결합하여 정밀한 원자력간섭현미경(AFM) 기반 3차원 패턴 형상 도출 및 노광 변수 최적화가 이루어지고 있습니다 [6].\n\n### BEUV(6.6 nm) 노광용 다층막 및 마스크 소재\nEUV보다 짧은 6.6 nm 파장을 사용하는 차세대 극자외선(BEUV) 리소그래피 분야에서는 높은 반사율과 화학적 내구성을 동시에 확보하기 위한 반사경 및 마스크 소재 연구가 진행되고 있습니다 [4] [7]. 기존 란타넘(La) 기반 다층막이 수증기 및 수소 플라즈마 환경에서 화학적 안정성 문제를 겪는 것을 극복하기 위해 몰리브덴-질화물/붕소(MoxN/B) 다층막 구조가 언밸런스드 마그네트론 스퍼터링 공정으로 제작되었습니다 [4]. 또한, BEUV 파장 영역의 낮은 굴절률 콘트라스트로 인해 발생하는 마스크 3차원 효과(M3D) 및 미세 표면 거칠기에 의한 광산란 문제를 해결하기 위해 질화물 기반 마스크 흡수체의 기체 반응 성장 동역학 연구가 수행되고 있습니다 [7].\n\n### 미세 패턴 형성 및 광학 소자 패터닝 공정\n포토레지스트 프로파일 정밀 제어를 위해 간섭 리소그래피와 그레이스케일 레이저 직착(Direct Laser Writing) 공정이 광학 소재 패터닝에 적용되고 있습니다 [1] [2] [3]. 프리즘 기반 고체 액침 리소그래피(SIL)와 글리세롤 커플링 제어를 적용하여 325 nm 파장에서 정립파(standing-wave)에 의한 레지스트 프로파일 변형을 완화하고 석영 기판으로 이온 식각 패턴을 전사하는 공정이 확인되었습니다 [1]. 공정 변수 최적화를 통해 막 두께 균일도 제어 및 식각 선택비 조절을 통한 3D 구조 전사 기법이 개발되고 있습니다 [3].\n\n## 업체 동향\n관련 신규 자료 없음.\n\n## 신규 논문\n### 머신러닝을 이용한 아모퍼스 제올라이트 이미다졸레이트 레지스트의 리소그래피 변수 결정\nALD/MLD 공정으로 약 10 nm 두께의 아모퍼스 아연 이미다졸레이트(aZnMIm) 박막을 형성한 후 5~30 keV 에너지 범위의 전자빔 노광과 hfacH 증기 기반 건식 현상 공정을 수행했습니다 [6]. 노광 및 현상 변수에 따른 레지스트의 정량적 특성을 도출하기 위해 도즈 매트릭스 패터닝 결과와 AFM 측정을 통한 규격화된 높이, 면적, 부피, 둘레 데이터를 수집했습니다 [6]. 머신러닝 알고리즘(선형 회귀, 2차 다항식 회귀, 기하 조화 등 4종)을 훈련 및 검증하여 복잡한 노광·현상 공정 조건과 레지스트 패턴 형성 성능 간의 정량적 매핑 체계를 구축했습니다 [6].\n\n### BEUV 리소그래피용 MoxN/B 다층막 소재의 반사율 및 내구성 분석\n6.6 nm 파장의 BEUV 리소그래피 적용을 위해 언밸런스드 마그네트론 스퍼터링 방식으로 MoxN/B 다층막을 제작하고 NewSUBARU 방사광 시설에서 반사율 및 EUV 유도 수소 플라즈마 내구성을 평가했습니다 [4]. X선 반사율 측정(XRR) 및 STEM-EDX 분석을 실시한 결과, 80쌍 전사 구조의 MoxN/B 다층막 시뮬레이션 계산상 반사율은 6.60 nm 파장에서 약 67.5%로 산출되었으나 실제 실험 측정한 반사율 값은 8.5% 수준을 기록했습니다 [4].\n\n### BEUV 마스크 및 반사경의 광학 특성 및 기체 반응 표면 성장 연구\n6.6 nm 파장에서 낮은 굴절률 콘트라스트에 의해 약 200쌍의 다층막 계면이 요구됨에 따라 발생하는 마스크 3차원 효과(M3D)와 표면 거칠기 산란을 분석했습니다 [7]. 유한 이동성 유체(finite-mobility solid-on-solid) 모델과 랭뮤어-힌쉘우드(Langmuir-Hinshelwood) 동역학 기반 흡착 피복도 모델을 적용하여 반응성 기체 증착 과정의 표면 성장 거칠기를 기계적으로 해석하고, M3D 제어를 위한 질화물 기반 BEUV 마스크 흡수체의 광학적 특성을 도출했습니다 [7].\n\n### 프리즘 기반 고체 액침 리소그래피를 이용한 섭웨이블랭스 격자 제작\n325 nm 헬륨-카드뮴(He-Cd) 레이저 간섭 노광 시 발생하는 정립파 효과에 의한 포토레지스트 프로파일 변형을 억제하기 위해 커스텀 프리즘과 글리세롤 액침 매질을 결합한 고체 액침 리소그래피 공정을 적용했습니다 [1]. 노광 후 현상 및 반응성 이온 식각(RIE)을 거쳐 석영(Quartz) 기판 상에 섭웨이블랭스 격자 패턴을 전사했습니다 [1].\n\n### 그레이스케일 레이저 직착 및 ICP 식각을 통한 대구경 ultra-low-NA 원통형 렌즈 아레이 제작\n그레이스케일 레이저 직접 기입으로 포토레지스트 상에 3D 입체 윤곽을 형성한 후, 낮춘 식각 선택비를 활용해 유도결합플라즈마(ICP) 식각으로 석영 기판에 형상을 전사했습니다 [3]. 스핀 코팅, 프리베이크, 노광, 현상 조건을 최적화하여 4인치 기판 상에서 막 두께 불균일도 ±3% 이내, 설계 높이 대비 프로파일 편차 5% 이내를 달성했으며, 식각 후 표면 거칠기(Ra)는 30 nm 이하를 기록했습니다 [3].\n\n### 직착 레이저 리소그래피 기반 가우시안 빔 감쇄 분석을 통한 3D 홀로그램 구조 형성\n흡수성 포토레지스트 내부의 가우시안 빔 전파 및 감쇄 특성을 분석하여 그레이스케일 리소그래피 노광 공정을 개선했습니다 [2]. 이를 통해 비이상적 노광에 의한 포토레지스트 해상도 저하를 방지하고 변동 높이를 갖는 마이크로렌즈 및 프레넬 렌즈 구조를 형성했습니다 [2].\n\n## 기술 시사점\naZnMIm 및 hfacH를 활용한 ALD/MLD 기반 건식 현상 레지스트 기술은 해상도 확보와 액체 현상액에 의한 패턴 붕괴를 회피할 수 있는 가능성을 보여줍니다 [6]. 이 과정에서 머신러닝 매핑 체계의 도입은 복잡한 유기-금속 레지스트 공정 변수(도즈, 건식 에칭/현상 조건) 최적화에 드는 R&D 시간을 대폭 단축할 수 있는 유용한 방법론입니다 [6].\n\nBEUV(6.6 nm) 영역을 겨냥한 MoxN/B 다층막 연구에서는 시뮬레이션 수치(67.5%)와 실제 박막 스퍼터링 반사율(8.5%) 사이에 큰 격차가 확인되었습니다 [4]. 이는 차세대 파장용 반사경 및 마스크 소재 개발 시 계면 혼합 제어, 증착 박막의 결정성 확보, 미세 표면 거칠기 억제 기술이 수반되어야 함을 시사합니다 [4] [7].",
+    "report": "## 핵심 요약\n### 산업계\n원익머트리얼즈는 SK하이닉스와 극자외선(EUV) 주석 박막에 관한 특허를 공동 출원했다 [31][48]. 에프에스티는 EUV 인프라 장비의 첫 해외 출하를 진행하고 펠리클 양산을 준비하고 있다 [17][45].\n\n### 기술\n아모퍼스 아연 이미다졸레이트(aZnMIm) 박막 기반 분자 레지스트에 전자빔(e-beam) 노광과 헥사플루오로아세틸아세톤(hfacH) 기체 건식 현상을 적용하고 머신러닝 분석을 연계하는 평가 체계가 제시되었다 [6]. BEUV(Beyond EUV, 6.6 nm 파장) 공정을 위해 MoxN/B 다층막 거울 및 질화물 기반 흡수체가 검토되었으며, 80쌍 구성을 시뮬레이션한 결과 6.60 nm 파장에서 67.5%의 반사율이 예측되었다 [4][7].\n\n## 신규 기술 동향\n### BEUV 마스크 및 노광 소재 탐색\n6.6 nm 파장을 사용하는 BEUV 리소그래피 구현을 위해 다층막 반사경 및 마스크 소재 연구가 진행되고 있다 [4][7]. 기존 La 기반 다층막은 60% 이상의 반사율을 보이나 대기 중 수증기 및 EUV 유도 수소 플라즈마 환경에서 화학적 안정성에 한계가 지적된다 [4]. 이를 대체하기 위해 불균일 마그네트론 스퍼터링으로 제작된 MoxN/B 다층막의 반사율과 수소 플라즈마 내구성이 신기술로 제시되었다 [4]. 또한, BEUV 굴절률 콘트라스트 한계로 인해 필요한 다층막 계면 수 증가가 광산란과 마스크 3D 효과(M3D)를 유발함에 따라, 질화물 기반 마스크 흡수체 최적화 및 랑뮈어-힌셸우드(Langmuir-Hinshelwood) 운동학 기반 수용형 성장을 적용한 기체 반응 성장의 수치 해석 모델링이 연구되고 있다 [7].\n\n### 기체 현상 기반 미세 패터닝 소재 및 ML 분석\n원자층/분자층 증착(ALD/MLD) 방식으로 형성된 무정형 금속-이미다졸레이트(a-M:Im) 계열의 aZnMIm 박막(~10 nm)이 하이-NA EUV 및 전자빔용 차세대 레지스트 소재로 탐색되었다 [6]. 이 레지스트는 hfacH 기체를 이용한 건식 현상(dry development) 공정을 거치며, 선량 반응과 원자힘 현미경(AFM) 데이터를 머신러닝(ML) 알고리즘으로 분석하여 최적 노광·현상 조건을 추출하는 방법론이 확인되었다 [6].\n\n### 마스크 데이터 구조 및 광학 노광 공정 기술\n곡선형(curvilinear) 마스크 데이터 포맷(SEMI P49 표준의 MULTIGON 구조)을 적용할 때 Bezier 및 B-spline 곡선을 활용하여 웨이퍼 전사 충실도를 확보하는 연구가 시뮬레이션으로 검증되었다 [8]. 광학 리소그래피 시뮬레이션 분야에서는 SOCS(Sum of Coherent Systems) 모델 사용 시 나타나는 TCC(Transmission Cross Coefficient) 절단 오차와 이에 따른 허위 이미지 아티팩트를 방지하기 위해 나이퀴스트 그리드보다 작은 그리드 크기를 적용하는 방식이 제안되었다 [9]. 대면적 광학 소자 패터닝 측면에서는 수중 액침(glycerol 굴절률 정합) 기반 325 nm 레이저 간섭 리소그래피 및 그레이스케일 레이저 직접 기입과 식각(ICP)을 결합한 3D 레지스트 프로파일 제어 기술이 제시되었다 [1][2][3].\n\n## 업체 동향\n원익머트리얼즈는 SK하이닉스와 공동으로 EUV 주석(Sn) 박막 관련 특허를 출원했다 [31][48].\n\n에프에스티는 EUV 인프라 장비의 첫 해외 출하를 진행했으며, 펠리클 양산 및 공급을 추진 중이다 [17][45].\n\n동진쎄미켐은 중국 현지 법인인 혜주동진쎄미켐전자재료의 지분을 766억 원(765억 7,253만 원)에 취득하여 지분 100%를 확보했다 [22][34][44][54].\n\n와이씨켐은 80억 원 규모의 신주인수권부사채(BW)를 취득하여 소각 절차를 진행한다 [25].\n\n에스앤에스텍은 제닉스로보틱스로부터 중국 법인 관련 물류자동화 장비를 수주받았다 [28].\n\n도쿄오카공업, JSR, SK머티리얼즈(SK머티리얼즈 퍼포먼스) 관련 신규 기술 동향은 보고되지 않았다.\n\n## 신규 논문\n### 무정형 아연 이미다졸레이트 레지스트의 전자빔 노광 및 건식 현상 특성\n- **연구 내용**: ALD/MLD 공정으로 제작된 약 10 nm 두께의 무정형 아연 이미다졸레이트(aZnMIm) 박막을 전자빔 레지스트로 적용하고, hfacH 기체 상 현상 공정을 수행했다 [6].\n- **작동 원리**: 전자빔 조사 영역의 화학적 변성을 유도한 후, hfacH 증기와의 반응성을 이용해 젖음성 현상액(wet developer) 없이 건식 방식으로 박막을 선택적으로 제거한다 [6].\n- **보고된 성능**: 5~30 keV 전자빔 에너지 영역에서 선량 매트릭스 패턴을 형성했다 [6]. AFM으로 정량화한 높이, 면적, 부피, 둘레 데이터를 리니어 회귀, 2차 다항식 회귀, 지오메트릭 하모닉 등 4가지 머신러닝 알고리즘에 학습시켜 노광 및 현상 변수와 레지스트 성능 간 상관관계를 지도화했다 [6].\n\n### Beyond EUV(6.6 nm)용 MoxN/B 다층막 거울 개발 및 내구성 평가\n- **연구 내용**: La 기반 다층막의 대기 중 수증기 및 수소 플라즈마 부식 문제를 해결하기 위해 MoxN/B 기반 다층막을 불균일 마그네트론 스퍼터링으로 제작하고 반사율과 내구성을 평가했다 [4].\n- **작동 원리**: Mo 수화물/질화물층과 B 층의 주기적 적층을 통해 6.6 nm 파장에서 브래그 반사 조건을 구현한다 [4].\n- **보고된 성능**: 80쌍(pairs) 계산 모델에서 6.60 nm 파장 기준 이론 반사율은 67.5%로 계산되었으나, 실측 반사율은 8.5% 수준을 기록했다 [4]. XRR 및 STEM-EDX 분석으로 계면 프로파일을 측정하고 NewSUBARU 방사광 시설에서 수소 플라즈마 내구성을 측정했다 [4].\n\n### BEUV 마스크 및 반사경의 광학 모델링과 M3D 억제 연구\n- **연구 내용**: 6.6 nm 파장에서의 적은 굴절률 차이로 인해 200쌍 수준의 다층막이 요구됨에 따라 발생하는 거칠기 기반 광산란 및 마스크 3D 효과(M3D)를 저감하기 위한 광학 모델을 구축했다 [7].\n- **작동 원리**: 랭뮈어-힌셸우드 운동학 기반의 유한 이동성 SOS(Solid-on-Solid) 모델을 적용해 기체 반응 증착 중 키네틱 거칠기(kinetic roughness) 형성을 수치화했다 [7].\n- **보고된 성능**: 질화물 기반 BEUV 마스크 흡수체를 도입하여 유효 반사면 깊이(Zeff) 증가에 따른 M3D 오차를 제어할 수 있는 흡수체 광학 설계를 제안했다 [7].\n\n### SEMI P49 곡선형(Curvilinear) 데이터 포맷 기반 마스크-웨이퍼 전사 충실도 분석\n- **연구 내용**: Bezier 및 B-spline 곡선 형태의 MULTIGON 데이터 구조를 적용해 곡선형 마스크 패턴의 데이터 압축 효율 및 웨이퍼 전사 충실도를 측정했다 [8].\n- **작동 원리**: 쪼개진 레이아웃 데이터를 제한된 허용 오차(maximum allowable error) 기준 하에 곡선형 데이터로 변환하고 광학 공정 시뮬레이션을 수행한다 [8].\n- **보고된 성능**: 시뮬레이션 결과, 웨이퍼 인쇄 오차가 실제 마스크 형성 오차보다 낮게 유지되어 공정 마진이 확보됨을 입증했다 [8].\n\n### SOCS 모델 내 TCC 절단(Truncation)으로 인한 노광 이미지 아티팩트 저감\n- **연구 내용**: SOCS 기반 고속 노광 시뮬레이션에서 TCC 고유값 절단이 유발하는 계산 오류를 수학적으로 분석했다 [9].\n- **작동 원리**: 광학 전달 함수(TCC)의 주요 고유값만 추출해 계산 속도를 높이는 과정에서 일어나는 이미지 왜곡 현상을 격자 크기 조절로 억제한다 [9].\n- **보고된 성능**: 광학 이미지의 나이퀴스트(Nyquist) 격자보다 작은 격자 크기를 설정함으로써 TCC 절단에 의해 발생하는 음의 이미지 강도(negative intensity) 및 주기 패턴의 비주기적 왜곡 현상을 방지할 수 있음을 확인했다 [9].\n\n### 고체 액침 및 편광 조절 간섭 리소그래피를 통한 차세대 격자 제작\n- **연구 내용**: 325 nm He-Cd 레이저, 프리즘 고체 액침 구조, 글리세롤 굴절률 매개체를 결합한 간섭 리소그래피 공정을 구축했다 [1].\n- **작동 원리**: 편광 변조와 액침 프리즘을 통해 노광 기하 구조를 제어하여 박막 내부 정립파(standing-wave)에 의한 레지스트 프로파일 왜곡을 줄인다 [1].\n- **보고된 성능**: 현상 후 유전체 ICP 식각을 수행하여 석영 기판에 서브웨이블랭스 격자 구조를 전사했다 [1].\n\n### 그레이스케일 레이저 기입 및 ICP 식각 기반 렌즈 아레이 제작\n- **연구 내용**: ultra-low NA(< 0.1) 실린더 렌즈 아레이 제작을 위해 그레이스케일 레이저 직접 기입과 low-selectivity ICP 식각을 연계했다 [3].\n- **작동 원리**: 레지스트에 연속적인 3차원 입체 형상을 형성한 뒤, 선택비가 낮은 ICP 조건으로 식각하여 석영 기판에 1:1에 가까운 비율로 레지스트 형상을 전사한다 [3].\n- **보고된 성능**: 코팅, 스핀, 노광 및 현상 공정을 최적화하여 도포 막 두께 불균일도 ±3% 이하, 설계 높이(sag height) 대비 프로파일 편차 5% 이하를 달성했다 [3]. 4인치 석영 기판에서 식각 표면 거칠기(Ra) 30 nm 이하를 얻었다 [3].\n\n### 흡수성 레지스트 내 가우시안 빔 감쇠 모델링 기반 3D 그레이스케일 리소그래피\n- **연구 내용**: 감광제 내부에서의 가우시안 빔 전파 및 흡수 감쇠 메커니즘을 적용하여 3차원 마이크로 구조체를 제작했다 [2].\n- **작동 원리**: 레이저 출력과 레지스트 내부 흡수 계수를 정량화하여 잔여 막 두께를 정밀하게 조절한다 [2].\n- **보고된 성능**: 높이가 가변되는 미세렌즈, 프레넬 렌즈, 블레이즈드 회절격자(blazed grating) 등의 광학 구조체를 3차원으로 형성했다 [2].\n\n## 기술 시사점\nMoxN/B 다층막 시뮬레이션 결과(67.5%)와 실제 측정 반사율(8.5%) 간 차이는 스퍼터링 공정 중 발생하는 계면 거칠기 및 확산층 형성에 기인하므로, 계면 제어 기술이 BEUV 반사경 실용화의 핵심 과제로 확인된다 [4]. \n\naZnMIm 분자 레지스트와 hfacH 기체 현상 공정의 조합은 액체 현상액에 의한 패턴 붕괴를 회피할 수 있는 방안을 제공한다 [6]. 머신러닝 데이터 구축 시 AFM으로 추출한 볼륨 및 둘레 변화량을 핵심 관측 지표로 삼는 것이 유용하다 [6]. \n\n마스크 데이터 처리 측면에서는 SEMI P49 표준 곡선 포맷 적용 시 마스크 제작 오차가 웨이퍼로 전이되는 비율이 감소함이 시뮬레이션으로 입증됨에 따라, 하이-NA EUV용 렌즈 왜곡 및 M3D 보정을 위한 곡선형 ILT(역리소그래피 기술) 도입에 양산 적용 타당성이 부여된다 [8].",
     "articles": [
       {
         "Type": "논문",
@@ -68,6 +68,13 @@
         "Date": "2026-11-23"
       },
       {
+        "Type": "전문지",
+        "Title": "Monotonic Machine Learning Improves Full-Chip Inverse Lithography - Semiconductor Engineering",
+        "Link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMTdJLS1FNVpoMURvRFEwOFhwXzlUcGNfa3pEZjhuT2lyLVFBdk5VRlFWZUticW94UkRiTU9oWXFwdmtuanZQM1pfZGtLQkZFMFh2T2FSMUlmejBmbEdJZEhhdktNMmxzOXpDZHdJZ2JyN19WSVhxUW1hQ1I2OGMwaVAxRTNIQ0ZqamFvd1ctYVlPbE9yeHVxaGd3?oc=5",
+        "Source": "Semiconductor Engineering",
+        "Date": "2026-12-22"
+      },
+      {
         "Type": "뉴스",
         "Title": "Photoresist Removal Chemistries Market in Australia: Size, Trends and Forecast to 2035 - IndexBox",
         "Link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQUFSYXJfY0NlYzZ1c3VhR0lEY3lSOUYtQ2l1Zmx3Q0VudS1DVGV0azUtZDhUX3VZODJwTjVHQjJkSjVRSVpMb2VOVFpvRlVPa2NBZ0sxNk9wUEdQTUlTVjZaWG41NTlaZk9CNWhBQzZadFRwSWhKUDNmZld5Ul80YlBHQ19QZm5GdktfMjdDbndvR1lBai1ZTnR3VjRneTYwQmZrV241MlpXMzdLeHZISTNGTDBYWFBSRU5RNGlYVQ?oc=5",
@@ -77,11 +84,19 @@
       },
       {
         "Type": "뉴스",
-        "Title": "[NC스테이지] 가위와 바늘이 빚은 움직임… '바디 패터닝' - 뉴스컬처",
-        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE53Qmg2bnFOb21rdmlCc2VWdWF5c1FfMko3Qnlwb1IwbFhJMElqclRyNkVVZ1ZwaG9IaGFRRVVfS1U0OEc2VmpSaEdvdzVqbmQ5bzA4a0xhbW9zbGNZQ0dEX2owQXJidw?oc=5",
-        "Source": "뉴스컬처",
-        "Date": "2026-12-23",
-        "Keyword": "패터닝 소재"
+        "Title": "[유럽 특징주] ASML, EUV 독점에 AI 수요까지…유럽 첫 1조달러 기업 후보 부상 - 뉴스핌",
+        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9LTkhMX2lLSXlNNTk3MHBDeTVIZDZSSUk4UzQzeXRzT1NjZjN1TGxSMk1aeVB4dDVuenZVOGw3ZFEzcUJOOTU0c3M1bmhLazhabVdyVGlDS3NyMFB4?oc=5",
+        "Source": "뉴스핌",
+        "Date": "2026-12-18",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Lasertec: The Market Is Overpricing Its Leadership In EUV Inspection (OTCMKTS:LSRCY) - Seeking Alpha",
+        "Link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS2FHY3VoN1lzcU5ZOGoxeEpMc2pjYm5RQzhsMVRDNUJIRExkZmZ4VUI5MUt2Q3NWWm5wLWtSdkZ3ZmRiUWVlZWdtWE41amtVUm5UcTNDVk9qdk0yY0xHY2F4QmxVWUQ3MG1GakpKRURIc09XbHM1TllSTzZzaHU2dHlnd3ZybHF1MTQ3Q3ZaRVo4eE53UkIzMEU5WFR2ZDdFRzFoNGN3S0NadHlD?oc=5",
+        "Source": "Seeking Alpha",
+        "Date": "2026-12-18",
+        "Keyword": "EUV"
       },
       {
         "Type": "뉴스",
@@ -90,9 +105,377 @@
         "Source": "DQ",
         "Date": "2026-12-21",
         "Keyword": "High-NA EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "마이크론, 2029년까지 ASML 노광장비 확보⋯선급금 지급[컨콜] - 아이뉴스24",
+        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB1QlVPdERBVC1McmhrVDZER3M0Wmg2b1UtYTc1R1paVmIzeVpzelNNOWxYQ00wNFJEc0Zsdm5aMkU1VzIwS0g0M2RXOA?oc=5",
+        "Source": "아이뉴스24",
+        "Date": "2026-12-18",
+        "Keyword": "노광 공정"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "빛깔 바꿔 정보 쓰고 지운다…차세대 광메모리 반도체 소재 개발 - DongA Science",
+        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE95OGFNbmFiNTZBa1IwYVdIaDVIcVNrQmlCTWl3RWZiNHk1eUtFWVBieHNtOXlUeEdHbEpOQTVDSC1ocl9sT2ctaWpiTEZVblJhM0stYQ?oc=5",
+        "Source": "DongA Science",
+        "Date": "2026-12-21",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "에프에스티 | EUV 장비 공급 본격화, 펠리클 양산과 2027년 이익 회복이 관건 - 네이버 프리미엄콘텐츠",
+        "Link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeWNrSFpBb1pObVo3eXZmVzQ0R1g1cUxjVWRNWXlDemZlY1FZUW9FZUdoNHZFWnJZeHU2cC1HNlloalZXNVVMQk1mdDg2UXVpVUtxTm4tdTdleTRWb1Q4dXdaSUtaTUVsVXRVU3FPUmZfM25zWmk1NmJhY1ZkaXR1c29KaVdzVWIx?oc=5",
+        "Source": "네이버 프리미엄콘텐츠",
+        "Date": "2026-12-17",
+        "Keyword": "EUV 펠리클"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "힘스, 삼성D에 포토마스크 검사기 공급…100억원 수주 - 디일렉",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RVTZGRVRobGNmMGVycnhRRkJKd2YtQWRiaWFJeTVJTHpxbzYzVlBhcEs1REFvX0VqZ25NM2NYTElfd3hPZTE0bWZTR3RscVBLc18xSUExdEhnTW5xQ3hYSlZVVmZRZw?oc=5",
+        "Source": "디일렉",
+        "Date": "2026-12-22",
+        "Keyword": "포토마스크"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Tata backs photomask localization, but India may need overseas foundry demand - digitimes",
+        "Link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQODZxT2JqekpFZnFVeGh3bnRsUUFJWWdPWC14Rld5OFgwUV9kZGgycEs3NTNfM0Y1cENYWnIyeGxpWGtPYXFrRXVWeHZzMHZDZGJyVzJnZTgxVWZNQVFHSlU2UmJzQW00c0hoNkNxYXl0elRmeU1kZ0laaEZxbGNyLWIzV3pwTTByWlJGamgyMXRRaDZFTUs0Xy03WFkxOWZCRU5wQmJJaw?oc=5",
+        "Source": "digitimes",
+        "Date": "2026-12-21",
+        "Keyword": "포토마스크"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Tekscend Photomask: Market leadership and rising outsourcing underpin ~10% targeted revenue CAGR - TradingView",
+        "Link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQVHQtMjQ0blVZUE1Ncms0d1hhX2dFSXg0Q0oyWTIzejUzYjNqaXF6ZmVLTmhEaWhDQlNRX2h5aE9JbW5xWDRQQTNxSzVHU1dILXBZb0otbWFJa2xWdG1oTUR6WUt4ckpHM1lFaGFnT2F1aHhVRWsxbXowVndBeTRadmRaZFE0X1BKTTNuTkd2MUJxYkN3YVMtaUNoWGJ1cVpyTHlVLThQOWlkODA1NVRaaU12Q0JUanFpdFVCV0lVazJ0QzExTkNlcmRpU3dIUXFzaEpvaGZOYk42LTRIVm5RTElhWFBFVWpOOFI0b09DQ3hVMXJ4eFBuclU0dmFnOWl1WHZsMHVlZw?oc=5",
+        "Source": "TradingView",
+        "Date": "2026-12-16",
+        "Keyword": "photomask"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ETRI, 400억대 \"EUV용 블랭크마스크 검사장비 기능 가상 구현\" - 생생비즈플러스",
+        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4yWElGeVBuUDlzazV4NVc4aGxTWHIyZ0tZMWJXQnVLcmNSdWZaYVJ4RUEyVW9Ra2ZRXzUxUmVsdmR1RmxpS1RmVXRNNkxlWGVQSUFibGQ3LXFxbnZVUUVWQkZGOUlvb2JXQzlVRg?oc=5",
+        "Source": "생생비즈플러스",
+        "Date": "2026-12-21",
+        "Keyword": "블랭크마스크"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "동진쎄미켐 \"종속회사 혜주동진쎄미켐전자재료에 766억원 출자\" - 연합뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1iLWhDWGlaWjJvWWd5Q1ZpQVBZVDAxcjRzV2wxTnV3bGhNMVVRTHFXOHZzbHFiaUt3R0RYS3I5SlNBS2hZa0F3MkhadEpSS09kclZ4S2gxS1dHVWPSAWBBVV95cUxNTDVuX2ljaWx1OXlfZkVYZU9lYlVfWk03UnlqLXY1MWR5RURqTDhJNlozV1pxa0JUdTBHYmxzS2hTOEFIRkdic3VlS2hOdHdteWEtTjlTVFRjSHYtMmF3UVk?oc=5",
+        "Source": "연합뉴스",
+        "Date": "2026-12-18",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[일본 증시] 도쿄오카공업, 전일 대비 4.55% 내린 7,371엔 마감 - 재경일보",
+        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1DTGUza1hrdlpHTFd4aGR2dklCODE2cHRYS05JOGhTbkx2VjJfbjY2OVBiYWF1UmRDYUtZTlJOVy1IbERURjVSTmlnUQ?oc=5",
+        "Source": "재경일보",
+        "Date": "2026-12-22",
+        "Keyword": "도쿄오카공업"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "日정부가 지켜낸 반도체 소재기업 JSR…110억달러 매각의 역설 - 한국경제",
+        "Link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Wc0dXLWVVR1dXVXo1MVR3NHZfbXlhV0pjRVlMUzNYX0w0Sld3QUFvcXg5QVllaF9pSFVqNU13V3RzSmN0ZUM3RDlKLWQ4REh0RnRPQUpfUXpUdw?oc=5",
+        "Source": "한국경제",
+        "Date": "2026-12-22",
+        "Keyword": "JSR 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "와이씨켐 BW 80억원 취득…22일 소각 예정 - 비건뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5LTGo4REhGNV83M0NRN0piRFh0WnVQbjljTmpScEpMTEdxWTZtOUpidk1zOGtVSlBQdl8tcC1ISTk1emNEMThnSVJ0VEFDQXNLaVBNd1Z4bWgzb2hkODh5dE55eE1CUQ?oc=5",
+        "Source": "비건뉴스",
+        "Date": "2026-12-17",
+        "Keyword": "와이씨켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "SK머티리얼즈 퍼포먼스 CI. SK머티리얼즈 퍼포먼스 제공 - 전자신문",
+        "Link": "https://news.google.com/rss/articles/CBMi5AVBVV95cUxNSFYzM21LZzMyUnRELXRGQUJxRHZPQUxYaVI3YzRYNml5X0RKWjlZWlFjdnRUcUF2eFJ1eXVXX0pOaGx5OUdNbTZ0cHdXTGs5cXc5akk3ejlERlVHS0w3WTljZElXcVl6U1ZGVWRlVEpNOW9iRW43Zlg3TXIzcTJKOFdmZVVKczdUUFZMVWQ0WjlicmZDV0dETnZ5bk5taE51SW1pZldYbkdLTjVJSFpTWEtibmNQdG8yXzMzZW5tamwzM2plNFNnQUt2ZWVxZ214V203NVJyYUpUT2NlbDhXNzJaSmExaFBDTWk5OUpNUVRTeDM5S19ZTU51dUhWRmFnNFowMXUyU2FZWklRQ2JxU0c4dHNzRVNxUVVtenp3UDdXd0ZIUWJPdlVYTDhPX3U5LUxaWHVDVzB0TVppZ1l5dElwR3NueS1LMmNrRDJiSkxqV0R4UlZoN0tnNTRnNGpaaWZZTmNtMTVPSGxacndScHdwSEdYZUc4WGNBVU9sem10eDJZUlNLSUxicHJldmZ5dEsxOFVnT1F6T01fRmRNVGlVTlpGcS1UbnNKN0hUdnZPRDN5el9kN1BvODFRVE1PTlVVZkdpektVNUE3Ull0ekNNbGFOVmRKUWRXSHRIczZVQ1hkVWwzMVBoTm9FUXhtR1V2Q3BDRVZvZkRNVTl3X25xMFA5aE9GZG55aFF6dTFTTUk5dU84ejZXODhvUDREMTVxRE1pU05GWm9XSXNnQjRtNzVLQTdHR3pVMVpEbXdRSGhodzI5STl1VTJHNWRfVEI4bnZKRFVBTUM1a1Y5LW9UdFlZTkJjWWlDMTVmUTVJWHNYN05LUDM3Um5ENVQ5ODZJMWRhaXFFcW5KNExLZHg5VXZ2dEhUT1pOU25VcW1WTkFGcExuWXF6d05FNUd0NmlNU0RXeGluWUExbW5iVVF1Wi04eVZuc2tiRC1rVVVsUTJUd1hLcGk0VDhibzRkMXNFbA?oc=5",
+        "Source": "전자신문",
+        "Date": "2026-12-21",
+        "Keyword": "SK머티리얼즈"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "에프에스티, 오너 2세 형제경영 본격화…차남 장경록 사내이사 선임 - 디일렉",
+        "Link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1rTzl3ZUN4T2x1Tlc5YmFNVjNwdFNEbTZpOFdIXzF6cUdaQUw3V2hLek5qR3JSVTRocHlPU2J6SFd4czRaaDVWZ1psSnNMWU1nVmJ1MDhrS1E0RmFmbnRfR05TY2RLZw?oc=5",
+        "Source": "디일렉",
+        "Date": "2026-12-16",
+        "Keyword": "에프에스티"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "제닉스로보틱스, 中 에스앤에스텍 법인 등 41억원 물류자동화 장비 수주 - 이투데이",
+        "Link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4wZURWQ1JQcEpTaEFLd1BrWEZjQlVRNF8wUlNsUlFkV0VoblNnQWZ2R050V01NNW5MbGtHclV1SEtJM0ctZVRuNi1hOFctOHhKVjZPbw?oc=5",
+        "Source": "이투데이",
+        "Date": "2026-12-23",
+        "Keyword": "에스앤에스텍"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ETRI, 400억 원대 EUV 검사장비 컴퓨터로 재현…결함 21종 영상 생성 - 헬로티",
+        "Link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBHMWx1RGQwLTk1YVRuODg0WTBGd0FaeVRxOWI1VGFvTmg4b1BUUmNYY0luVmxwUGJCMk1wOXpWQ2lXdWtiTmlyb3JZWllIRjV5aFhrRFhQNFVscmRpZnpN?oc=5",
+        "Source": "헬로티",
+        "Date": "2026-12-22",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "EUV Jun 2027 22.000 call (EUV270617C00022000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "Link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBadWVVN2NWVXZXZWJGaUhneDhSOFRTU281eS1BeHNBRXM1WVlmSVFkc25HVERKWjROa0JqQmp1SUJCek1kVUNuWWF3Q2NVZkV5a19xc3JaNWVQd2RBN1ZHZERvZ3U?oc=5",
+        "Source": "Yahoo! Finance Canada",
+        "Date": "2026-12-21",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "원익머트리얼즈, SK하이닉스와 EUV 주석 박막 특허 공동 출원 - 지디넷코리아",
+        "Link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE80RGZkWTM5Nm9zY3Bob3RzRWFPMmxtNm5sbWNaWlNPampfRE1scUpNZmsyNmhRLUk1aUtuckNxUjJNYjF0LUw5MWQ5UjNKYlNDN2gzbzZ3?oc=5",
+        "Source": "지디넷코리아",
+        "Date": "2026-12-19",
+        "Keyword": "노광 공정"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "EUV 펠리클 (사진=아이멕) - 전자신문",
+        "Link": "https://news.google.com/rss/articles/CBMizwRBVV95cUxNX1hjdmw1bFRBWXc2dkNIYnJlYU1YM3VUMG8ySlhrTkRUUXhtbS1WRkpYY3RSZmhyc0lDaC11Ni14amswa294RVc1SEwybUpUTTNVNW15aDNkVk55Si0wa05qaGFHRy1nandwdFduNS1BcUpjYVNVUEpDelkzRnJ2RVlaY1pjdVJYd2ZtUkxsWHFzeTkyc1JqWExqMmVuVk03QVpnUUFUZTJzSVhodml1WTlWRTRQZkQ4NEtLMnBrOV84dnVxamhKc2h4NzJZTzBvQjQ1VGhXOGtCRzBtbkpRdU9ReWQ2QjlJVUI0czk0SjBUU0NsZjNCUHhteDBMX3hvM3JOaEdNT1NPUEEyWjVLclhnRDRoNHZ2RmFpUmMyd2JCcHR1TGZJWmR5cl9JbnVZYVdNLWpobzJiZFZvNi1aNVhNcUo3WWE0WTg4SU1LXzhpcGxaSXZOX3FzbEFfcVlDOENVOTh4c0pEdTJWV1NfTXAyU0FydGp2ekE3VUVPT0N3d1U1WmFKcDBSWU1neEhIeUo3OV9OYk5OamlRdnZWY3lmX0pvRXlONUQ3bDkwZG1ScldTbDBqYWlkdXVuYjQtalA5ZlJTaXVYR0FQQ3dmQ1lyaUhURGp1Z1FBc2hzWWVuNS1MY0hfWkdIQWNNNVpkRmJ1a2dTOXRlcThrM21YZldnTDE3NVpqMlAxdC1vWHlLalJFYWw3RlNCYmFqVC1CV0dvUUVQZ3ZkVWg0Ym1mc3ZaeXRERk1Xc0I4by1SdUpSMmtCcGtlZHZjUmFoMW8?oc=5",
+        "Source": "전자신문",
+        "Date": "2026-12-21",
+        "Keyword": "EUV 펠리클"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "국내 연구진, 극자외선(EUV) 검사장비 가상으로 구현 성공 - IT비즈뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5HSHV6dE1Kdk9QNXEwOXBVNlBYR3hCUkxFSS1BUlNWX0xpdExpcTQ5TjhZUHlLTEx4X0xCZDRlQmxiTFh6Wk94WEE2UmNHNTNyd19xb3VaUDZIQWg2UkJCeWh1bGt4MFBpTS1YWA?oc=5",
+        "Source": "IT비즈뉴스",
+        "Date": "2026-12-21",
+        "Keyword": "포토마스크"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "동진쎄미켐, 해외 종속사 766억원에 취득…\"中 사업 협력 강화\" - 이데일리",
+        "Link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdF9XWXVaWEgwYW9rV2VYLVZqb1k4WnYxajFrb0dJU1J1dkxsQnBHS0x4R0I5TW1LRE1CVnZ6d2h6UnFJaTVrR3dfYjRrUURJSjRJcHU0WmJ3Zmp4NE10VUFtS21WQkV3ZjBpRjZackdaUVJ0VWdaanl1Q3RnRUJXVA?oc=5",
+        "Source": "이데일리",
+        "Date": "2026-12-18",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[장중수급포착] 에프에스티, 외국인/기관 동시 순매수… 주가 +3.00% - 뉴스핌",
+        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE94cFMxOHJyUFlLdmoxaEMtRDF1Skl1V01kRXdrcF9XdzdmQ1pwM0pUcnBENHBPOTliSXI4b1NkRGtRUmtyeVhRMnZ1aXFqX0pTRDBFMjNVRE53dHpG?oc=5",
+        "Source": "뉴스핌",
+        "Date": "2026-12-18",
+        "Keyword": "에프에스티"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "마이크론, ASML에 선급금까지…삼전닉스 EUV 확보전 - 메트로신문",
+        "Link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMMTlkWEpqVWdGZjhoVWFIS3NwLVEyRDlJVDdOcWZKc0IxSEJNRmVkeXdtbW8yNWRsY0ZGMHBBRnIxc3B6RHUzWXY0VXp1eXVqeWg2VkMzeG0tM3F0MVROSw?oc=5",
+        "Source": "메트로신문",
+        "Date": "2026-12-20",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "EUV lithography demand 2028 - Startup Fortune",
+        "Link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBnSGcySmJ5UWlYdmFVQWVJaWRST3REMnVTQ1RIM3c5c3BtMGpUM3FwV1FWek4xcmc3WDFrRzNEc0tsVjltYXN4ZG9MdVlZalhQcEFmQmFodkh6dFByY05LeUlwS3gwUGwtR1c0?oc=5",
+        "Source": "Startup Fortune",
+        "Date": "2026-12-19",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ASML, 미국발 중국 규제에도 증설 강행…2027년 노광장비 생산능력 30% 확대 - 제민일보",
+        "Link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1YNEpoR05JZk9MQzFIcEhVZkpsZFFMWkZxa1hkNncya3lWMHppVTBFTmhSTlRHZllaSzVPdlhobTF3Q2N5dFVhNmh3QTJMYTJpbEN5cFZXd0RHVzRpV2o0d05sZkExUVE?oc=5",
+        "Source": "제민일보",
+        "Date": "2026-12-22",
+        "Keyword": "노광 공정"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "AI가 협력하니 더 똑똑해졌다… 차세대 반도체 소재 후보 찾아내 - 조선일보",
+        "Link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPR3VXSFdPblVmMC1aWVN6WUNfQUh2czR1WVFpT3VPTGVFLUsxUFJUbVNPcUduUkdOc0UwT2lKcG1Kb0tPdUcwWC0yZmUyVjlFeVkwd2tTaFgxYnhJNDJqeDhYUUhsRjZkb1o4SEFublNjR1dzUUt4QVVqUnp5dVVfYWhmZw?oc=5",
+        "Source": "조선일보",
+        "Date": "2026-12-20",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Live Tekscend Photomask Corp. (429A/JPY) Technical Analysis - Traders Union",
+        "Link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1lV0o3c3RzajVEU1ExODNRNFRCYnB0Mkp1d1lOaXoxaUQ0UEo3cnZQNzhsTzNielEtME9ONEgyMUtmY3hFTXMtSGVwQXRqRUx4NHBFdXNXdE9UUjVFSkppQ0FSd2lVRVNWQldFdlVvdw?oc=5",
+        "Source": "Traders Union",
+        "Date": "2026-12-21",
+        "Keyword": "photomask"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[속보] 동진쎄미켐, 3분기 영업이익 610억원…전년 동기 대비 51.2% 증가 - CBC뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9rT2U3azZJWE44VjhXel8xM1dYLVBra2dHMmhMeGtuT3JYMHNTejJNeV9vSjlubW1OVFBJcjcxZHJtTTloQ0JLZmlsSkUwbEZudnh5ZjQ1ZjNPeXpVRnY4TFFhYw?oc=5",
+        "Source": "CBC뉴스",
+        "Date": "2026-12-22",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "기가포톤, Fabscape® 릴리스 15로 웨이퍼 노광 레이저 데이터를 FDC 시스템에 전송 - 스페셜타임스",
+        "Link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE01dDhaRTZVMFlGUDE2UzRNVTh5MHdNTzM5N0FkZkFOOWNwMk1LSWRjdDBwaUtOV3VQX3ExWmQ5Ym9wd3NvY0txZkpuODBvRW1rQ0Y0aXlkcFJLYkFkNXNidnZwQU9xbFBZa3kxRTJpdWcwbkE?oc=5",
+        "Source": "스페셜타임스",
+        "Date": "2026-12-22",
+        "Keyword": "노광 공정"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[기업탐방]“반도체 소재, 국산화 넘어 세계로”…이천의 기술기업 비씨엔씨 - 아시아투데이",
+        "Link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE12endsYm5CVjAzU1RiUzB1TkRPcHF5ZTEzMlZ0bkhLbzFfOUItZEh0UVdFaXhaVS1ob2MwQ2NXSnB6Q1lXVWpmeUlGdElsejBPNmNJd0VqMS1ianU2QXd1YUpHOUlSeklNSXVjLTdB?oc=5",
+        "Source": "아시아투데이",
+        "Date": "2026-12-23",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "동진쎄미켐, 중국 종속회사 지분 100% 취득…금액 765억 원 - 파이낸스투데이",
+        "Link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wQUJUVzZyb3RuTld6QUxsakJseDFfclVMZk8wbzBmNGRmRGVXd1c4T2tVZ0t2ZDhWbE9pRGxEVXpHQmJIekVzU3VEZ3dqWWJfS2czQjNXbmdPMjNxYXVyQ0Z2eXlkbDc1cGk3Qg?oc=5",
+        "Source": "파이낸스투데이",
+        "Date": "2026-12-18",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "에프에스티 임직원이 EUV 인프라 장비 첫 해외 출하를 기념했다.(사진=FST) - 전자신문",
+        "Link": "https://news.google.com/rss/articles/CBMi1gZBVV95cUxPRHQ2N3JxZnpnRHFzQ0k2aTBxS3FZYnpaX2JRdGN4X0lpTmx3ck5TWTlod0tQSGE2ZXkzeHRMS3dJMElsVzZTTmtSN3JvSy1VSTlRd215UEdwSDFkbWoxOWxDSWVaYW9PS3VuZkk2TS1SbTlSYlIyOWdiaTNiT0lvcFhWdkE4RV93bFBkLXFNZUpWUWJBWnRzeXp6cFJUVmJwSU1GeFpRUVBabms4bWo4WGdZMG0tRm1NY0ZVWmNBS1lhenVnRy1LMURjb1lZN2NBUDR5R2pLZU5LeERYSDRuQmR5cnlGSHZkT1hmX3pONGJYelhmSVF6OHl1RGZzQVVLWlVaMVQ1NVlKcTN4TmpTeTBJZUJCeVQ1R2dHOGdnZHVnZFJRUW01RFlYcWhnaEM2Ykd2bWFFOFpnTzc1OGRaRVhRY2tTdHRYQkZZQlFReEFKMkg3TTk5clhxTXB1cnJ0ckF6RnJrRGJRbndiRDRsQXh5LVdRMjVxODZXX2p6bVF6a3d3T1BTRWRocXpELXdQNVlGU20xb3hDYWNIRVNWSEF3MGc0Tk4xalVVOGQ3RnJlZWE2QXhoaHFsUmtsaUlBdEVTNVF6ZG5UYTlHZ2dvYW94Z3V3c3VrOHBxQktsbG41NzlJM0ZYRXVWdjMwdFU4Uk1TN3NZZ1RldTdUcHIzM3NjTHNKVHN6YWwxQWE1ZDVtZmZWaVlYSUFudk9iX3ZESTd5MGdEanBQMmxJLTZPZDVyQjc4TEpianpwOG5GeW9RN3ZrZUhvYnkyRl94NVo0dDBVdGFWQU9Xa2poV1I0dzUtbUFlM3RqN0poaDh0eVhGajBwMGk4YzZOaEJuZjBPVDdNZXNrQnY3c3htOWVKeVJTWnRqc3Y1MC1FYldyNlBPVWloUFl5YmxsaTI4OU9KQ3VGUjd5RGppQTNWQkhLRW5VWVZkUnJ2cDRNZ095S1A1QWdKM2lYdFVaY0s4TmRWYkp5cVNWdEJsTFhacDMtN1ktYlhUd2wyenNrUHExQVNlZmQ5WHptcXNRYXZTV3VXWnlxNzlhTXdLX1JPM1o1REJpSUNvNGktTjhYZDczT25OWmJXY1N0Q0dlZE50WmJHVVVVQmN3OEQ0NzM5NU5razFUSEVkQQ?oc=5",
+        "Source": "전자신문",
+        "Date": "2026-12-19",
+        "Keyword": "에프에스티"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ETRI, 400억대 반도체 검사장비 가상으로 구현…EUV장비 물리적 작동원리 컴퓨터에 재현 - 테크월드",
+        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE56S1ZGZ0dQME9XZ043SFpKbDlVM1VVbHN1UzB1WGpKWnJvdHhJbE8wMWJoTFJfZEZCT0VjbFkzc05RcVlSM3EwWWhFRFZRWVF3S1pTMU5nTnd5N1RIcG9qc1FXR0NOeUdS?oc=5",
+        "Source": "테크월드",
+        "Date": "2026-12-21",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Nvidia’s AI chips use a growing share of global EUV capacity, Epoch AI estimates - Crypto Briefing",
+        "Link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ZN1o5dlFFUUtsZzFzbG9kSWRteEQxQVJGaGU4Wmowek9fSU1WazFYOFpGckFnNTYwbTJNdDdXYVVnb1RFLWVTcGNKWVhCb1pnaGZzeUlqUXI0dGc1TmpDNHZiSWt5Q3RscmFaNmJuLV9LcTRMWUNJeA?oc=5",
+        "Source": "Crypto Briefing",
+        "Date": "2026-12-22",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "원익머트리얼즈·SK하이닉스, 첫 EUV 주석 박막 특허 공동 출원 - Dosya Haber",
+        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9RRzM3TTl0WXhYMjVuenc4azU5cVNyRzJZV0N4MEtSTkNSdmgxcWxJUzg4dkhMSG1ENlVVZnIwbHY4MGRJWkhZN3VTRG05SktPWWdHVzBWNVd0QWFnbUR3OGUtek5FVEUwdVE?oc=5",
+        "Source": "Dosya Haber",
+        "Date": "2026-12-19",
+        "Keyword": "노광 공정"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "여수시, 한국바스프와 반도체 소재 육성·공급망 안정화 논의 - 천지일보",
+        "Link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAyUFZxaWhPNlFWRWZyaWx6Qm5zUk1NNnRzNnl6V2x3VlI5ZFpNREJidmxaSVRDdWFERDd5a1k1WDVOMkRueUZYanAwLVRUYXZWNmlKcmxLNHp2NjIwa2xZVnVUNjJ5cS1xeFE?oc=5",
+        "Source": "천지일보",
+        "Date": "2026-12-22",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "중국 디스플레이 소재 거점에 766억원 출자한 동진쎄미켐 - 재경일보",
+        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1kb1VKX2lxTER4eUlNU0Q5dl9RVGhhQ29Ra0pzVTN5ZEo1OV9YU2hwdVVCaWJsdUkzeG80bkphelhVMFY4Mk8tR0VUaw?oc=5",
+        "Source": "재경일보",
+        "Date": "2026-12-18",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "[장중수급포착] 에프에스티, 외국인/기관 동시 순매수… 주가 +4.73% - 뉴스핌",
+        "Link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9SY1VhMDhXVUZvZjJ2QWI1VFdTa0twX0g5Z2xBaG4zbU1xQUxlRW1aRFZxNEZkMDZDYlJJLWV2TzE3VkNHT0dCZ0tCWWVHYjBsTGNaci1XU1RVX0ZD?oc=5",
+        "Source": "뉴스핌",
+        "Date": "2026-12-17",
+        "Keyword": "에프에스티"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "Micron Is Paying in Advance “to Secure EUV Capacity” Through the End of the Decade. That’s Great News for ASML - TIKR.com",
+        "Link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNmNIOWNnYWpxYkxiR1pVWkhJSWFIdF9ZazZsYmgyQzNOUW16clU0OWdOalNOR1JJQ1hLVXllWnFidF9qempLd0otX3VqNEdfa0lCU1R1SlN0NXUzUFYzbXRVcW8xek4zVHQxNEdtZDRnNV9kRE4yYTY2Qmg1azdOdVZQSHNmQTgyWW5VSk9qMk5tcU5KY3dZUzFXQXZjUUV3NHFnQ0Fib2RWVTB0cU9vaDFCdXA4c1FCMHhESEwydGZlWXNlaWFNR0piTWs?oc=5",
+        "Source": "TIKR.com",
+        "Date": "2026-12-19",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "삼성·SK가 반도체 찍어낼 때…일본 소재공장도 증설러시 - 아이뉴스24",
+        "Link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1iejE0WTJselpkellPZ0VqTG9xMGxFSWl2VjdFaFlWV1BQQVN1Z2Frdmg5M1NkeW9ncG5kUC1OMHhGdWk5U2wwS2Vhbw?oc=5",
+        "Source": "아이뉴스24",
+        "Date": "2026-12-20",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "동진쎄미켐, 중국 혜주동진쎄미켐전자재료 지분 765억7253만원에 취득 - 디지털투데이",
+        "Link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE45bGU1S1Z2a20tc1dER0ZoRlpPOUcyMVA5QVZIVU1SMV9sZVFSVGIzand4VVJCTWREdWRlU3AzcmxabVZJeDJnTWtyQVFLS1N1VDhLQjlpLTZQWUFGR0prREpfaEZsY19XVlhCeGRfdEx3ZHVqUDZmaU5oRQ?oc=5",
+        "Source": "디지털투데이",
+        "Date": "2026-12-18",
+        "Keyword": "동진쎄미켐"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ETRI, 400억 원대 EUV 반도체 검사장비 가상 구현 성공 - e4ds news",
+        "Link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9SRDhOc1RSd2oxNE5QUGtqT1Zwem5ndTRiZE9ZSmlRbXJVWHVDc2xQMkdBbVdQUlRLeXd0M1dXd3VXSnpWM1RHZG4tX2V3MnQ5WDZHNnVB?oc=5",
+        "Source": "e4ds news",
+        "Date": "2026-12-21",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "EUV Jan 2027 22.000 call (EUV270115C00022000) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+        "Link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5Mc2k0Y2FLZjNqaEU0bmtYMUsxQ01GcDM2SEJRR1R6ampILS1RX2dLcUlXQV9SN1c1bmczRU5YUThQcHZzMXJuNDRYTW9IRmVhYkRNelB0b05EdGpMaERZNnYydG8?oc=5",
+        "Source": "Yahoo! Finance Canada",
+        "Date": "2026-12-21",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "대만 디스플레이·광학 소재 CMMT·이스트텐더, 지분 제휴로 첨단 반도체 패키징 소재 진출 - KIPOST",
+        "Link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CMExhUUF3MDV4bldvVndqU24xazgwa2FpaVZQc3dHaFlxYWYtMVNiSWE0U2hKMUNUcmVFRVF2U1ViNklCMHNoWkhpV2p5R2t4cXkzbHFPVGRCSjJ2aWJvbXNSdlJMbDEw?oc=5",
+        "Source": "KIPOST",
+        "Date": "2026-12-22",
+        "Keyword": "반도체 소재"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "ETRI, 400억원대 반도체 극자외선 검사장비를 가상으로 구현 - 연합뉴스",
+        "Link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE45ZlhBaDlIS0VtLWM1YnFmVFpzbS13RUVlR1NKUEw4WjRqRlVJUEttd1N0d2xINzUxR3NfSHllUG9EZnItNEFXeGVZTUVWeGZrNXBrbjM3OG8zOFXSAWBBVV95cUxONGx1M2NWUVhNcmFZaV9BZ0Zyejg1dzZIcEh0ZTF4TG1xMXFXdmVoVEFkdUFiM3JKeFA1NXhIYlZiTjFhUURKOS1lTmkwcnJDNW9ZNDlJc3pvSmtsbVNYTDg?oc=5",
+        "Source": "연합뉴스",
+        "Date": "2026-12-21",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "EUV Jan 2029 18.000 put (EUV290119P00018000) Seasonal returns chart - Yahoo Finance UK",
+        "Link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5wYVBHZW1ZQzF6M1A0RnN4VUFTLTNhalRPN2FRUHlhZVg5RnJjU0tISDZzdzZTQURCTzZXejVscHFyN3pmODBsWkp2N2xZSzNFWmdiVC1YaVQxcTNYQ0txV1I4YW9DV2xmd0tseFJPOERfTWk1?oc=5",
+        "Source": "Yahoo Finance UK",
+        "Date": "2026-12-20",
+        "Keyword": "EUV"
+      },
+      {
+        "Type": "뉴스",
+        "Title": "수백억 검사 장비 없어도…반도체 소재 결함 잡는다 - 서울경제",
+        "Link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBUWxGNXhSa19HRG9oWjRDWmRwU3dwSFc0SGNURmNNMFdIdC1iemoyclZJem1vcXQxd2I1X2g1OHZkYzNveG5CbUVReDg1cWkyZGfSAVNBVV95cUxOMmtLbU82bFdYZWZaUThBMHZza092SENJUGszSzVrZXhPclR0eE54VWNuVU9sQUxieE9lX1h6TjIxTVhzMS1ObHc5V3dtZURkWmRTZw?oc=5",
+        "Source": "서울경제",
+        "Date": "2026-12-21",
+        "Keyword": "반도체 소재"
       }
     ],
-    "generated_at": "2026-12-23 02:17 UTC"
+    "generated_at": "2026-12-23 02:36 UTC"
   },
   {
     "date": "2026-12-22",
