@@ -151,7 +151,7 @@ def main():
     logger.info(f"대상 날짜: {target_date_str}")
 
     # 키워드 로드
-    keywords = load_keywords()
+    keywords = ["HBM", "동진쎄미켐", "JSR", "High-NA EUV"]
 
     # 자료 수집
     history = _read_json_from_github(HISTORY_FILE, [])
